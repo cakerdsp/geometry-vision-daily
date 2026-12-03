@@ -11,13 +11,13 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 
 ### 数据概况
 
-- 当前滚动窗口论文数：94
+- 当前滚动窗口论文数：90
 - 分类分布：
   - Neural Scene Representations & Rendering: 29
-  - Embodied / Robotics / AR Applications: 26
-  - 3D Reconstruction & Multi-view Geometry: 20
-  - Dynamic / 4D Reconstruction: 11
-  - Geometry Foundation Models: 8
+  - Embodied / Robotics / AR Applications: 23
+  - 3D Reconstruction & Multi-view Geometry: 21
+  - Geometry Foundation Models: 13
+  - Dynamic / 4D Reconstruction: 4
 - 当前兴趣方向：未指定
 - 当前显式任务：未指定
 
@@ -25,49 +25,44 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 
 #### 今日主要趋势
 
-1. **评价准则从“渲染保真”转向“任务效用”**：本批次最鲜明的信号是，多个工作开始质疑传统以渲染质量或几何精度为唯一优化目标的范式。ActPrune（2611.39215）直接论证“剪枝后世界模型的渲染质量不决定策略成功率”，把剪枝准则改为动作敏感度；Keystone（2611.39121）说明“初始位姿精度不如恰当的精化重要”；BootCon（2611.39108）发现自适应更新权重的收益主要来自平均权重降低而非自适应本身。这类工作共同指向一个趋势：**在具身/机器人语境下，下游任务指标正在取代感知指标成为表示设计的评判标准**。
+**1. 前馈几何基础模型从“单次推理”转向“可适配、可诊断、可融合”**
+今天的多篇论文不再把 VGGT 类前馈模型当作固定黑箱，而是围绕其能力边界做文章：`AdaVGGT` 在推理时冻结主干、只优化深度头与位姿头的 LoRA 参数，用多视角光度重投影与跨帧深度一致性做自监督在线适配；`Picture over Parallax` 则通过线索冲突实验直接质疑这批模型是否真的利用多视图视差；`U-MVP` 用逐层探测发现早期层偏单视图特征、后期层偏跨视图推理，据此改为 U 形分工架构；`PVGT` 指出 patch 级注意力未充分利用像素级线索，把全分辨率像素流直接耦合进跨视角注意力。四条工作合起来反映一个走向：几何基础模型的“结构可解释性”和“推理时可塑性”正成为独立研究课题，而不仅是刷精度。`Beyond Correspondence` 进一步把 VGGT-Ω 冻结特征当作几何一致性证据源，训练轻量比较器判断跨视角机器人状态相似性，说明这类模型正被当作通用几何先验复用到下游判别任务。
 
-2. **视觉基础模型正在“前置”修复退化输入，压缩任务专用组件的生存空间**：Rethinking 3DGS for Degraded Inputs（2611.38785）用系统对照表明，在 394 组比较中有 338 组任务专用方法相对标准 3DGS 的 PSNR 增益缩小，未知位姿与差曝光场景平均增益甚至转负。这与 Keystone 的“简单精化优于复杂管线”形成呼应：**基础模型承担输入修复，重建管线趋于简化**，复杂 loss 与模块的价值需重新论证。
+**2. 流式/在线重建与 SLAM 走向多传感器、多模型紧耦合**
+`VIStream` 将流式 3D 模型与视觉惯性估计器在统一图优化中紧耦合，引入模型派生因子与逐帧深度尺度自适应；`WildFlow` 用光流残差在线学习逐像素不确定性，替代语义分割来抑制动态物体；`GyroViBA` 用陀螺仪旋转先验同时服务前端特征预测与后端可微 BA，应对运动模糊；`OrthoSLAM` 则在无 DSM 条件下用正射影像做滑动窗口 BA，联合估计位姿与地标高度。共同点是：单一视觉线索不再足够，论文普遍引入额外传感器或模型预测作为约束，并把“不确定性/尺度/漂移”显式建模进优化，而不是事后修补。
 
-3. **3DGS 从“通用视图合成”向多类下游任务横向扩散**：本批次高斯表示出现在机器人操作（ActPrune）、部件装配重建（AssemblyGS，2611.39035）、驾驶多趟数据去瞬态（DriveWild3R，2611.39071）、行人实例分解（IDSplat2，2611.38675）、头部化身（GauBlend，2611.38753），甚至射频重光照（WRGS，2611.38587）。扩散方向不是精度竞赛，而是**把高斯当作可剪枝、可分层、可实例化、可物理化的中间表示**。其中 AssemblyGS 的“高斯装配树”和 IDSplat2 的“人体模型坐标系初始化高斯”都是把结构先验嵌入高斯组织的典型做法。
+**3. 3D 场景表示向物理可仿真、语义可交互、资产可组合演进**
+`PhysVerse` 从单目视频一次前馈预测深度、动态高斯与杨氏模量/泊松比/密度图，直接初始化 MPM 形变仿真；`EPGS-World` 让可变形高斯基元共享渲染与接触的协方差，用弹性织物律约束塑性流动，实现机器人—弹塑性环境实时交互；`Splagent` 以共享 3DGS 场景为枢纽，用视觉语言智能体发现物体并生成可编辑组合资产；`EcoLGS` 则把稠密高斯压缩为稀疏语义场以降低语言高斯泼溅开销。这一簇工作把神经场景表示从“看得像”推向“能接触、能编辑、能仿真”，且普遍与具身/机器人应用绑定。
 
-4. **世界模型成为具身智能的新汇聚点，且开始处理“约束”与“多智能体”**：CAP（2611.38921）用闭式动作投影保证硬约束，ActPrune 用世界模型预测物体运动供策略读取，MultiControl（2611.38893）做多智能体第一人称视频世界模型，LandV（2611.38945）做视频-LiDAR 联合驾驶世界模型。趋势是**世界模型不再只追求生成逼真，而是接入控制约束、多视角一致性与多模态对齐**。
+**4. 机器人应用侧出现“先排练/先补全/先建状态”的闭环范式**
+`StageCraft` 在机器人执行前用可重置的铰接 3D 场景沙箱排练动作，失败后检查并修正；`Complete3D` 针对真实采集不完整问题，统一重建与补全并显式区分观测表面、观测自由空间与未知区域；`JudgeJEPA` 用多模态大模型对世界模型生成的轨迹假设做语义评判，转化为组相对偏好来缓解均匀监督问题；`WARM-T` 则从数据采集端解决冗余机械臂全臂遥操作。这些工作共同表明：具身场景中的几何重建不再只是感知前端，而是被嵌入“排练—验证—执行—更新”的闭环，重建质量直接决定下游决策可靠性。
 
-5. **前馈几何基础模型与经典几何的“再分工”**：VGGT-∀（2611.38954）直接用前馈重建表征做可供性发现，Keystone 用经典三角化+bundle adjustment 精化前馈位姿，EgoM3（2611.38950）用几何一致性做跨视角人体匹配。共同点是**前馈模型提供初值与语义线索，经典几何或显式结构负责一致性与精度**，二者边界正在被重新划分。
+**5. 评测与诊断方法开始与模型论文并置出现**
+`Picture over Parallax` 是典型的诊断型工作，用受控线索冲突量化 10 个前馈模型对视差的依赖权重（约 0.01–0.16，而经典 plane sweep 为 0.97），并报告相机位置偏差。这类工作与 `AdaVGGT`、`U-MVP`、`PVGT` 形成互补：一边改进架构与适配，一边追问模型到底学到了什么。趋势上，几何基础模型的“可信度评估”正在成为独立方向。
+
 
 #### 技术路线观察
 
-- **几何基础模型方向**：VGGT-∀ 与 Keystone 代表两种路线——前者把重建表征当作下游任务（可供性）的特征源，走“表征复用”；后者把前馈位姿当作待精化的初值，走“几何后处理”。两者都不再追求端到端替代 SfM，而是承认前馈预测在精度上的不足并显式补足。值得注意的是，VGGT-∀ 用表面级监督与跨视角一致性约束可供性，说明**几何一致性正在成为语义任务的正则项**。
+**几何基础模型方向**呈现两条并行路线。一条是架构重分配：`U-MVP` 依据逐层功能探测把单视图编码与跨视图解码分离，`PVGT` 把像素级信息以全分辨率流注入跨视角注意力而不增加全局 token。另一条是推理时适配：`AdaVGGT` 只调 LoRA 参数、以视频自监督，强调不依赖额外离线训练或外部光流。`Beyond Correspondence` 代表第三种用法——不改模型，冻结特征后接轻量判别头。三者共同的技术假设是：预训练几何模型的表征已足够强，瓶颈在于如何组织计算、如何在线校正、如何读出特定属性。
 
-- **3D/4D 重建方向**：EgoM3 与 Keystone 都强调跨视角/跨时间的几何一致性匹配，且都采用“分阶段+几何校验”而非单一大模型。BootCon 与 Short–Long Memory Cooperation（2611.38765）则从“在线状态更新”角度切入：前者简化更新权重，后者用短期工作隐表征+长期 patch bank 分离渲染路径与历史检索。二者共同反映**流式/在线重建的瓶颈从“表示容量”转向“更新策略与记忆组织”**。
+**3D/4D 重建方向**明显从“重建观测”转向“重建+补全+可仿真”。`Complete3D` 用多模态证据区分观测/自由/未知区域，并在解码空间施加保持目标；`PhysVerse` 把材料参数纳入前馈预测；`LoP3R` 把全景图的共享光心与固定相对旋转作为构造性约束纳入全局位姿图优化。技术共性是把领域结构先验（全景几何、观测置信、材料物理）写进网络或优化，而非依赖通用 backbone 隐式学习。
 
-- **神经场景表示方向**：SimpleTet（2611.39165）是唯一直接挑战 3DGS 主导地位的表示工作，主张顶点存密度与特征、自由移动并重三角化的四面体网格，且声称“改变拓扑不一定是显著问题”，与既有文献的复杂性主张相反。TTS（2611.39124）则从注意力复杂度切入 4D NVS，用闭式测试时求解器替代 TTT，并顺带给出不确定性图。方向上呈现**“表示简化”与“不确定性显式化”两条并行线索**。
+**神经场景表示方向**的竞争点从渲染质量转向“表示是否可被下游直接使用”。`EcoLGS` 关注存储与计算预算下的语义场稀疏化；`EPGS-World` 关注高斯基元能否同时承担渲染与接触；`Splagent` 关注 3DGS 能否作为智能体发现与资产生成的共享空间参考。三者分别对应效率、物理一致性、组合编辑三个维度。
 
-- **机器人/AR 应用方向**：CAP 与 ActPrune 都强调“策略读取的量”与“执行时的实时状态”，把约束满足和动作敏感性放在表示设计中心；OctMem-Agent（2611.38564）用八叉树记忆做空中目标导航，与 Short–Long Memory 的“分层记忆”思路同构；VLA 泛化基准（2611.38808）则把评测维度明确拆为空间、视觉、语义、程序、传感模态五类偏移。整体看，**具身应用正在从“能不能做”转向“在偏移下是否稳健、是否满足硬约束”**。
+**机器人/AR 应用方向**的技术侧重点在闭环与验证。`StageCraft` 强调执行前审查轨迹、验证观测时效性与速度限制；`WARM-T` 强调顺应性与低延迟对零空间控制任务的作用；`JudgeJEPA` 强调用外部多模态评判替代均匀逐点回归。与纯重建论文相比，这些工作更关心失败可检测、状态可回滚、数据可复用。
+
+**传感器与优化层面**，`VIStream`、`WildFlow`、`GyroViBA`、`OrthoSLAM` 共同显示：视觉惯性、陀螺仪、高度计、正射影像等辅助信号正被更紧地嵌入图优化或不确定性建模，且论文普遍强调“退化视觉条件下的鲁棒性”，而非理想条件下的精度上限。
+
 
 #### 值得优先阅读的论文
 
-1. **ActPrune（2611.39215）**：优先级最高。它提出的“渲染质量不决定策略成功率”是一个可证伪且影响面广的论断，若成立，将动摇大量以渲染指标驱动的剪枝/压缩工作；动作敏感度评分与每回合两次随机 Jacobian 投影的具体实现也值得细看。
+1. **`Picture over Parallax`（2612.03965）**：作为诊断型工作，它直接给出前馈几何模型对视差依赖的量化证据，并涉及相机位置偏差与进一步训练能否改变线索使用。对任何使用 VGGT/π³/MapAnything/Depth Anything 3 作为前端的研究者，这篇的结论会直接影响对下游误差来源的判断，优先级最高。
 
-2. **Rethinking 3DGS for Degraded Inputs（2611.38785）**：系统性对照实验（394 组匹配比较）给出的负向结论具有很强的方法论警示价值，适合用来校准“是否还需要为退化输入设计专用模块”的判断；其控制实验部分需读全文确认哪些组件仍有益。
+2. **`AdaVGGT`（2612.03732）**：展示了冻结主干、仅调 LoRA 头的在线测试时适配路线，且监督完全来自输入视频。若该路线在全文实验中成立，它提供了一种低成本、可插拔的场景自适应方案，与 `VIStream` 的紧耦合路线形成直接对比，值得优先确认其长视频时序块传递机制与计算开销。
 
-3. **Keystone（2611.39121）**：与上一项形成互补——“简单精化胜过复杂管线”。若其在大场景分块与相似变换平均上的处理确实稳健，会直接影响前馈+经典混合管线的设计取向。
+3. **`U-MVP`（2612.04098）**：逐层探测结论（早期层单视图、后期层跨视图）若可复现，对前馈多视图 Transformer 的架构设计有普遍指导意义。它连接了“可解释性分析”与“架构改进”，是今日论文中方法论闭环较完整的一篇。
 
-4. **SimpleTet（2611.39165）**：作为对 3DGS 主导地位的直接挑战，且其“拓扑改变不一定是显著问题”的结论与既有文献相反，值得验证其 Mip-NeRF 360 / Tanks and Temples 上的具体设置与公平性。
-
-5. **CAP（2611.38921）**：闭式动作投影+可证明约束满足，是机器人世界模型落地中较稀缺的“硬保证”类工作，且与 ActPrune 同属“围绕执行层重新设计接口”的思路，适合对照阅读。
-
-#### 可能的研究机会
-
-- **把“任务效用准则”推广到其他表示压缩环节**：ActPrune 只做了高斯基元剪枝，同样的动作敏感度思想能否用于高斯数量自适应、特征维度压缩、或世界模型的时间步采样？这是一个低门槛、高迁移性的跟进点。
-
-- **基础模型前置修复 vs. 任务专用模块的边界刻画**：Rethinking 3DGS 给出了“平均增益缩小”的统计结论，但未给出“何时仍需要专用模块”的判据。可跟进做**按退化类型/场景类型的分层分析**，形成设计决策树。
-
-- **分层记忆与在线重建的结合**：Short–Long Memory 的 patch bank + 工作隐表征，与 OctMem-Agent 的八叉树记忆，是两种不同粒度的记忆组织。可探索**面向具身导航/操作的统一分层记忆接口**，把渲染路径与检索路径解耦的思想迁移到导航。
-
-- **世界模型的硬约束与多智能体一致性联合**：CAP 处理单智能体动作约束，MultiControl 处理多智能体视角一致性，二者尚未交汇。**多智能体共享世界模型下的约束满足与跨视角一致性**是一个明确空白。
-
-- **不确定性
+4. **`VIStream`（2612.04142）**：紧耦合流式 3D 模型与视觉惯性估计，涉及无特征初始化、模型派生因子、逐帧深度尺度与
 
 ### interests.md 指令分析
 
@@ -139,6 +134,43 @@ Use the Actions tab on GitHub and run the workflow_dispatch trigger manually.
 **Matched keywords:** feed-forward 3D reconstruction, multi-view transformer, geometric reasoning, 3D reconstruction, Gaussian Splatting, 3D Gaussian Splatting, novel view synthesis, view synthesis, splatting
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：U-MVP: Encode Locally, Decode Globally for Feed-Forward 3D Gaussian Splatting
+- 作者：Seungkwon Yang, Gyeongjin Kang, Hwasik Jeong, Byeongjin Kang, Hyeongbhin Cho, Eunbyung Park
+- 出版日期：2026-12-02T16:19:54Z
+- 分类：Geometry Foundation Models（主类）；Neural Scene Representations & Rendering（次类）
+- 链接：摘要页 https://arxiv.org/abs/2612.04098 ；PDF https://arxiv.org/pdf/2612.04098 ；项目页 https://yang-gwon2.github.io/UMVP/
+
+### 一句话总结
+作者通过逐层探测发现前馈几何 Transformer 的早期层倾向于提取单视图特征、后期层倾向于进行跨视图几何推理，据此提出 U 形多视图 Transformer——U-MVP，将单视图编码与跨视图全局解码在架构上分离，用于前馈 3D Gaussian Splatting。
+
+### 研究问题
+前馈 3D 重建的多视图 Transformer 需要同时完成两件事：提取精确的逐视图特征，以及推理跨视图的几何对应关系。现有架构把跨视图注意力分散在整个网络中，不区分各层角色，导致每一层都要同时承担这两类目标。论文要解决的问题是：能否根据网络层实际承担的角色重新分配计算，使两类任务的分工更有效。
+
+### 核心思路/方法
+- 对前馈几何 Transformer 进行逐层探测分析，观察到训练后的模型倾向于把两类角色分层：早期层更专注于逐帧特征提取，空间认知与跨视图推理主要出现在较后期层。
+- 据此设计 U 形多视图 Transformer：编码器使用帧内注意力以保留逐视图细节；解码器引入多视图注意力进行跨视图几何推理；跳跃连接融合两路信息，在解码时重新组合外观与几何。
+- 为扩展到密集视图场景，在瓶颈处将若干全局交互模块替换为分组与交换（grouping and swapping）方案，以更低成本保持跨视图信息流。
+
+### 主要贡献
+- 通过逐层探测揭示前馈几何 Transformer 中“早期层做单视图特征、后期层做跨视图推理”的分层倾向。
+- 提出 U-MVP，把上述分工直接体现在 U 形架构中：局部编码、全局解码，并用跳跃连接融合外观与几何。
+- 引入分组与交换机制替换瓶颈处的部分全局交互模块，在降低代价的同时保留跨视图信息流，以适配密集视图场景。
+
+### 局限性
+- 摘要未提供足够信息说明逐层探测分析的具体设置、度量方式与结论的普适性。
+- 摘要未提供足够信息说明分组与交换方案的具体实现细节、计算节省幅度及对精度的影响。
+- 摘要仅称“与基线相比具有竞争力”，未提供足够信息说明具体数据集、评价指标与定量结果。
+- 摘要未提供足够信息说明密集视图、稀疏视图等不同设置下的失败情形或适用边界。
+
+### 阅读优先级
+中。理由：该工作针对前馈多视图 3D 重建中“特征提取与跨视图推理如何分工”这一架构设计问题，给出了可解释的逐层分析依据和对应的 U 形结构改造，对关注前馈 3D Gaussian Splatting 与多视图 Transformer 架构的研究者有参考价值；但摘要未给出具体定量结果与实现细节，需阅读全文才能判断其实际效果与适用范围。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Multi-view transformers for feed-forward 3D reconstruction must jointly solve two tasks. They need to extract precise per-view features and reason about cross-view geometric correspondences. Existing architectures distribute cross-view attention across the network without distinguishing the roles of individual layers, leaving each layer to handle both objectives together. We revisit this design through a layer-wise probing analysis of feed-forward geometry transformers and observe that trained models tend to divide these two roles across layers. Early layers tend to specialize in per-frame feature extraction, while spatial cognition and cross-view reasoning emerge predominantly in later layers. This suggests that separating the two roles across the network can allocate compute more effectively. Building on this observation, we propose U-MVP, a U-shaped multi-view transformer for feed-forward 3D Gaussian Splatting that reflects this structure in the architecture itself. The encoder applies frame-wise attention to preserve per-view detail, the decoder introduces multi-view attention for cross-view geometric reasoning, and skip connections fuse the two streams so that appearance and geometry are recombined at decoding time. To scale to dense view regimes, we replace several global interaction blocks at the bottleneck with a grouping and swapping scheme that preserves cross-view information flow at lower cost. U-MVP performs competitively with feed-forward and optimization-based baselines across a wide range of view settings, generalizes to unseen datasets, and achieves strong results on 3D reconstruction and novel view synthesis. Project page: https://yang-gwon2.github.io/UMVP/
@@ -152,6 +184,51 @@ Multi-view transformers for feed-forward 3D reconstruction must jointly solve tw
 **Primary category:** Geometry Foundation Models
 **Secondary categories:** 3D Reconstruction & Multi-view Geometry
 **Matched keywords:** VGGT, feed-forward 3D reconstruction, 3D reconstruction
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Picture over Parallax: A Cue-Conflict Study of Feed-Forward 3D Reconstruction Models
+- 作者：Zichuan Zhan, Xinyi Li, Rei Li
+- 出版日期：2026-12-02T15:01:55Z
+- 分类：Geometry Foundation Models（主类）；3D Reconstruction & Multi-view Geometry（次类）
+- 链接：[摘要](https://arxiv.org/abs/2612.03965) | [PDF](https://arxiv.org/pdf/2612.03965)
+
+### 一句话总结
+论文通过让照片内容与真实表面的视差线索相冲突，检验 VGGT、π³、MapAnything、Depth Anything 3 等前馈式三维重建模型在深度与相机估计中更依赖图像内容还是多视图视差。
+
+### 研究问题
+论文关注前馈式三维重建模型是否真正利用多视图视差。当一张可测得深度的照片被各向异性地投影到无关表面时，一个视图可看到未失真的原始照片，其他视图看到的是投影到实际测试表面上的变形图像；作者据此考察模型输出对照片深度和实际表面深度的相对依赖程度。摘要还关注这种冲突对相机位置估计的影响，以及边界一致场景、真实打印拍摄和进一步训练能否改变模型对线索的使用。
+
+### 核心思路/方法
+- 构建线索冲突实验：将带实测深度的照片各向异性地投影到无关表面，使“照片内容”与“真实表面视差”相互矛盾。
+- 利用每个像素已知的照片深度与实际表面深度，分别回归模型输出，以判断模型对两种深度的相对依赖。
+- 在约一个输入 patch 的视差条件下，比较 10 个被测模型对单一视差的权重，并与经典 plane sweep 方法对照。
+- 检查冲突对相机位置估计的偏差影响（摘要报告涉及 7 个模型）。
+- 进一步测试：边界外一致场景是否能恢复相机与深度；将照片各向异性打印在弯曲纸面并用手机拍摄时现象是否复现；以及用“照片对场景形状预测较差”的样本继续训练 VGGT 后，视差权重与照片权重如何变化。
+- 摘要称将发布渲染版和打印版两套测试，作为线索使用的诊断工具。
+
+### 主要贡献
+- 提出一种可逐像素量化模型对“照片内容”与“真实视差”相对依赖的线索冲突实验设计。
+- 报告在前馈式三维重建模型中，深度结果明显偏向照片：在约一个输入 patch 的视差下，10 个被测模型给视差的权重仅为 0.01 至 0.16，而经典 plane sweep 为 0.97。
+- 发现该冲突会偏置相机位置，摘要报告所有 7 个被测模型的平移误差增加 33 至 56 度（按摘要原文表述）。
+- 指出边界外一致场景可恢复相机位置，但不能纠正图片内部深度，说明好的相机估计不保证好的深度。
+- 在真实打印并手机拍摄的条件下复现相关现象，并给出裁剪范围对结果的影响。
+- 通过继续训练 VGGT 表明，用“照片对场景形状预测较差”的样本训练可提高视差权重（相对匹配对照组增加 0.61），并在事后测量中降低各向异性打印上的照片权重。
+- 计划发布渲染版与打印版诊断测试。
+
+### 局限性
+- 摘要未提供足够信息说明 10 个模型和 7 个模型的具体名单、完整实验设置、数据集规模与统计细节。
+- 摘要未提供足够信息说明“33 至 56 度”误差的具体度量方式与单位解释。
+- 摘要未提供足够信息说明继续训练实验的完整训练配置、匹配对照组构成及泛化评估范围。
+- 摘要未提供足够信息说明渲染版与打印版诊断测试的具体发布形式、许可与使用协议。
+- 摘要未提供足够信息说明该方法对其他三维重建任务、场景类型或模型架构的适用边界。
+
+### 阅读优先级
+中。理由：该论文直接针对前馈式三维重建模型的线索使用提出诊断性实验，结论对理解模型可靠性有参考价值；但摘要仅给出核心现象与部分数值，未展开完整实验细节，适合作为线索偏置与评测设计的定向阅读，而非仅凭摘要即可全面评估的综述性材料。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -169,6 +246,47 @@ Feed-forward 3D reconstruction models such as VGGT, $π^3$, MapAnything and Dept
 **Matched keywords:** VGGT, feed-forward 3D reconstruction, 3D reconstruction
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：PVGT: Pixel-Aware Visual Geometry Transformer for Feed-Forward 3D Reconstruction
+- 作者：Yijing Guo, Yujiao Shi, Xuying Zhang, Modi Jin, Haoran Li, Yanwen Ma, Ming-Ming Cheng, Haoyang Huang, Nan Duan
+- 出版日期：2026-12-02T13:10:33Z
+- 分类：Geometry Foundation Models；3D Reconstruction & Multi-view Geometry
+- 链接：摘要页 https://arxiv.org/abs/2612.03790 ；PDF https://arxiv.org/pdf/2612.03790
+
+### 一句话总结
+PVGT 将全分辨率像素流直接耦合到跨视角注意力中，以在不扩大输入或增加全局 token 数的前提下提升前馈式 3D 重建的几何一致性。
+
+### 研究问题
+前馈式 3D 重建模型在从无位姿图像恢复相机位姿与稠密几何方面已有显著进展，但跨视角的细粒度几何一致性仍具挑战，原因在于多视角交互主要发生在 patch 级表示上。作者观察到，对同一图像做 bicubic 插值放大可降低几何边界附近的深度误差，说明 patch 级注意力未充分利用输入中已有的像素级线索；此外，类似粗到细匹配器那样用细粒度线索 refinement 中间 2D 匹配，即使匹配更准确，也未必稳定改善重建。因此，问题在于如何在不放大输入、不增加全局 token 数的条件下，把像素级信息有效引入跨视角注意力。
+
+### 核心思路/方法
+- 提出 PVGT（Pixel-Aware Visual Geometry Transformer），将全分辨率像素流直接耦合到跨视角注意力。
+- 不通过放大输入图像或增加全局 token 数量来引入像素级信息。
+- 在每个 patch 内，复用已有注意力头作为空间锚定通道：将每个子 patch 单元与一个注意力头配对，进行双向交换。
+- 在该交换中，子 patch 单元特征调制 queries、keys 和 values，而注意力输出用跨视角上下文更新这些单元。
+- 摘要还提到将核心设计迁移到 DA3 模型。
+
+### 主要贡献
+- 指出 patch 级注意力对输入中像素级线索利用不足，并通过 bicubic 放大降低边界深度误差的现象提供动机。
+- 提出将全分辨率像素流直接接入跨视角注意力的 PVGT 结构，避免扩大输入或增加全局 token 数。
+- 摘要报告在六个基准数据集上于位姿和深度两方面取得新的整体最优性能：相比 VGGT-$Ω$ 对照，mean pose AUC@3$^\circ$ 从 46.5 提升到 51.5，mean depth AbsRel 从 0.063 降至 0.037，仅增加 0.8% 参数。
+- 将核心设计迁移到 DA3，使其 mean pose AUC@3$^\circ$ 从 45.9 提升到 48.8。
+- 代码已公开于 https://github.com/YijingGuo-June/PVGT 。
+
+### 局限性
+- 摘要未提供足够信息说明计算开销、推理时延或显存占用等效率细节。
+- 摘要未提供足够信息说明六个基准数据集的具体构成与逐数据集结果。
+- 摘要未提供足够信息说明失败场景、边界条件或对输入分辨率/图像质量的敏感性。
+- 摘要未提供足够信息说明与 DA3 迁移实验的完整设置及除位姿外其他指标的变化。
+
+### 阅读优先级
+高。理由：该论文直接针对前馈式 3D 重建中 patch 级交互与像素级线索之间的关键矛盾，提出不改动全局 token 数的像素感知注意力耦合设计，并在摘要中给出六个基准上的位姿与深度整体最优结果及较小参数增量；对多视角几何、3D 重建和几何基础模型方向具有较高参考价值。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Feed-forward 3D reconstruction models have made remarkable progress in recovering camera poses and dense geometry from unposed images. However, achieving fine-grained geometric consistency across views remains challenging because multi-view interactions predominantly operate on patch-level representations. We find that simply enlarging the same images by bicubic interpolation reduces depth errors near geometric boundaries, suggesting that patch-level attention underuses pixel-level cues already present in the input. Moreover, refining intermediate 2D matches with these fine-grained cues, as in coarse-to-fine matchers, does not consistently improve reconstruction, even when the matches become more accurate. Motivated by these observations, we propose PVGT, a Pixel-Aware Visual Geometry Transformer that couples a full-resolution pixel stream directly to cross-view attention without enlarging the input or increasing the global token count. Within each patch, PVGT repurposes existing attention heads as spatially anchored channels, pairing each sub-patch cell with one head for bidirectional exchange, in which cell features modulate queries, keys, and values while attention outputs update the cells with cross-view context. Extensive experiments demonstrate that PVGT achieves new state-of-the-art overall performance in both pose and depth across six benchmark datasets, raising mean pose AUC@3$^\circ$ from 46.5 to 51.5 and reducing mean depth AbsRel from 0.063 to 0.037 over its VGGT-$Ω$ counterpart with only 0.8% additional parameters. We also transfer the core design to the DA3 model, improving its mean pose AUC@3$^\circ$ from 45.9 to 48.8. Code is available at https://github.com/YijingGuo-June/PVGT.
@@ -182,6 +300,45 @@ Feed-forward 3D reconstruction models have made remarkable progress in recoverin
 **Primary category:** Geometry Foundation Models
 **Secondary categories:** 3D Reconstruction & Multi-view Geometry
 **Matched keywords:** VGGT, 3D reconstruction, depth estimation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：AdaVGGT: Self-Supervised Test-Time Adaptation of VGGT
+- 作者：Yao Shan, Xingyu Chen, Yuliang Xiu, Naiyan Wang
+- 出版日期：2026-12-02T12:29:04Z
+- 分类：主分类 Geometry Foundation Models；次分类 3D Reconstruction & Multi-view Geometry
+- 链接：[摘要](https://arxiv.org/abs/2612.03732) / [PDF](https://arxiv.org/pdf/2612.03732)
+
+### 一句话总结
+AdaVGGT 在推理阶段冻结 VGGT 主干，仅通过自监督视频信号在线优化深度与相机位姿头中的轻量 LoRA 参数，以缓解前馈几何模型因固定参数导致的场景相关误差累积问题。
+
+### 研究问题
+前馈几何模型能够单次重建 3D 场景，但其参数固定，无法适应正在处理的视频，因此场景相关误差会持续存在并在长序列中累积。传统逐场景优化依赖手工几何约束与谨慎初始化，并且需要大量迭代计算。论文关注如何在不额外离线训练、不依赖辅助数据集或外部光流的前提下，于测试时对预训练几何模型进行场景自适应。
+
+### 核心思路/方法
+- 保持 VGGT 主干冻结，在推理时联合优化其深度头和相机位姿头中的轻量低秩适配（LoRA）参数。
+- 使用输入视频本身作为监督信号，监督来自多视角光度重投影与跨帧深度一致性。
+- 不引入额外离线训练、辅助数据集或外部光流。
+- 对长视频按时间顺序处理重叠时间块，并将适配后的参数与优化器动量从一个时间块传递到下一个时间块。
+
+### 主要贡献
+- 提出 AdaVGGT，一种面向 VGGT 的自监督在线测试时适配方法，将预训练几何知识与场景特定细化结合。
+- 设计仅适配深度与位姿头 LoRA 参数、并以多视角光度重投影和跨帧深度一致性自监督的推理时优化流程。
+- 针对长视频提出重叠时间块与参数、优化器动量前向传递机制，以支持在线持续适配。
+- 摘要称在覆盖户外、驾驶和室内场景的五个真实与合成视频基准上，方法一致提升相机跟踪与深度估计；在 KITTI Odometry 上将 VGGT 平均跟踪误差从 18.09m 降至 6.15m，降低 66%，并优于经典 vSLAM 基线和现有测试时优化方法。
+
+### 局限性
+- 摘要未提供足够信息说明适配过程的具体计算开销、实时性或在线运行效率。
+- 摘要未提供足够信息说明五个基准的具体名称、深度估计指标细节及除 KITTI Odometry 外的定量结果。
+- 摘要未提供足够信息说明方法对失败场景、极端运动、低纹理或动态场景的鲁棒性。
+- 摘要未提供足够信息说明 LoRA 秩、时间块长度、重叠比例、优化器超参数等关键配置及消融结果。
+
+### 阅读优先级
+高。理由：论文直接针对前馈几何模型在视频长序列中固定参数导致误差累积的问题，提出推理时自监督适配方案，并在摘要中给出 KITTI Odometry 上 66% 跟踪误差降低的明确结果；主题属于 Geometry Foundation Models 与 3D Reconstruction & Multi-view Geometry 的核心交叉方向，且提供代码链接，便于进一步验证与复现。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -199,6 +356,44 @@ Feed-forward geometry models reconstruct 3D scenes in a single pass, yet their f
 **Matched keywords:** VGGT, dense correspondence, manipulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-$Ω$
+- 作者：Tsun-Yi Yang, Ishan Khatri, Michael Arthur Leopold Pearce, Jarrod Lewis Williams, Thomas J. Cashman
+- 出版日期：2026-12-02T12:05:27Z
+- 分类：Geometry Foundation Models
+- 链接：[摘要](https://arxiv.org/abs/2612.03699) / [PDF](https://arxiv.org/pdf/2612.03699)
+
+### 一句话总结
+论文提出一种轻量级学习式比较器 LPEGS，从冻结的 VGGT-$Ω$ 特征中提取几何状态相似性，用于跨视角判断机器人场景配置、物体位姿与接触状态是否一致。
+
+### 研究问题
+机器人操作任务的成功常依赖细粒度几何细节，因此需要一种对视角和成像条件不变、但对场景配置、物体位姿和接触状态变化敏感的度量。直接使用学习到的深度或稠密对应图计算一致性存在问题：这些图在全图范围聚合，未隔离感兴趣物体，导致前景细节被稀释，静态背景又会抬高一致性分数。论文关注如何从预训练几何特征中获得对动态物体（如机器人）几何一致性敏感且轻量的相似性度量。
+
+### 核心思路/方法
+作者观察到预训练 VGGT-$Ω$ 特征中包含关于几何一致性（或不一致）的强证据，尤其对机器人等动态物体。基于此，论文提出 learned perceptual geometric-state similarity（LPEGS）：一个紧凑比较器，从冻结的 VGGT-$Ω$ 特征中提取显著信息，以轻量监督学习几何状态相似性。摘要提到在合成数据上进行受控实验，刻画 LPEGS 在视角和光照受控变化下对物理变化的敏感性。
+
+### 主要贡献
+- 提出 LPEGS，一种轻量学习式几何状态相似性比较器，从冻结的 VGGT-$Ω$ 特征中提取显著信息。
+- 指出全图深度或稠密对应聚合会稀释前景细节并受静态背景影响，而 LPEGS 面向动态物体几何状态进行学习。
+- 摘要称在合成数据受控实验中刻画了 LPEGS 对物理变化的敏感性。
+- 摘要称 LPEGS 可零样本迁移到机器人录制、相机视角和场景外观，并泛化到刚性物体操作之外。
+- 摘要结论认为预训练几何 Transformer 编码了适合几何一致性的特征，且轻量学习式特征选择器可成功隔离这些特征。
+
+### 局限性
+- 摘要未提供足够信息说明 LPEGS 的具体网络结构、监督形式与训练数据规模。
+- 摘要未提供足够信息说明受控实验的定量指标、合成数据生成方式及误差分析。
+- 摘要未提供足够信息说明零样本迁移的评测任务数量、机器人平台、相机配置与场景外观变化范围。
+- 摘要未提供足够信息说明方法在遮挡、快速运动、透明或反光物体等困难条件下的表现。
+- 摘要未提供足够信息说明与基线方法的完整定量对比及计算开销。
+
+### 阅读优先级
+中。理由：论文聚焦机器人操作中的跨视角几何状态一致性度量，问题定义清晰，且基于冻结几何基础模型特征加轻量学习比较器的思路具有参考价值；但摘要未给出定量结果、具体方法细节和完整评测设置，需阅读全文才能判断其实际效果与适用范围。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 In robotic manipulation, task success often hinges on fine-grained geometric detail, which motivates a consistency measure that is invariant to viewpoint and imaging conditions yet sensitive to changes in scene configuration, object pose, and contact state. A straightforward strategy is to compute consistency from learned depth or dense correspondence maps. However, because these are aggregated over the whole image without isolating an object of interest, fine foreground detail is diluted and static backgrounds inflate the score. We observe that pretrained VGGT-$Ω$ features contain strong evidence of geometric consistency or the lack thereof, particularly for dynamic objects such as robots, allowing us to learn geometric-state similarity with only lightweight supervision. Thus we propose learned perceptual geometric-state similarity (LPEGS), a compact comparator that extracts salient information from frozen VGGT-$Ω$ features. Controlled experiments on synthetic data characterize the sensitivity of LPEGS to physical changes with controlled viewpoint and lighting variation. LPEGS transfers zero-shot across robot recordings, camera viewpoints, and scene appearances, and generalizes beyond rigid object manipulation. These results show that pretrained geometric transformers encode features suited to geometric consistency, and that our lightweight, learned feature selector can successfully isolate them.
@@ -212,6 +407,42 @@ In robotic manipulation, task success often hinges on fine-grained geometric det
 **Primary category:** Geometry Foundation Models
 **Secondary categories:** None
 **Matched keywords:** point map, metric depth, monocular geometry, monocular depth
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：H-MoGe: Leveraging Human-Scale Cues for Metric Monocular Geometry
+- 作者：Kaiwen Wang, Kaili Zheng, Wei Hu, Yiming Shi, Chenyi Guo, Ji Wu
+- 出版日期：2026-12-02T04:32:21Z
+- 分类：主分类为 Geometry Foundation Models；次级分类未提供
+- 链接：[摘要](https://arxiv.org/abs/2612.03132) | [PDF](https://arxiv.org/pdf/2612.03132)
+
+### 一句话总结
+H-MoGe 利用人体尺度线索（包括人体网格恢复模型提供的人物特定深度线索）来优化单目度量几何估计，并报告了度量深度精度与人体尺度合理性的提升。
+
+### 研究问题
+从单张图像恢复度量几何，对单目深度与点图估计器仍是挑战。人体尺寸可作为场景尺度的物理参照，但该信息利用不足，人体深度与尺度常被估计不佳。论文旨在利用人体尺度线索改进单目度量几何。
+
+### 核心思路/方法
+- 从现成的人体网格恢复模型获取人物特定的深度线索。
+- 设计 Human-Scene Interaction（HSI）模块，将人体尺度线索与周围场景关联。
+- 使用 Detail Refinement 模块更新初始深度。
+- 将人体尺度监督与 Human-Context Affine Coherence（HCAC）损失结合，在深度细化过程中保持人物与周围环境的一致性。
+
+### 主要贡献
+- 提出 H-MoGe 模型，利用人体尺度线索细化度量单目几何。
+- 引入 HSI 模块关联人体尺度线索与场景，并配合 Detail Refinement 模块更新深度。
+- 结合人体尺度监督与 HCAC 损失，维持人物与周边环境在深度细化中的一致性。
+- 摘要报告：相对 MoGe-3，在六个评估来源上平均 AbsRel 从 0.1863 降至 0.1308；在 OASIS 上，超过 3σ 的人体尺度异常率从 41.54% 降至 2.27%。
+
+### 局限性
+摘要未提供足够信息。摘要未说明方法的具体适用条件、失败场景、计算开销、对现有人体网格恢复模型误差的敏感性，也未提供完整实验设置与消融细节。
+
+### 阅读优先级
+中。理由：论文聚焦单目度量几何中的人体尺度线索利用，问题明确且摘要给出了量化改进指标；但摘要未展开实验细节、方法局限与泛化条件，是否优先精读取决于读者对单目度量深度、人体尺度先验或人-场景一致性建模的具体兴趣。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -229,6 +460,44 @@ Recovering metric geometry from a single image remains challenging for monocular
 **Matched keywords:** feed-forward reconstruction, generalizable reconstruction
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：GRACE: Generalizable Reconstruction Across Cameras and Environments
+- 作者：Ximeng Li, Zhiqiang Lou, Yihan Wang, Hualie Jiang, Rui Xu
+- 出版日期：2026-12-02T03:17:38Z
+- 分类：主分类 Geometry Foundation Models；二级分类：摘要未提供
+- 链接：摘要页 https://arxiv.org/abs/2612.03061 ；PDF https://arxiv.org/pdf/2612.03061
+
+### 一句话总结
+GRACE 通过控制相机几何与训练几何，即引入射线嵌入、可观测性感知采样和保持共视的跨相机增广，以提升前馈重建模型在跨相机与跨环境场景下的泛化能力。
+
+### 研究问题
+摘要指出，针孔前馈重建模型在几何可观测性良好的条件下泛化较强，但面对复杂环境时视角覆盖有限会导致性能下降；宽视场相机虽能提供更广观测，但要把针孔模型扩展到这些相机并跨环境使用，需要保留可靠的相机几何。作者据此识别出三类挑战：相机与场景几何的耦合误差、几何可观测性的变化、训练相机配置覆盖不足。
+
+### 核心思路/方法
+- 以控制相机几何和训练几何为核心，构建跨相机、跨环境的重建框架 GRACE。
+- 在解码器之前注入射线嵌入，用于引导场景几何，使重建遵循指定相机；并使用相同射线构造局部点图。
+- 训练阶段采用可观测性感知采样，显式控制几何条件，减少特定几何模式在特定相机下的欠采样问题。
+- 采用保持共视关系的跨相机增广，在扩展视场覆盖的同时维持几何可解性。
+
+### 主要贡献
+- 针对跨相机与跨环境前馈重建，明确提出三类挑战：相机几何与场景几何的耦合误差、几何可观测性变化、训练相机配置覆盖不足。
+- 提出 GRACE 框架，通过射线嵌入、可观测性感知采样和共视保持的跨相机增广来联合控制相机与训练几何。
+- 摘要称实验显示 GRACE 在多相机基准和极具挑战的真实世界数据上具有优势；具体指标与对比细节摘要未提供足够信息。
+
+### 局限性
+- 摘要未提供足够信息说明方法在何种相机类型、环境范围或失败条件下的具体边界。
+- 摘要未提供足够信息说明计算开销、实时性、对相机标定精度的敏感性。
+- 摘要未提供足够信息说明实验规模、数据集构成、定量指标和消融结果。
+- 摘要未提供足够信息说明与现有方法的具体比较范围及统计显著性。
+
+### 阅读优先级
+中。理由：该论文聚焦跨相机与跨环境的前馈重建泛化问题，并提出几何控制、可观测性采样和跨相机增广三类明确手段，主题与 Geometry Foundation Models 分类相关；但当前仅有摘要与元数据，缺少定量结果、实验设置和局限性细节，适合作为相关方向的重点跟踪候选，而非仅凭摘要即可判定为高优先级必读。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Pinhole feed-forward reconstruction models have demonstrated strong generalization under favorable geometric observability conditions, but limited viewing coverage of complex environments often degrades performance. Wide-field-of-view cameras can help with broader observations, but extending pinhole models to these cameras across environments requires preserving reliable camera geometry. We identify three challenges: coupled errors in camera and scene geometry, shifts in geometric observability, and insufficient coverage of training camera configurations. We thus introduce GRACE, which enables reconstruction across cameras and environments through control of camera and training geometry. To make reconstruction follow the specified camera, GRACE injects ray embeddings before the decoder to guide scene geometry and uses the same rays to construct local point maps. During training, observability-aware sampling explicitly controls geometric conditions, reducing camera-specific undersampling of certain geometric patterns. Finally, covisibility-preserving cross-camera augmentation expands FoV coverage while retaining geometric solvability. Experiments demonstrate GRACE's advantages on multi-camera benchmarks and extremely challenging real-world data.
@@ -242,6 +511,40 @@ Pinhole feed-forward reconstruction models have demonstrated strong generalizati
 **Primary category:** Geometry Foundation Models
 **Secondary categories:** 3D Reconstruction & Multi-view Geometry, Embodied / Robotics / AR Applications
 **Matched keywords:** feed-forward reconstruction, generalizable reconstruction, scene reconstruction, manipulation, driving scene, simulation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Towards Self-Supervised, Generalizable and Decomposable 4D Driving Scene Reconstruction
+- 作者：James Tu, Anqi Joyce Yang, Jingkang Wang, Siva Manivasagam, Raquel Urtasun
+- 出版日期：2026-12-01T20:44:21Z
+- 分类：主分类 Geometry Foundation Models；次分类 3D Reconstruction & Multi-view Geometry, Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.02742) / [PDF](https://arxiv.org/pdf/2612.02742)
+
+### 一句话总结
+论文提出 STRIDE，一种自监督、可泛化且可分解的 4D 驾驶场景重建方法，通过 Point-Transformer 在统一 3D 空间处理多模态输入，并借助潜在实例 token 实现无需人工标注的前馈重建与可学习分解。
+
+### 研究问题
+从多模态传感器观测中重建高保真、可控的数字孪生是物理 AI 应用中的基础问题。现有逐场景优化方法虽能处理动态驾驶场景，但优化慢、在新视角下存在伪影，且需要昂贵的人工标注才能将场景分解为可控实例；已有的自监督可泛化重建方法虽更快、更具可扩展性，但没有充分利用多模态输入（如相机与 LiDAR），也缺乏分解能力。论文旨在同时解决泛化性、多模态利用与实例分解三个方面的不足。
+
+### 核心思路/方法
+论文提出 STRIDE。方法使用 Point-Transformer 在统一的 3D 空间中处理多模态传感器输入，从而高效发现准确预测流（flow）所需的时空对应关系。方法进一步引入潜在实例 token（latent instance tokens），使 STRIDE 成为首个在无需人工标注情况下同时进行前馈重建与可学习分解的方法。摘要还指出，学到的分解可用于动态实例操作与可控仿真。
+
+### 主要贡献
+- 提出 STRIDE，一种自监督、可泛化、可分解的 4D 驾驶场景重建方法。
+- 通过 Point-Transformer 在统一 3D 空间处理多模态输入，以发现时空对应关系并支持流预测。
+- 引入潜在实例 token，首次实现无需人工标注的前馈重建与可学习分解。
+- 在公开驾驶数据集上，摘要称其在恢复几何、外观与 3D 流方面达到 state-of-the-art 性能。
+- 展示学到的分解可用于动态实例操作与可控仿真。
+
+### 局限性
+摘要未提供足够信息说明方法的具体失效场景、对传感器配置或数据分布的依赖、分解质量的上限、计算开销的定量结果，以及实验数据集与评价指标的完整细节。摘要仅给出总体性能声明，未提供消融实验或失败案例分析。
+
+### 阅读优先级
+中。理由：论文主题覆盖 4D 驾驶场景重建、自监督泛化与可分解表示，且涉及多模态输入与可控仿真，对相关方向有较强参考价值；但当前仅有摘要，实验细节、数据集范围与定量结果均未提供，需阅读全文后才能判断方法可靠性、复现难度与适用边界。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -259,6 +562,39 @@ Reconstructing high-fidelity and controllable digital twins from multi-modal sen
 **Matched keywords:** VGGT, feature matching
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：CoRest: Multi-View Image Restoration with Geometric Guidance
+- 作者：Yu-Ju Tsai, Lee Hsin-Ying, Ming-Hsuan Yang
+- 出版日期：2026-12-01T18:59:21Z
+- 分类：Geometry Foundation Models
+- 链接：https://arxiv.org/abs/2612.02445
+
+### 一句话总结
+CoRest 提出一种以同场景其他视角图像为参考条件的多视角图像修复方法，借助冻结的 VGGT 编码器在训练中建立目标与参考区域关联以提供几何引导，从而在恢复退化图像时利用跨视角互补细节。
+
+### 研究问题
+多视角图像集合中常同时存在清晰与退化观测。独立修复每张图像会忽略其他视角可见的细节；生成式修复可能引入与场景不符的看似合理内容。利用互补视角的难点在于视角变化、部分重叠和图像质量差异，使有用参考内容难以与目标关联。摘要未提供足够信息说明这些难点的具体量化表现。
+
+### 核心思路/方法
+CoRest 是一种参考条件化的修复方法，将预训练视频生成模型适配为使用同场景观测恢复退化图像。训练阶段，冻结的 VGGT 编码器关联目标与参考区域；这些关联用于从修复模型的条件通路中检索外观特征，提供几何引导。推理阶段，CoRest 使用参考条件恢复目标，不运行 VGGT。已恢复视角可作为后续目标的参考，使方法逐步更新可用场景证据。
+
+### 主要贡献
+- 提出 CoRest，一种参考条件化的多视角图像修复方法，利用同场景观测恢复退化图像。
+- 在训练中利用冻结 VGGT 编码器建立目标与参考区域关联，并据此从修复模型条件通路检索外观特征以提供几何引导。
+- 推理时无需运行 VGGT，并可将已恢复视角作为后续目标的参考，逐步更新场景证据。
+- 在 DL3DV、ScanNet++ 和 ETH3D 上展示较强的感知修复效果；恢复图像还提升与干净图像深度预测的一致性，并增加特征匹配支持，显示其效用超出视觉外观。
+
+### 局限性
+摘要未提供足够信息说明方法的局限性、失败情形、计算开销或对参考视角数量与质量的依赖程度。摘要未提供足够信息说明 VGGT 关联在训练中的具体误差影响及推理阶段不运行 VGGT 带来的精度边界。
+
+### 阅读优先级
+中。理由：该工作面向多视角图像修复并强调几何引导与跨视角证据利用，且提供了在多个数据集上的验证及深度一致性和特征匹配支持等下游效用指标；但摘要未提供足够信息说明方法细节、局限与定量对比，是否优先精读取决于读者对多视角修复、视频生成模型适配或几何基础模型应用的兴趣。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Multi-view image collections often contain both sharp and degraded observations of the same scene. Restoring each image independently overlooks details visible in other views, while generative restoration may introduce plausible content that does not match the scene. Using complementary views is challenging because viewpoint changes, partial overlap, and varying image quality make useful reference content difficult to associate with the target. We propose CoRest, a reference-conditioned restoration method that adapts a pretrained video generative model to recover degraded images using same-scene observations. During training, a frozen VGGT encoder associates target and reference regions. We use these associations to retrieve appearance features from the restoration model's conditioning pathway, providing geometric guidance. At inference, CoRest restores targets using reference conditioning, without running VGGT. Restored views become references for subsequent targets, allowing the method to progressively update the available scene evidence. Experiments on DL3DV, ScanNet++, and ETH3D demonstrate strong perceptual restoration, and the restored images also improve consistency with depth predictions from clean images and increase feature-matching support, showing their utility beyond visual appearance. Project page: https://liagm.github.io/CoRest/
@@ -274,6 +610,46 @@ Multi-view image collections often contain both sharp and degraded observations 
 **Matched keywords:** VGGT
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：ReGeoVLN: Reliability-Guided Geometric State Learning for Vision-Language Navigation
+- 作者：Ruiqi Zeng, Han Zhou, Lucy Jiao, Zhejia Wen, Jianya Guo, Tengteng Pan, Xiao Song
+- 出版日期：2026-12-01T07:09:43Z
+- 分类：主分类为 Geometry Foundation Models；二级分类为空
+- 链接：摘要页 https://arxiv.org/abs/2612.01147；PDF https://arxiv.org/pdf/2612.01147
+
+### 一句话总结
+ReGeoVLN 是一个面向视觉语言导航（VLN）的可靠性引导几何状态学习框架，通过融合多视角几何特征与语义特征，并以动作条件预测几何状态变化，同时利用跨帧几何一致性自适应加权监督，提升导航性能。
+
+### 研究问题
+摘要指出，现有 VLN 方法往往缺乏对动作引起的几何状态变化的显式建模；而从 RGB 观测中学习这种状态转移具有挑战性，因为遮挡、动态物体和重建误差会使估计的几何状态不可靠。
+
+### 核心思路/方法
+- 使用自适应特征融合（Adaptive Feature Fusion），将来自 VGGT 的多视角几何特征与来自 Qwen2.5-VL 的语义特征结合，生成用于导航的几何感知表示。
+- 采用动作条件几何状态学习（Action-Conditioned Geometric State Learning），以导航动作为条件预测后续几何状态，为动作相关的空间变化提供显式监督。
+- 由于用于预测的几何目标可能包含误差，使用可靠性引导转移监督（Reliability-Guided Transition Supervision），通过预测深度与相机运动进行深度重投影，估计跨帧几何一致性，并据此自适应加权转移损失。
+- 转移目标与可靠性估计仅在训练阶段使用；推理阶段仅需 RGB 观测和语言指令。
+
+### 主要贡献
+- 提出 ReGeoVLN 框架，将可靠性引导的几何状态学习引入 VLN。
+- 设计自适应特征融合，结合多视角几何特征与语义特征形成几何感知表示。
+- 引入动作条件几何状态学习，为动作依赖的空间变化提供显式监督。
+- 提出可靠性引导转移监督，基于深度重投影的跨帧几何一致性自适应加权转移损失，以缓解不可靠几何目标的影响。
+- 摘要称在 R2R-CE 和 RxR-CE 基准上取得显著的导航性能提升。
+
+### 局限性
+- 摘要未提供足够信息说明计算开销、实时性或在真实机器人平台上的表现。
+- 摘要未提供足够信息说明方法对深度估计质量、相机运动估计误差的敏感程度及失败案例。
+- 摘要未提供足够信息说明与各基线方法的完整定量对比、消融实验细节和具体提升幅度。
+- 摘要未提供足够信息说明在 R2R-CE 与 RxR-CE 之外数据集上的泛化能力。
+
+### 阅读优先级
+中。理由：该论文聚焦 VLN 中动作诱导几何状态变化的显式建模，并针对几何监督不可靠问题提出训练期可靠性加权方案，问题定位清晰；摘要声称在 R2R-CE 和 RxR-CE 上取得显著提升，但未给出具体数值与实验细节。若关注几何基础模型与 VLN 结合、或可靠性监督设计，值得进一步阅读全文；否则可保持中等优先级。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Existing Vision-Language Navigation (VLN) methods often lack explicit modeling of action-induced geometric state changes. However, learning such transitions from RGB observations is challenging, as estimated geometric states can be unreliable due to occlusions, dynamic objects, and reconstruction errors. To this end, we propose ReGeoVLN, a reliability-guided geometric state learning framework for VLN. ReGeoVLN uses Adaptive Feature Fusion to combine multi-view geometric features from VGGT with semantic features from Qwen2.5-VL, producing geometry-aware representations for navigation. Action-Conditioned Geometric State Learning then predicts subsequent geometric states conditioned on navigation actions, providing explicit supervision for action-dependent spatial changes. Since the geometric targets used for this prediction may contain errors, Reliability-Guided Transition Supervision estimates cross-frame geometric consistency via depth reprojection using predicted depth and camera motion, and adaptively weights the transition loss accordingly. The transition targets and reliability estimation are used only during training, while inference requires only RGB observations and language instructions. Experiments show that ReGeoVLN achieves substantial improvements in navigation performance on the R2R-CE and RxR-CE benchmarks, demonstrating the effectiveness of our design.
@@ -287,6 +663,47 @@ Existing Vision-Language Navigation (VLN) methods often lack explicit modeling o
 **Primary category:** Geometry Foundation Models
 **Secondary categories:** None
 **Matched keywords:** metric depth
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Metric Depth Extrapolation Beyond Sensing Range via Boundary-Referenced Geometric Transport
+- 作者：Mia Zhang
+- 出版日期：2026-12-01T02:09:43Z
+- 分类：主分类 Geometry Foundation Models；无二级分类
+- 链接：[摘要](https://arxiv.org/abs/2612.00730)｜[PDF](https://arxiv.org/pdf/2612.00730)
+
+### 一句话总结
+该论文针对主动深度传感器在约 5 m 最大量程外无测量值的问题，提出以传感器探测截止距离为原点的边界参考坐标，并通过空间对齐 Transformer 在逆深度域把近场比值与平面结构外推到远场，从而恢复超出量程的度量深度。
+
+### 研究问题
+移动主动深度传感器在超过约 5 m 的最大量程后不返回测量值。这与稀疏深度补全不同：孔洞型稀疏观测散布于整个场景，而量程截断把全部测量限制在近场，并让连续的远场表面完全不可观测，仅受 $z \geq R$ 约束。论文指出，在这一任务上，九个代表性补全与先验对齐基线中有八个会系统性低估远场深度。
+
+### 核心思路/方法
+- **边界参考坐标**：以传感截止距离为坐标原点，同时用于度量深度和单目结构表示。
+- **全局尺度校准**：不通过回归近场深度来确定尺度，而是用“返回测量值的传感器单元占比”来固定位于边界处的单目结构分位数。
+- **几何传输**：使用空间对齐的 Transformer，在逆深度域把近场比值与平面结构传输到量程之外。
+- **尺度不变性**：由于坐标与算子对场景和量程的联合缩放不变，模型仅在小房间数据上训练。
+- **评估设置**：在 5 m 截止、四种传感器分辨率下，于七栋多房间建筑上评估。
+
+### 主要贡献
+- 将量程受限深度恢复形式化为边界参考坐标下的问题，区别于稀疏深度补全。
+- 提出不回归近场深度的全局尺度校准方式，利用有测量值的传感器单元占比确定单目结构分位数。
+- 设计空间对齐 Transformer，在逆深度域外推近场比值与平面结构。
+- 报告在 640×480 下达到 0.062 的 out-of-range AbsRel，比最强基线（0.118）低 47.2%，汇总有符号相对误差为 +0.011，并在每种分辨率下均为最准确方法。
+- 指出八个代表性基线系统性低估远场深度的现象。
+
+### 局限性
+- 摘要未提供足够信息说明模型在非建筑室内场景、不同传感器类型或非 5 m 截止条件下的泛化表现。
+- 摘要未提供足够信息说明失败案例、计算开销、推理时延或对单目结构质量的敏感性。
+- 摘要未提供足够信息说明“仅在小房间训练”与“多房间建筑测试”之间的域差异影响。
+- 摘要未提供足够信息给出基线列表、消融实验细节及误差分布。
+
+### 阅读优先级
+**高**。理由：该论文直接针对主动深度传感器的量程截断这一明确且实际的任务，给出边界参考坐标与尺度校准的新形式化，并在摘要中报告了相对最强基线 47.2% 的 AbsRel 降幅及跨分辨率一致性；对深度补全、几何先验对齐和机器人/移动感知中的远场深度恢复具有较强参考价值。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -417,6 +834,44 @@ Scene affordances describe where and how an environment can be interacted with, 
 **Matched keywords:** 4D Gaussian, Gaussian Splatting, novel view synthesis, view synthesis, rendering, splatting
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：STLoD-GS: Spatio-Temporal Level-of-Detail 4D Gaussian Splatting via On-Demand Test-Time Densification
+- 作者：Sangwoon Kwak, Weeyoung Kwon, Jun Young Jeong, Won-Sik Cheong, Hyon-Gon Choo, Jihyong Oh
+- 出版日期：2026-12-02T06:09:52Z
+- 分类：主分类 Dynamic / 4D Reconstruction；次分类 Neural Scene Representations & Rendering
+- 链接：摘要页 https://arxiv.org/abs/2612.03230 ；PDF https://arxiv.org/pdf/2612.03230
+
+### 一句话总结
+STLoD-GS 针对 4D Gaussian Splatting 的细节层级受训练视频时空分辨率限制的问题，提出基于测试时致密化的时空 LoD 框架，在放大空间或放慢时间时按需生成更细细节，同时保持紧凑存储与实时交互。
+
+### 研究问题
+摘要指出，4DGS 能实时合成动态场景的新视角，但其渲染的细节层级固定于训练视频的时空分辨率。实际使用中，用户需要放大感兴趣区域或放慢播放，这要求在超出训练观测的时空分辨率下渲染，且不能牺牲 4DGS 的紧凑存储和实时交互性。现有可控制 LoD 的 GS 方法只处理静态场景的空间轴，要么为远距离视图过滤细节，要么存储多个预构建层级，导致存储增加并在层级之间产生可见不连续。因此，问题是如何为 4DGS 提供连续的时空 LoD 控制，避免大量预缓存细节或单独存储层级，并能外推到观测分辨率之外。
+
+### 核心思路/方法
+STLoD-GS 是一个基于测试时致密化的 4DGS 时空 LoD 框架，其核心是在测试时生成更细细节，而不是预先存储。方法建立在由隐式锚点和显式高斯组成的混合 4DGS 之上：隐式锚点作为空间可扩展部分，显式高斯作为时间可扩展部分。当视图被时空放大时，一个紧凑生成器将隐式高斯分裂为更细的子高斯以实现空间 LoD；一个轻量网络预测每个显式高斯在未观测时刻的位置和速度以实现时间 LoD。这种逐高斯的测试时致密化支持连续的时空分辨率控制，无需大量预缓存细节或单独存储层级，并能稳健地外推到观测分辨率之外。
+
+### 主要贡献
+- 提出 STLoD-GS，一个面向 4DGS 的时空 LoD 框架，通过测试时致密化在测试时按需生成更细细节。
+- 构建隐式锚点与显式高斯的混合 4DGS，分别作为空间和时间可扩展部分。
+- 设计紧凑生成器将隐式高斯分裂为更细子高斯以实现空间 LoD，并用轻量网络预测显式高斯在未观测时刻的位置与速度以实现时间 LoD。
+- 实现逐高斯的测试时致密化，支持连续时空分辨率控制，避免大量预缓存细节或单独存储层级，并能外推到观测分辨率之外。
+- 摘要称在五个动态场景数据集上，STLoD-GS 不仅优于 SOTA 4DGS 方法，还能在空间放大和时间放慢时提供时空 LoD，且几乎不增加额外存储。
+
+### 局限性
+- 摘要未提供足够信息说明方法在不同动态复杂度、遮挡或大运动场景下的失效情况。
+- 摘要未提供足够信息说明测试时致密化带来的计算开销、延迟或实时性下降程度。
+- 摘要未提供足够信息说明“几乎不增加额外存储”的具体度量与边界条件。
+- 摘要未提供足够信息说明五个动态场景数据集的具体构成、评价指标和消融实验细节。
+- 摘要未提供足够信息说明与现有 LoD 可控 GS 方法在存储和不连续性方面的定量比较。
+
+### 阅读优先级
+高。理由：该论文直接针对 4DGS 在时空分辨率可控性上的关键限制，提出测试时致密化思路，兼顾紧凑存储与实时交互，并声称在多个动态场景数据集上优于 SOTA，且提供空间放大与时间放慢的 LoD 能力；对动态/4D 重建与神经渲染方向具有较强相关性。但需注意，具体实验细节和局限性在摘要中未充分展开。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 4D Gaussian Splatting (4DGS) synthesizes novel views of dynamic scenes in real time, but the Level-of-Detail (LoD) of its renderings is fixed to the spatio-temporal resolution of the training videos. In practice, however, users demand more than novel view synthesis, such as zooming into regions of interest or slowing playback down, which requires rendering views at spatio-temporal resolutions beyond those observed in training, without compromising the compact storage and real-time interactivity of 4DGS. Existing LoD-controllable GS methods address only the spatial axis of static scenes. They either filter detail away for distant views or store several pre-built levels, which increases storage and causes visible discontinuities between levels. To overcome these limitations, we propose STLoD-GS, a spatio-temporal LoD framework for 4DGS based on Test-Time Densification (TTD), which generates finer detail at test time instead of storing it. STLoD-GS builds on a hybrid 4DGS of implicit anchors and explicit Gaussians, which serve as its spatially and temporally extensible parts, respectively. Whenever a view is spatio-temporally magnified, a compact generator splits implicit Gaussians into finer children for spatial LoD, and a lightweight network predicts the position and velocity of each explicit Gaussian at unobserved times for temporal LoD. This Gaussian-wise TTD enables continuous spatio-temporal resolution control without heavy pre-cached detail or separately stored levels, and it also extrapolates robustly beyond the observed resolution. Experiments on five dynamic scene datasets show that STLoD-GS not only outperforms SOTA 4DGS methods but also provides spatio-temporal LoD when zooming in space and time with almost no extra storage. The code and project page: https://cmlab-korea.github.io/STLoD-GS.
@@ -430,6 +885,45 @@ Scene affordances describe where and how an environment can be interacted with, 
 **Primary category:** Dynamic / 4D Reconstruction
 **Secondary categories:** None
 **Matched keywords:** 4D reconstruction
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：4DAnything: Generalizable Feed-Forward 4D Reconstruction In-The-Wild
+- 作者：Nathalie Claire Chang, Yehonathan Litman, Xiaoxuan Ma, Nicolás Ugrinovic, Fernando De la Torre, Kris Kitani, Shubham Tulsiani
+- 出版日期：2026-12-01T18:59:13Z
+- 分类：Dynamic / 4D Reconstruction
+- 链接：[摘要](https://arxiv.org/abs/2612.02443)｜[PDF](https://arxiv.org/pdf/2612.02443)
+
+### 一句话总结
+提出 4DAnything，一个前馈生成模型，从随意拍摄的单目视频中重建完整 4D 物体几何、外观、形变及相机空间变换，并借助真实视频伪真值与偏好优化提升对野外数据的泛化能力。
+
+### 研究问题
+从真实单目视频重建动态物体的完整 4D 信息存在两难：基于优化的方法可处理真实视频，但需逐序列昂贵优化；前馈方法推理高效，但仅从合成 4D 资产学习，且不恢复物体的相机空间运动，导致在真实视频上的鲁棒性受限。论文旨在弥合这一差距。
+
+### 核心思路/方法
+- 将预训练的单图像 3D 生成模型适配到视频：在生成与解码过程中引入跨帧信息共享，以推理完整物体及其运动。
+- 保留预训练 3D 先验，复用模型自注意力跨帧关注，使逐帧形状、外观和相机空间变换在时间上保持连贯，并让某帧可见区域为其他帧遮挡区域提供信息。
+- 适配预训练解码器，将逐帧潜变量聚合为单一规范高斯集合与形变，输出跨视频几何与外观对应一致的一个物体。
+- 数据驱动训练扩展到真实视频：离线运行测试时优化，从野外视频获得大规模 4D 伪真值；并使用在线直接偏好优化对模型自身样本打分，以减少伪真值继承的错误。
+
+### 主要贡献
+- 提出 4DAnything 前馈生成模型，可从随意单目视频重建完整 4D 物体几何、外观、形变与相机空间变换。
+- 通过跨帧信息共享与解码器适配，兼顾时间一致性与遮挡区域补全，并输出单一一致的规范高斯与形变表示。
+- 将训练扩展到真实世界视频，结合离线测试时优化伪真值与在线直接偏好优化，缓解伪真值误差。
+- 摘要称其在复杂运动、遮挡和场景杂乱的多类序列上取得最先进重建性能，在合成与野外基准上优于先前工作；并承诺公开代码、模型和数据。
+
+### 局限性
+- 摘要未提供足够信息说明计算开销、推理速度或显存需求。
+- 摘要未提供足够信息说明伪真值质量上界及偏好优化在极端误差下的稳定性。
+- 摘要未提供足够信息说明对严重遮挡、快速运动或拓扑变化等失败情形的定量分析。
+- 摘要未提供足够信息说明基准数据集规模、评价指标细节及消融实验设置。
+
+### 阅读优先级
+高。理由：该工作直接针对野外单目视频 4D 重建中“优化昂贵 vs. 前馈泛化不足”的关键矛盾，方法组合具有代表性，且摘要声称在合成与野外基准上均优于先前工作；若关注动态 4D 重建、前馈生成模型或真实数据训练策略，值得优先阅读。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -557,6 +1051,43 @@ Recent feed-forward 4D reconstruction models recover 3D scene geometry and motio
 **Matched keywords:** 3D reconstruction
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：LoP3R: Long Sequence Panoramic 3D Reconstruction
+- 作者：Mungyeom Kim, Jahyeok Koo, Jongmin Lee, Honggyu An, Minkyeong Jeon, Jaeyeong Kim, Wonjun Seong, Hyeongbok Kim, Seungryong Kim
+- 出版日期：2026-12-02T18:59:43Z
+- 分类：3D Reconstruction & Multi-view Geometry
+- 链接：[摘要](https://arxiv.org/abs/2612.04356) / [PDF](https://arxiv.org/pdf/2612.04356)
+
+### 一句话总结
+LoP3R 将全景图的结构先验（同一全景图各视角共享光心、相对旋转固定）纳入全局优化，通过全景位姿图联合细化相机运动，实现长序列全景三维重建。
+
+### 研究问题
+现有方法处理长全景序列时，通常将每张全景图投影为透视视角，再分短块用前馈几何变换器处理。它们要么忽略同一全景图的各视角共享光心且相对旋转固定这一事实，要么只在优化前利用该结构，导致每个块内的位姿未被细化。
+
+### 核心思路/方法
+- 提出 LoP3R，把全景结构引入全局优化。
+- 构建全景位姿图：每张全景图表示为单个节点，透视视角位姿由固定旋转从该节点导出，使该结构在构造上成立。
+- 以各视角的运动估计作为边，联合细化相机运动。
+
+### 主要贡献
+- 将全景相机的共享光心与固定相对旋转结构纳入全局优化框架，而非仅在优化前使用。
+- 通过全景位姿图设计，使视角位姿与全景节点之间的关系在构造上保持一致，并利用逐视角运动估计联合优化相机运动。
+- 摘要称在多个基准上取得 state-of-the-art 精度，具有较高计算效率，并在不同重建骨干上取得一致增益（具体实验设置与数值摘要未提供）。
+
+### 局限性
+- 摘要未提供足够信息说明具体基准、数据集规模、评价指标和定量结果。
+- 摘要未提供足够信息说明计算效率的具体度量方式与对比对象。
+- 摘要未提供足够信息说明方法在何种失败场景或极端条件下的表现。
+- 摘要未提供足够信息说明对重建骨干的依赖程度及实现细节。
+
+### 阅读优先级
+中。理由：该论文针对长序列全景三维重建中“全景结构未被充分用于位姿优化”的问题，提出结构清晰的全景位姿图优化思路，主题与三维重建和多视图几何方向直接相关；但摘要仅给出方法框架与概括性实验结论，未提供可核验的定量细节，适合作为方向追踪阅读，是否精读需结合后续获取的全文实验信息判断。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Panoramic cameras capture the full $360^\circ$ surroundings in a single shot, allowing large environments to be scanned efficiently as long panoramic sequences. Existing methods reconstruct such sequences by projecting each panorama into perspective views and processing them in short chunks with feed-forward geometry transformers. However, they either ignore the fact that views from the same panorama share an optical center and have fixed relative rotations, or exploit it only before optimization, leaving the poses within each chunk unrefined. We propose LoP3R, which incorporates this panoramic structure into global optimization. Its panoramic pose graph represents each panorama as a single node from which the perspective view poses are derived through fixed rotations, so that the structure holds by construction, while the per-view motion estimates serve as edges that jointly refine camera motion. Experiments on multiple benchmarks show that LoP3R achieves state-of-the-art accuracy with high computational efficiency and consistent gains across reconstruction backbones.
@@ -570,6 +1101,48 @@ Panoramic cameras capture the full $360^\circ$ surroundings in a single shot, al
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** Embodied / Robotics / AR Applications
 **Matched keywords:** scene reconstruction, camera calibration, manipulation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation
+- 作者：Yang Yi, Heqing Yang, Haojun Xu, Linjiang Huang, Si Liu
+- 出版日期：2026-12-02T18:52:12Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；次分类为 Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.04330) / [PDF](https://arxiv.org/pdf/2612.04330)
+
+### 一句话总结
+论文提出 StageCraft：一个无需训练、在机器人执行前先“排练”动作的代理式框架。它通过迭代重建任务相关的铰接式 3D 场景并形成可重置沙箱，使候选动作背后的空间假设可被检查和修正。
+
+### 研究问题
+机器人操作需要推理场景的几何与铰接结构，但候选动作背后的空间假设往往是隐含的。论文关注的问题是：如何在机器人执行前把这类假设显式化、可检查，并在失败后据此修正动作或场景，再进行重规划。
+
+### 核心思路/方法
+- StageCraft 是一个 training-free 的 agentic framework；本文的核心做法是让动作先于机器人执行被“rehearse”。
+- 输入包括 RGB 视图、估计深度、物体掩码、相机标定与机器人状态；框架据此迭代重建任务相关的铰接式 3D 场景，并作为可重置沙箱使用。
+- 排练失败后，代理会检查失败原因，修正动作或场景，然后重新规划。
+- 在把轨迹发送给机器人之前，StageCraft 会按任务特定标准审查轨迹、验证源观测是否为最新，并检查速度限制。
+- 受保护执行产生的观测会用于下一次场景更新；排练与执行证据还会指导可复用场景资产、铰接模型与技能的保留和细化。
+- 摘要提到使用由 Depth Anything 3 从 RGB 估计的深度。
+
+### 主要贡献
+- 提出 StageCraft：一个无需训练、以排练为核心的闭环机器人操作框架，使动作假设可在执行前被检查。
+- 构建了从 RGB 视图、估计深度、物体掩码、相机标定和机器人状态迭代重建任务相关铰接式 3D 场景的流程，并将其作为可重置沙箱。
+- 引入了执行前轨迹审查机制，包括任务特定标准、源观测时效性验证和速度限制检查。
+- 将排练与执行证据用于可复用场景资产、铰接模型和技能的保留与细化。
+- 摘要给出的结果为：在 34 个任务族、46 个基准实例中成功 21 个（45.65%），实例平均 native terminal score 为 54.02/100；排练占所有记录控制步的 61.6%；在共同成功实例上，相比 Agent-as-Policy，在记忆任务中机械臂运动命令少 55.7%、native steps 少 12.0%。
+
+### 局限性
+- 摘要仅给出总体成功率与部分效率对比，未提供各任务族细分结果、失败类型分布或消融实验细节；这些信息摘要未提供足够信息。
+- 摘要未说明 3D 重建质量、深度估计误差或掩码误差对排练与执行效果的具体影响；摘要未提供足够信息。
+- 摘要未给出实时性、计算开销或真实机器人部署规模的详细信息；摘要未提供足够信息。
+- 摘要提到排练占所有记录控制步的 61.6%，但未说明该比例对效率与成功率的权衡影响；摘要未提供足够信息。
+
+### 阅读优先级
+中。理由：论文主题同时涉及 3D 重建与机器人操作，且“执行前排练 + 闭环场景重建”的问题设定较清晰，摘要也给出了量化结果；但摘要未展开实验细节、消融与真实部署信息。若关注机器人操作中的场景重建闭环或执行前验证，值得进一步阅读全文；若只关心成熟实验结论，则需谨慎。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -587,6 +1160,45 @@ Robot manipulation requires reasoning about the geometry and articulation of a s
 **Matched keywords:** pose estimation, dense reconstruction, robotics
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：VIStream: Visual-Inertial Fusion with Streaming 3D Model for Robust Tracking and Dense Reconstruction
+- 作者：Yuantai Zhang, Artem Voronov, Hongjia Zhai, Xingxing Zuo
+- 出版日期：2026-12-02T16:43:27Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；次级分类未提供
+- 链接：摘要页 https://arxiv.org/abs/2612.04142 ；PDF https://arxiv.org/pdf/2612.04142
+
+### 一句话总结
+VIStream 将流式 3D 模型与视觉-惯性估计器紧耦合，用于稳健位姿估计与实时度量尺度稠密重建。
+
+### 研究问题
+流式 3D 模型虽支持在线稠密重建，但存在累积位姿漂移与尺度不一致，影响机器人场景中的可靠性；视觉-惯性估计器虽能提供度量运动信息，但在视觉观测退化时仍然脆弱。论文旨在结合两者以提升稳健性与度量尺度重建能力。
+
+### 核心思路/方法
+- 构建紧耦合系统，将流式 3D 模型与视觉-惯性估计器结合，同时服务于稳健位姿估计和实时度量尺度稠密重建。
+- 提出无特征视觉-惯性初始化方法，在短观测窗口内基于预测几何与惯性测量稳健估计最小初始状态集。
+- 在流式估计中引入模型派生因子，将模型预测与传感器测量在统一图优化框架内紧融合。
+- 针对模型预测中的漂移与尺度变化，提出模型自适应参数，包括共享几何对齐与逐帧深度尺度。
+- 采用混合关键帧架构与异步 CPU-GPU 执行，以支持实时估计与流式模型推理并行。
+
+### 主要贡献
+- 提出 VIStream，一种将流式 3D 模型与视觉-惯性估计器紧耦合的系统。
+- 提出无特征视觉-惯性初始化方法。
+- 引入模型派生因子与统一图优化框架进行紧融合。
+- 提出共享几何对齐与逐帧深度尺度组成的模型自适应参数。
+- 设计混合关键帧架构与异步 CPU-GPU 执行以支持实时运行。
+- 摘要报告实验覆盖室内外环境、不同运动模式与视觉退化条件；相较基线，在 Oxford Spires 上 ATE 降低 13%，在 KITTI-360 上平均相对平移误差降低 32%；在 Oxford Spires 上 10 cm 阈值 F1 从 0.16 提升至 0.45；在 UMA-VI 视觉退化条件下取得最高成功率。
+
+### 局限性
+摘要未提供足够信息。摘要未说明方法的具体失效条件、计算资源需求上限、极端场景表现或失败案例分析。
+
+### 阅读优先级
+高。理由：该论文直接针对流式 3D 模型与视觉-惯性融合中的位姿漂移、尺度不一致和视觉退化问题，摘要给出了明确的定量改进结果，且涉及实时稠密重建与机器人可靠性，主题集中且应用指向明确。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Streaming 3D models enable online dense reconstruction, but accumulated pose drift and inconsistent scale limit their reliability in robotics. Visual-inertial estimators provide metric motion information yet remain vulnerable to degraded visual observations. We present VIStream, a tightly coupled system that combines a streaming 3D model with a visual-inertial estimator for robust pose estimation and real-time metric-scale dense reconstruction. VIStream incorporates a feature-free visual-inertial initialization method that robustly and reliably estimates the minimal set of initial states from predicted geometry and inertial measurements within short observation windows. During streaming estimation, we introduce model-derived factors that tightly fuse model predictions with sensory measurements within a unified graph optimization framework. To accommodate drift and scale variation in model predictions, we propose model adaptation parameters comprising shared geometric alignment and per-frame depth-scale. A hybrid keyframe architecture and asynchronous CPU-GPU execution enable real-time estimation alongside streaming model inference. Extensive experiments across indoor and outdoor environments, varied motion regimes, and visually degraded conditions demonstrate accurate odometry, robust tracking, and finely detailed metric reconstruction. Compared with baselines, VIStream reduces ATE by 13% on Oxford Spires and mean relative translation error by 32% on KITTI-360. It also significantly improves dense reconstruction quality on the Oxford Spires dataset, increasing the F1 score at a 10 cm from 0.16 to 0.45. On UMA-VI, VIStream achieves the highest success rate under visually degraded conditions. More visualization results and source code will be made available on our project page: https://rcl-robotics.github.io/VIStream/.
@@ -600,6 +1212,49 @@ Streaming 3D models enable online dense reconstruction, but accumulated pose dri
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** None
 **Matched keywords:** feature matching
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：MicroGlue: Local Feature Matching and Translation Estimation for Stitching Materials Micrographs
+- 作者：Zhiming Wu, Boyuan Ma
+- 出版日期：2026-12-02T14:27:56Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；二级分类：摘要未提供足够信息
+- 链接：[摘要](https://arxiv.org/abs/2612.03910) / [PDF](https://arxiv.org/pdf/2612.03910)
+
+### 一句话总结
+MicroGlue 面向材料显微图像的拼接问题，结合 SuperPoint 特征提取、经监督微调的 LightGlue 匹配器与位移分箱的平移估计流程，旨在提升相邻瓦片之间以平移为主的配准准确度。
+
+### 研究问题
+材料显微图像的成像系统限制了视场，需要将相邻瓦片拼接成宽场图像，以观察更大范围内的微观结构分布，并为后续三维重建与定量表征提供连续图像数据。通用匹配器未针对材料显微图像的特点，也未针对主要以平移关系为主的瓦片对进行适配；重复纹理、弱纹理和光度差异会导致错误局部匹配，进而造成瓦片错位。摘要未提供足够信息说明该问题在更广泛场景下的具体量化表现。
+
+### 核心思路/方法
+摘要给出的方法由三部分组成：
+1. 使用 SuperPoint 进行特征提取；
+2. 使用经监督微调的 LightGlue 作为匹配器；
+3. 采用位移分箱（displacement-binning）流程估计相邻瓦片之间的相对平移。
+
+在训练数据构建方面，作者从通用 COCO 图像和材料显微图像中构造以平移关系关联的图像对，并使用 dark 增强引入光度退化、使用 micro 增强模拟显微成像中的暗角。相对平移估计通过对候选位移进行分箱实现。
+
+### 主要贡献
+- 提出 MicroGlue，将 SuperPoint、监督微调的 LightGlue 与位移分箱平移估计结合，用于材料显微瓦片的相对平移配准。
+- 针对材料显微图像与平移主导的瓦片对构建训练图像对，并通过 dark 与 micro 增强模拟光度退化和暗角。
+- 在 600 对独立采集的真实材料显微瓦片测试集上，摘要报告 MicroGlue 相比原始 SuperPoint + LightGlue 基线，SR@8 与 SR@13 分别提升 31.17 和 31.33 个百分点。
+- 摘要称结果表明 MicroGlue 在材料显微图像平移配准上优于基线，并为宽场显微拼接及后续分析提供可行途径。
+
+### 局限性
+- 摘要未提供足够信息说明方法在非平移主导、存在明显旋转或尺度变化的瓦片对上的表现。
+- 摘要未提供足够信息说明 600 对测试集的材料种类、成像条件、分辨率范围及数据分布。
+- 摘要未提供足够信息说明与除 SuperPoint + LightGlue 之外的其他匹配方法的对比结果。
+- 摘要未提供足够信息说明位移分箱的具体参数、搜索范围与失败案例。
+- 摘要未提供足够信息说明拼接最终宽场图像的质量评价或下游三维重建、定量表征的验证结果。
+- 摘要未提供足够信息说明计算效率、推理时间或实际部署成本。
+
+### 阅读优先级
+中。理由：该论文针对材料显微图像拼接中的平移配准问题提出明确的方法组合与数据增强策略，并报告了相对基线的显著指标提升，对显微图像拼接和局部特征匹配应用有参考价值；但摘要未提供足够信息判断其在更复杂几何变换、跨材料泛化及完整拼接流程中的表现，因此优先级定为中。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -617,6 +1272,46 @@ The imaging system limits the field of view of materials micrographs. Stitching 
 **Matched keywords:** SLAM, visual SLAM, bundle adjustment
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：WildFlow: Monocular Dynamic SLAM via Online Flow Residual Learning
+- 作者：Namtae Kim, Haebeom Jung, Jaesik Park
+- 出版日期：2026-12-02T14:09:03Z
+- 分类：3D Reconstruction & Multi-view Geometry
+- 链接：[摘要](https://arxiv.org/abs/2612.03881) / [PDF](https://arxiv.org/pdf/2612.03881)
+
+### 一句话总结
+WildFlow 是一种单目动态 SLAM 流程，它通过在线学习光流残差的逐像素不确定性来降低动态物体对相机跟踪的影响。
+
+### 研究问题
+多数视觉 SLAM 系统假设场景静态，因此在动态环境中，跟踪与重建精度可能受限。论文关注的是：在单目 RGB 输入且不预定义语义类别的条件下，如何利用光流中的运动证据抑制动态物体对相机跟踪的干扰。
+
+### 核心思路/方法
+- 从光流中在线学习逐像素不确定性，并用预测的不确定性降低动态物体对相机跟踪的影响。
+- 将刚性流稳健拟合到光流，并把两者差异定义为光流残差。
+- 使用来自多个关键帧的噪声残差训练一个预测器；该预测器以预训练视觉特征为条件，而不是直接识别动态区域。这样，其他关键帧中的运动证据可以影响视觉特征相似像素处的不确定性预测。
+- 预测的不确定性用于在 bundle adjustment 中重新缩放对应关系的置信度。
+- 系统仅使用单目 RGB 输入，不依赖预定义语义类别。
+
+### 主要贡献
+- 提出 WildFlow 单目动态 SLAM 流程，核心是在线从光流残差学习逐像素不确定性。
+- 采用“学习不确定性”而非“直接用残差”的方式处理动态物体影响，摘要称消融显示前者跟踪误差更低。
+- 在 Bonn、TUM、Wild-SLAM 和 DROID-W 上，摘要称 WildFlow 在所比较方法中取得最佳平均相机跟踪精度。
+- 在评估的室内基准上以约 10 FPS 运行。
+
+### 局限性
+- 摘要仅报告了平均相机跟踪精度和约 10 FPS 的室内基准处理速度，未提供重建精度、失败案例、极端动态场景表现等细节。
+- 摘要未提供方法对光流质量、关键帧选择、预训练视觉特征依赖程度的具体分析。
+- 摘要未提供内存占用、实时性在更复杂场景中的表现、与语义方法的具体对比等细节。
+- 摘要未提供足够信息说明其在户外或大规模场景中的泛化能力。
+
+### 阅读优先级
+中。理由：该论文聚焦单目动态 SLAM 中“在线学习光流残差不确定性”这一较明确的技术路线，摘要给出了多基准的平均跟踪精度结论和消融结论；但摘要未展开实验细节与局限性，适合作为动态 SLAM 相关研究方向的中等优先级阅读。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Most visual SLAM systems assume a static scene, which can limit tracking and reconstruction accuracy in dynamic environments. We present WildFlow, a monocular dynamic SLAM pipeline that learns per-pixel uncertainty online from optical flow. The predicted uncertainty reduces the influence of dynamic object on camera tracking. We robustly fit rigid flow to optical flow and define the differences between them as flow residuals. We use these noisy residuals from multiple keyframes to train a predictor conditioned on pretrained visual features, rather than to identify dynamic regions directly. This allows motion evidence from other keyframes to inform uncertainty predictions at pixels with similar visual features. The predicted uncertainty rescales correspondence confidence in bundle adjustment. Our system uses monocular RGB input without predefined semantic categories. Across Bonn, TUM, Wild-SLAM, and DROID-W, WildFlow achieves the best average camera tracking accuracy among the compared methods. Ablations show that learning uncertainty from flow residuals yields lower tracking error than using the residuals directly. The system processes the evaluated indoor benchmarks at around 10 FPS.
@@ -630,6 +1325,43 @@ Most visual SLAM systems assume a static scene, which can limit tracking and rec
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** None
 **Matched keywords:** multi-view geometry estimation, camera pose estimation, pose estimation, feature matching, scene understanding
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：ICCF: Learning In Context Consistent Features via Discriminative Objective
+- 作者：Bartosz Świrta, Mikołaj Zieliński, Grzegorz Wilczyński, Dominiki Belter, Przemysław Spurek, Tomasz Trzciński
+- 出版日期：2026-12-02T13:31:35Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；无二级分类
+- 链接：摘要页 https://arxiv.org/abs/2612.03826 ；PDF https://arxiv.org/pdf/2612.03826 ；项目页 https://swirtab.github.io/ICCF/
+
+### 一句话总结
+该论文提出 ICCF 框架，将 2D 视觉模型的语义特征与重建模型的几何特征融合，并通过判别性目标训练小型神经网络，以获得在上下文窗口内既局部可区分又 3D 一致的上下文一致特征。
+
+### 研究问题
+论文关注现代图像编码器（如 DINO 家族）在高层任务之外也被用于多视角几何估计模型，但可靠场景理解要求模型能够利用上下文而非单视角进行推断。为此，需要一种能够融合语义与几何信息、并产生上下文内 3D 一致特征的方法。
+
+### 核心思路/方法
+- 融合来自 2D 视觉模型的语义特征与来自重建模型的几何特征，目标是获得上下文内 3D 一致的特征。
+- 通过判别性目标训练一个小型神经网络，使学到的特征在上下文窗口内同时具备局部区分性和 3D 一致性。
+- 约束学习到的特征与原图像编码器的特征空间保持对齐，以保留其高层属性。
+- 方法按设计具有因果性，并可在自监督模式下训练，从而提供所需灵活性。
+
+### 主要贡献
+- 提出 ICCF 框架，用于融合 2D 视觉模型与重建模型的语义和几何特征，得到上下文内 3D 一致特征。
+- 设计判别性目标训练小型网络，使特征兼具局部区分性与上下文内 3D 一致性，同时保持与原图像编码器特征空间对齐。
+- 方法具有因果性设计，并支持自监督训练。
+- 在特征匹配、标签传播、分割、3D 提升和相机位姿估计等综合实验集上评估方法，展示所学特征可在 2D 与 3D 场景中可靠关联。
+- 摘要未提供足够信息说明各实验的具体数据集、指标数值与消融结果。
+
+### 局限性
+摘要未提供足够信息说明方法的具体失败情形、计算开销、对特定编码器或重建模型的依赖程度，以及实验覆盖范围之外的限制。
+
+### 阅读优先级
+中。理由：该论文面向 3D 重建与多视角几何中的特征学习问题，提出融合语义与几何特征并强调上下文一致性的框架，且覆盖特征匹配、分割、3D 提升与相机位姿估计等多类任务，具有一定相关性；但摘要未给出具体实验数值、对比基线细节和消融结果，是否值得优先精读需结合全文实验部分进一步判断。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -647,6 +1379,47 @@ Modern computer vision and scene understanding has been heavily influenced by po
 **Matched keywords:** correspondence prediction, bundle adjustment
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：GyroViBA: Gyroscope-Guided Correspondence and Differentiable Bundle Adjustment for Visual Odometry
+- 作者：Yuqing Wang, Xiaoji Niu, Yan Wang, Hailiang Tang, Jian Kuang, Tisheng Zhang
+- 出版日期：2026-12-02T12:36:49Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；二级分类未提供
+- 链接：[摘要](https://arxiv.org/abs/2612.03749) / [PDF](https://arxiv.org/pdf/2612.03749)
+
+### 一句话总结
+提出一种由陀螺仪引导的自监督视觉里程计框架 GyroViBA，利用陀螺仪提供的旋转信息辅助特征对应估计，并通过带旋转约束的可微 Bundle Adjustment 联合优化与监督特征学习，以应对剧烈旋转导致的运动模糊问题。
+
+### 研究问题
+论文关注剧烈相机运动（尤其是曝光期间的快速旋转）造成的严重运动模糊问题。运动模糊会破坏视觉结构和特征对应，而 Bundle Adjustment 依赖可用的视觉观测，因此无法恢复严重模糊图像中丢失的运动信息。
+
+### 核心思路/方法
+GyroViBA 是一个陀螺仪引导的自监督视觉里程计框架，核心是利用陀螺仪提供的互补旋转信息，同时服务于特征对应估计和几何学习。
+
+- **前端**：将陀螺仪推导的帧间旋转投影到图像平面，用于预测特征位置，再通过视觉匹配进行细化；同时利用预测残差和传播的陀螺仪不确定性，自适应调整搜索半径、图像金字塔和图像块大小。
+- **后端**：将陀螺仪推导的旋转约束与视觉重投影因子通过可微 Bundle Adjustment 联合优化，使几何梯度能够在没有真值位姿或对应标注的情况下监督特征学习。
+
+### 主要贡献
+- 提出 GyroViBA 框架，将陀螺仪旋转信息同时用于前端特征对应预测和后端几何优化。
+- 在前端利用陀螺仪预测特征位置，并结合预测残差与陀螺仪不确定性自适应调整搜索参数。
+- 在后端通过可微 Bundle Adjustment 联合优化陀螺仪旋转约束与视觉重投影因子，实现无需真值位姿和对应标注的特征学习监督。
+- 在 UZH-FPV 和 VCU-RVI Motion 数据集上进行实验：相比最强基线，在 UZH-FPV 上平均 ATE 和 ARE 分别降低 15.5% 和 23.3%；在 VCU-RVI Motion 上成功处理全部六个序列，相比 KLT 的 ATE 和 ARE 分别降低 39.2% 和 23.1%。
+- 在自采集 GoPro 序列上的实验进一步验证了陀螺仪辅助对应预测与旋转约束学习的互补作用，尤其在高角运动条件下。
+
+### 局限性
+- 摘要未提供足够信息说明方法在低角运动或陀螺仪噪声较大场景下的表现。
+- 摘要未提供足够信息说明计算开销、实时性以及可微 Bundle Adjustment 的具体效率。
+- 摘要未提供足够信息说明对陀螺仪与相机之间时间同步或外参标定的依赖程度。
+- 摘要未提供足够信息说明在无陀螺仪或陀螺仪失效情况下的退化行为。
+- 摘要未提供足够信息说明自采集 GoPro 序列的规模、场景多样性和评价细节。
+
+### 阅读优先级
+**高**。理由：该论文直接针对视觉里程计中快速旋转与运动模糊导致观测丢失的关键问题，提出陀螺仪引导的前后端协同方案，并在两个公开数据集上给出明确的定量提升，主题与 3D 重建、多视图几何和视觉里程计密切相关；但摘要未展开方法实现细节与局限性，适合进一步阅读全文以核实实验设置和泛化能力。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Aggressive camera motion, particularly rapid rotation during exposure, can cause severe motion blur, degrading visual structures and feature correspondence. Since bundle adjustment (BA) relies on available visual observations, it cannot recover motion information lost in severely blurred images. To address this limitation, we propose GyroViBA, a gyroscope-guided self-supervised visual odometry (VO) framework that exploits complementary rotational information for both feature correspondence estimation and geometric learning. In the frontend, gyroscope-derived inter-frame rotations are projected onto the image plane to predict feature locations, which are refined through visual matching. Prediction residuals and propagated gyroscope uncertainty are further used to adapt the search radius, image pyramid, and patch size. In the backend, gyroscope-derived rotation constraints are jointly optimized with visual reprojection factors through differentiable BA, enabling geometric gradients to supervise feature learning without ground-truth poses or correspondence annotations. Extensive experiments on UZH-FPV and VCU-RVI Motion demonstrate the effectiveness of GyroViBA. Compared with the strongest baselines, it reduces average ATE and ARE by 15.5\% and 23.3\%, respectively, on UZH-FPV. On VCU-RVI Motion, it successfully processes all six sequences, reducing ATE and ARE by 39.2\% and 23.1\%, respectively, compared with KLT. Experiments on self-collected GoPro sequences further validate the complementary contributions of gyroscope-assisted correspondence prediction and rotation-constrained learning, particularly under high angular motion.
@@ -660,6 +1433,50 @@ Aggressive camera motion, particularly rapid rotation during exposure, can cause
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** Embodied / Robotics / AR Applications
 **Matched keywords:** scene reconstruction, embodied AI, simulation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Complete3D: Unified 3D Scene Reconstruction and Completion
+- 作者：Zirui Wang, Weikai Huang, Jieyu Zhang, Xiang Li, James M. Rehg, Zhongzheng Ren
+- 出版日期：2026-12-02T10:37:29Z
+- 分类：主分类 3D Reconstruction & Multi-view Geometry；次分类 Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.03578) / [PDF](https://arxiv.org/pdf/2612.03578)
+
+### 一句话总结
+Complete3D 提出一个统一框架，在保留观测区域几何与外观的前提下，对捕获或由图像预测的点云进行三维场景补全，并服务于机器人仿真与具身 AI。
+
+### 研究问题
+论文针对真实世界三维采集因遮挡和视角覆盖有限而不完整的问题。摘要指出，重建方法能恢复观测表面但补全能力有限，补全方法则存在改变已观测几何的风险。因此需要同时兼顾“忠实重建观测区域”与“合理补全未知区域”的统一方案。
+
+### 核心思路/方法
+摘要给出三项核心设计：
+1. 整合空间对齐的多模态证据，用于区分已观测表面、已观测自由空间和未知区域；
+2. 在解码空间引入保持目标，对观测支持区域的结构、几何和外观生成施加约束，同时允许学习先验补全未知空间，且不需要额外的推理时优化；
+3. 采用特权教师—学生适配，用更丰富观测的预测训练稀疏真实采集，避免把不完整扫描当作完整真值。
+
+方法输入包括捕获或图像预测的点云，并可选使用带位姿图像和布局引导。
+
+### 主要贡献
+- 提出统一的三维场景重建与补全框架 Complete3D。
+- 通过多模态证据融合区分观测表面、观测自由空间与未知区域。
+- 通过解码空间保持目标，在补全未知区域的同时约束观测支持区域，降低对已观测几何的改动风险。
+- 通过特权教师—学生适配处理稀疏真实采集的监督问题。
+- 摘要报告：使用图像预测点云时，相对 GenRecon，在 ScanNet++ 上观测区域 Chamfer 距离降低 22.6%，在 Replica 上降低 44.4%；未观测区域召回率分别提升 7.1 和 7.2 个百分点。
+- 摘要指出补全后的场景可支持点目标导航，从而把不完整捕获转化为可用于具身 AI 的功能性仿真环境。
+
+### 局限性
+- 摘要未提供足够信息说明方法在极端稀疏视角、动态场景或大规模室外场景中的表现。
+- 摘要未提供足够信息说明计算开销、推理速度、内存占用及模型规模。
+- 摘要未提供足够信息说明对可选带位姿图像和布局引导的依赖程度及缺失时的性能变化。
+- 摘要未提供足够信息说明失败案例、误差分布及与更多基线方法的全面比较。
+- 摘要未提供足够信息说明“点目标导航”实验的具体设置与评价指标。
+
+### 阅读优先级
+高。理由：该论文同时面向三维重建与补全的统一建模，涉及观测保持、未知区域补全和稀疏真实数据监督，并给出明确的量化改进；其应用指向机器人仿真与具身 AI，与主分类和次分类均直接相关。若关注三维场景补全、仿真环境构建或具身 AI 数据生成，值得优先阅读。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -677,6 +1494,45 @@ Robot simulation and embodied AI require complete, faithful 3D environments, yet
 **Matched keywords:** scene reconstruction, geometric reconstruction, Gaussian Splatting, novel view synthesis, view synthesis, scene representation, splatting, autonomous driving, simulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：ExRaGS: Explaining Radar Observations with Gaussian Splatting for Scene Reconstruction and Synthesis
+- 作者：Shuocheng Yang, Zikun Xu, Jiahao Wang, Jianqiang Wang, Shaobing Xu
+- 出版日期：2026-12-02T01:17:38Z
+- 分类：主分类 3D Reconstruction & Multi-view Geometry；次分类 Neural Scene Representations & Rendering、Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.02961 ；PDF https://arxiv.org/pdf/2612.02961
+
+### 一句话总结
+ExRaGS 提出一种端到端的 Gaussian splatting 框架，用一个统一的前向模型同时解释雷达的直接回波形成与结构化伪影生成，从而实现可复用的雷达场景重建与新视角合成。
+
+### 研究问题
+面向自动驾驶的传感器仿真需要场景重建与新视角合成，雷达因在恶劣天气下的鲁棒性而具有重要价值。但论文指出，构建可复用的雷达场景表示存在困难：原始测量把静态场景几何与成像效应（包括运动畸变和结构化伪影）纠缠在一起。因此，问题是如何将静态几何与这些成像效应解耦，使共享的场景几何能够解释不同采集条件下的雷达观测。
+
+### 核心思路/方法
+论文提出 ExRaGS，其核心是通过一个统一前向模型来解释雷达观测，该模型包含“直接回波形成”和“结构化伪影生成”两部分：
+
+- **可微分的分波束高斯光栅化器**：考虑扫描内运动与 FMCW 距离偏移，使共享场景几何可以解释不同采集条件下的直接回波。
+- **伪影倾向（artifact propensities）建模**：在每个波束内，对接收机饱和以及来自同一投影高斯的重复回波进行建模，从而把伪影模式关联到持续存在的场景来源，而不是让底层几何去吸收这些伪影。
+
+### 主要贡献
+根据摘要可归纳的贡献包括：
+
+1. 提出端到端的 Gaussian splatting 框架 ExRaGS，用统一前向模型同时解释雷达直接回波形成与结构化伪影生成。
+2. 设计可微分分波束高斯光栅化器，显式考虑扫描内运动与 FMCW 距离偏移，使共享几何能跨采集条件解释直接回波。
+3. 通过伪影倾向建模接收机饱和与重复回波，将伪影模式与持续场景来源关联，而非归入几何。
+4. 在 Boreas 与 Oxford Radar RobotCar 数据集上，在留出视角合成和几何重建两方面均取得 state-of-the-art；在不再进一步优化的情况下重访场景时，相较 RadarSplat 的 PSNR 分别提升 2.17 与 2.28 dB。
+5. 在作者的真实世界录制数据上评估，进一步验证了跨不同轨迹与驾驶速度的一致场景级地图复用。
+
+### 局限性
+摘要未提供足够信息说明方法的具体失败情形、计算开销、对特定雷达硬件或数据采集条件的依赖程度，也未给出定量结果的完整实验设置与消融细节。因此，无法基于摘要判断其局限性。
+
+### 阅读优先级
+**高**。理由：该论文直接针对雷达场景表示中“几何与成像伪影纠缠”这一关键问题，提出统一前向模型与可微分光栅化方案，并在两个公开雷达数据集上报告了明确的定量提升（PSNR +2.17/+2.28 dB）以及跨轨迹、跨速度的地图复用验证；对雷达仿真、自动驾驶感知与神经场景表示方向具有较强相关性。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Scene reconstruction and novel view synthesis enable realistic sensor simulation for autonomous driving, where radar is particularly valuable for its robustness in adverse weather. However, building a reusable radar scene representation is challenging because raw measurements entangle static scene geometry with imaging effects, including motion distortion and structured artifacts. We introduce ExRaGS, an end-to-end Gaussian splatting framework that explains radar observations through a unified forward model of direct-return formation and structured artifact generation. Our differentiable beamwise Gaussian rasterizer accounts for intra-scan motion and FMCW range shifts, allowing a shared scene geometry to explain direct returns across varying acquisition conditions. Within each beam, we model receiver saturation and repeated echoes from the same projected Gaussians via artifact propensities, linking artifact patterns to persistent scene sources rather than absorbing them into the underlying geometry. On Boreas and Oxford Radar RobotCar, ExRaGS achieves state-of-the-art performance in both held-out view synthesis and geometric reconstruction, and improves PSNR by $2.17$ and $2.28\,\text{dB}$ over RadarSplat, respectively, when revisiting scenes without further optimization. Evaluations on our real-world recordings further validate consistent scene-level map reuse across distinct trajectories and driving speeds.
@@ -690,6 +1546,39 @@ Scene reconstruction and novel view synthesis enable realistic sensor simulation
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** Neural Scene Representations & Rendering
 **Matched keywords:** 3D reconstruction, Gaussian Splatting, 3D Gaussian Splatting, 3DGS, splatting
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：3D reconstruction and phenotyping of plants in field conditions using drone-based and 360-degree panoramic imaging
+- 作者：Shambhavi Joshi, Ashlyn Rairdin, Elizabeth Tranel, Talukder Jubery, Soumik Sarkar, Asheesh K. Singh, Arti Singh, Baskar Ganapathysubramanian, Adarsh Krishnamurthy
+- 出版日期：2026-12-01T22:04:37Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；次分类为 Neural Scene Representations & Rendering
+- 链接：摘要页 https://arxiv.org/abs/2612.02831；PDF https://arxiv.org/pdf/2612.02831
+
+### 一句话总结
+论文在田间条件下比较了三种成像平台与四种神经三维重建方法在植物几何重建和冠层性状测量上的表现，指出渲染图像质量不能可靠代表几何一致性或性状稳定性。
+
+### 研究问题
+论文关注的问题是：神经三维重建方法通常以渲染图像质量作为比较依据，而不是以重建几何的质量作为依据，而植物性状恰恰是从几何中测量的；此外，已有植物神经重建研究多在室内进行。因此，论文要在田间条件下比较不同成像平台和神经重建方法所重建的几何以及冠层性状表现。
+
+### 核心思路/方法
+论文对田间种植的大豆和绿豆植株，在三个不同时间点，分别使用手持智能手机、无人机和地面机器人上的 360 度相机进行成像；随后使用 Nerfacto、Instant-NGP、3D Gaussian Splatting（3DGS）和 2D Gaussian Splatting（2DGS）四种神经重建方法进行重建。论文以近距离手持重建作为无人机和 360 度重建的几何参考，并从重建结果中测量单株植物的冠层高度和投影冠层面积。
+
+### 主要贡献
+- 在田间条件下比较了三种成像平台与四种神经重建方法的重建几何和冠层性状，而不仅仅比较渲染图像质量。
+- 发现渲染图像质量与几何一致性、性状稳定性之间关系较弱。
+- 报告了不同方法的具体表现：无人机 3DGS 重建图像质量高，但冠层上方存在漂浮几何，影响性状测量；Nerfacto 重建虽然图像质量低，但与手持参考的几何一致性最好；360 度机器人重建的冠层面积接近无人机结果，但高度不可靠。
+- 结论建议：植物表型中的神经重建方法应同时依据几何一致性、性状可靠性和渲染图像质量进行比较；总体上 2DGS 兼具较高图像质量和稳定性状测量，无人机配合 2DGS 或 Nerfacto 是田间测量植物性状的实用平台。
+
+### 局限性
+摘要未提供足够信息说明数据集规模、误差定量指标、统计显著性、不同物种间的差异细节、计算成本或方法泛化性等局限。
+
+### 阅读优先级
+中。理由：该论文直接比较田间植物表型中的神经三维重建方法与成像平台，并给出“渲染质量不等于几何/性状可靠性”的结论，对三维重建与植物表型交叉方向有参考价值；但摘要未提供定量实验细节，是否精读需结合对方法细节和实验数据的需求判断。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -707,6 +1596,40 @@ Neural 3D reconstruction methods are usually compared by the quality of their re
 **Matched keywords:** 3D reconstruction, SLAM, visual SLAM, bundle adjustment, camera calibration, manipulation, localization, AR, simulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：RACE: Real-Time Adaptive Camera Calibration via Control Theory
+- 作者：Hemant Kumar, Kaustubh Joshi, Nikhil Chopra
+- 出版日期：2026-12-01T21:40:38Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；次分类为 Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.02807)｜[PDF](https://arxiv.org/pdf/2612.02807)
+
+### 一句话总结
+RACE 将在线相机内参标定建模为自适应估计问题，基于 Lyapunov 稳定自适应律，从流式视觉观测中持续更新内参，并与 Visual-SLAM 耦合，以应对内参漂移。
+
+### 研究问题
+论文指出，许多具身感知系统依赖静态离线标定，并假设相机参数固定；但内参可能因热效应、机械扰动、变焦或对焦变化、出厂标定不完美而偏离。这种偏离会随时间降低感知性能。因此，论文关注的问题是如何从流式视觉观测中连续在线标定相机内参，而不是依赖传统批量优化、启发式自标定或学习式方法。
+
+### 核心思路/方法
+RACE 通过 Lyapunov 稳定的自适应律更新内参，并在已知几何、无噪声观测和持续激励条件下，声称可实现全局指数收敛并恢复真实参数。与批量优化、启发式自标定或学习式方法不同，RACE 直接作用于流式数据，不需要训练数据、bundle adjustment 或微调。论文将在线相机标定表述为具有严格稳定性与收敛保证的自适应估计问题。面向实际部署，作者将 RACE 与 Visual-SLAM（ORB-SLAM3）集成，形成耦合系统 RACE+VSLAM，并通过小增益输入输出分析刻画其稳定性。
+
+### 主要贡献
+- 提出 RACE：一种从流式视觉观测中连续在线标定相机内参的框架。
+- 使用 Lyapunov 稳定自适应律更新内参，并给出全局指数收敛及在特定条件下恢复真实参数的理论保证。
+- 将在线相机标定形式化为具有严格稳定性与收敛保证的自适应估计问题。
+- 将 RACE 与 ORB-SLAM3 集成，形成耦合系统，并用小增益输入输出分析刻画稳定性。
+- 在仿真以及 EuRoC、TUM RGB-D、EuRoC-Raw 等公开基准上进行实验，报告了快速收敛、对内参漂移的鲁棒性以及连续实时标定能力；在 EuRoC 上，与 Baseline 相比，耦合系统在初始扰动下将中位 ATE 最多降低 23.58%，在飞行中扰动下最多降低 47.18%。
+
+### 局限性
+摘要未提供足够信息说明计算开销、极端噪声或低激励条件下的失效模式、长期在线运行稳定性边界、对不同相机模型或场景规模的泛化能力，以及实验覆盖的完整细节。摘要仅给出在已知几何、无噪声观测和持续激励条件下的收敛保证，实际部署中这些条件的满足程度摘要未提供足够信息。
+
+### 阅读优先级
+中。理由：该论文将控制理论中的自适应估计与在线相机标定、Visual-SLAM 结合，问题明确，且给出稳定性与收敛保证，并在多个公开基准上报告了 ATE 改善；对具身感知、机器人、AR 和 3D 视觉中的长期在线标定具有潜在相关性。但摘要未提供方法实现细节、计算成本与失败条件等关键信息，是否高优先级需结合读者对在线标定或 Visual-SLAM 鲁棒性的具体需求判断。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Accurate camera intrinsics are fundamental to embodied perception systems, including autonomous robots, AR platforms, localization, 3D reconstruction, visual odometry, and manipulation. However, most systems rely on static offline calibration that assumes fixed camera parameters. In practice, intrinsics can deviate due to thermal effects, mechanical disturbances, zoom or focus changes, or imperfect factory calibration, degrading perception performance over time. This paper presents RACE, a framework for continuous online calibration of camera intrinsics from streaming visual observations. RACE updates intrinsic parameters through a Lyapunov-stable adaptive law that guarantees global exponential convergence and recovers the true parameters under known geometry, noise-free observations, and persistent excitation. Unlike conventional batch optimization based calibration, heuristic self-calibration, or learning-based approaches, RACE operates directly on streaming data without requiring training data, bundle adjustment, or finetuning. This work formulates online camera calibration as an adaptive estimation problem with rigorous stability and convergence guarantees. For practical real-world deployment, we integrate RACE with a Visual-SLAM (ORB-SLAM3), yielding a coupled system (RACE+VSLAM) whose stability is characterized through a small-gain input-output analysis. Extensive experiments in simulation and public benchmarks including EuRoC, TUM RGB-D, and EuRoC-Raw, demonstrates rapid convergence, robustness to intrinsic drift, and continuous real-time calibration. On EuRoC, coupled system reduces the median ATE by up to 23.58% under initial perturbations and 47.18% under mid-flight perturbations compared with the Baseline. These results highlight RACE's potential for long-term autonomous operation through continuous intrinsic adaptation without manual recalibration.
@@ -720,6 +1643,45 @@ Accurate camera intrinsics are fundamental to embodied perception systems, inclu
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** None
 **Matched keywords:** depth estimation, monocular depth
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Investigating the Robustness of Multi-Model Driving Perception to a Joint Physical Patch
+- 作者：Sergey Muravlev, Sergey Lavrushkin, Daniel Kanta, Georgii Bychkov, Dmitriy Vatolin
+- 出版日期：2026-12-01T19:52:51Z
+- 分类：3D Reconstruction & Multi-view Geometry
+- 链接：[摘要](https://arxiv.org/abs/2612.02676) / [PDF](https://arxiv.org/pdf/2612.02676)
+
+### 一句话总结
+本文展示了一个实时物理对抗补丁演示系统，表明单张打印的道路图案可同时干扰光流、单目深度估计与语义分割三类驾驶感知模型的输出。
+
+### 研究问题
+基于相机的自动驾驶系统依赖稠密感知模型，从视频中联合估计运动、几何与语义信息。论文关注的问题是：这类多任务感知流程在面对物理世界中的对抗性图案时是否稳健，以及是否应在多任务感知管线层面而非孤立模型层面评估物理对抗稳健性。
+
+### 核心思路/方法
+- 设计单一可打印的道路对抗补丁，使其同时作用于光流、单目深度估计和语义分割三类任务。
+- 在扩散模型的潜空间中对补丁进行优化，以兼顾视觉上合理、可打印的外观与跨任务的对抗效果。
+- 演示系统由配备相机的机器人小车在微型道路场景中行驶并实时回传视频，GPU 服务器上运行 RAFT、Depth-Anything-v2 与 PSPNet。
+- 观众可实时对比 RGB 输入与三个模型输出，观察补丁进入视野时同步出现的感知失效现象。
+
+### 主要贡献
+- 提出并演示了一个实时物理对抗补丁系统，展示单张打印道路图案对多类驾驶感知模型的联合干扰效果。
+- 采用扩散模型潜空间优化，使补丁在保持可打印与视觉合理性的同时具备跨任务对抗性。
+- 通过机器人小车与微型道路场景的实时演示，直观呈现多任务感知的同步失效。
+- 强调应在多任务感知管线层面评估物理对抗稳健性，而非仅评估单一模型。
+
+### 局限性
+- 摘要未提供足够信息说明补丁在不同光照、视角、距离与打印材质条件下的稳健性。
+- 摘要未提供足够信息说明定量实验结果、攻击成功率或与基线方法的对比。
+- 摘要未提供足够信息说明微型场景演示与真实道路场景之间的差距及可迁移性。
+- 摘要未提供足够信息说明防御措施或缓解策略的评估。
+
+### 阅读优先级
+中。理由：该工作以演示系统形式呈现，核心价值在于揭示多任务感知管线的物理对抗脆弱性，问题设定具有现实意义；但摘要未给出定量实验与系统评估细节，若关注对抗稳健性评测框架或多任务感知安全，值得进一步阅读全文确认实验规模与结论强度；若仅关注方法性能对比，则需待全文信息补充后再判断。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -737,6 +1699,43 @@ Camera-based autonomous systems rely on dense perception models that jointly est
 **Matched keywords:** multi-view reconstruction, novel view synthesis, view synthesis
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Unified Multi-view Reconstruction and View Synthesis for Scalable Visual Geometry Learning
+- 作者：Hanzhe Hu, Shubham Tulsiani
+- 出版日期：2026-12-01T18:59:07Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；次分类为 Neural Scene Representations & Rendering
+- 链接：[摘要](https://arxiv.org/abs/2612.02440) / [PDF](https://arxiv.org/pdf/2612.02440)
+
+### 一句话总结
+论文提出统一多视图重建与新视角合成的框架 Uni3D，通过共享视觉骨干和非对称注意力掩码，使模型能够联合利用带标注的多视图数据与无相机标注的原始视频进行可扩展的视觉几何学习。
+
+### 研究问题
+多视图视觉几何学习虽进展迅速，但其可扩展性受监督数据限制：先进重建模型通常依赖获取成本高昂的几何与相机标注数据集；新视角合成模型同样需要已标定的多视图数据，因而难以从原始视频集合中学习。论文旨在缓解这一对标注数据的依赖问题。
+
+### 核心思路/方法
+Uni3D 将多视图重建与新视角合成统一到单一模型中：
+- 共享视觉骨干产生逐视图的几何 token 和可学习的相机 token。
+- 当存在 3D 监督时，由点云头和相机头解码这些 token；当仅有视频时，这些 token 由视图合成分支使用。
+- 采用非对称注意力掩码，将信息从参考视图路由到目标视图，使合成分支能够以重建器自身预测的相机为条件。
+- 因此，模型可在带标注的多视图重建数据集与无相机标注的视频上联合训练。
+
+### 主要贡献
+- 提出统一多视图重建与新视角合成的框架 Uni3D，以单一模型联合建模两类任务。
+- 设计共享视觉骨干、几何 token 与可学习相机 token，并配合点云头、相机头及视图合成分支，实现对有 3D 监督数据与仅视频数据的使用。
+- 引入非对称注意力掩码，使合成分支能够条件化于重建器预测的相机。
+- 摘要称实验表明：统一训练在重建与新视角合成上均优于任务专用模型；无标注视频可为扩展视觉几何学习提供有效监督。
+
+### 局限性
+摘要未提供足够信息说明具体失败情形、计算开销、对视频数据质量或分布的要求，以及定量实验设置与泛化边界。
+
+### 阅读优先级
+高。理由：该论文直接针对多视图几何学习中的数据监督瓶颈，提出统一重建与合成的可扩展训练框架；若摘要所述实验结论成立，对降低标注依赖、利用原始视频扩展训练具有较强相关性。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Multi-view visual geometry learning has made rapid progress, but its scalability remains limited by supervision. State-of-the-art reconstruction models typically rely on datasets with geometry and camera annotations, which are costly to obtain, while novel-view synthesis models similarly require calibrated multi-view data, restricting their ability to learn from raw video collections. We present Uni3D, a unified multi-view reconstruction and view synthesis framework for scalable visual geometry learning. Uni3D unifies these two tasks in a single model: a shared visual backbone produces per-view geometry tokens and learnable camera tokens, which are decoded by point and camera heads when 3D supervision is available, and consumed by the view synthesis branch when only video is available. An asymmetric attention mask routes information from reference views to target views, enabling the synthesis branch to be conditioned on cameras predicted by the reconstructor itself. Uni3D can therefore be trained jointly on labeled multi-view reconstruction datasets and unlabeled videos without camera annotations. Experiments show that unified training improves both reconstruction and novel-view synthesis over task-specific models, and that unlabeled videos provide effective supervision for scaling visual geometry learning.
@@ -750,6 +1749,45 @@ Multi-view visual geometry learning has made rapid progress, but its scalability
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** None
 **Matched keywords:** metric depth, SLAM, monocular depth
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Metrically Biased, Visually Consistent: The Error Structure of Depth-Lifted Dynamic Points in Monocular-Inertial SLAM
+- 作者：Marco Giberna, Miguel Fernandez-Cortizas, Jose Luis Sanchez-Folger, Holger Voos
+- 出版日期：2026-12-01T14:06:38Z
+- 分类：3D Reconstruction & Multi-view Geometry
+- 链接：[摘要](https://arxiv.org/abs/2612.01853) / [PDF](https://arxiv.org/pdf/2612.01853)
+
+### 一句话总结
+论文研究了在单目惯性 SLAM 中把动态点提升到三维时，使用学习得到的度量单目深度所引入的误差结构，指出这些点虽然具有较好的图像重投影一致性，但仍存在明显的度量偏差。
+
+### 研究问题
+单目惯性 SLAM 无法在没有额外运动或度量约束的情况下独立三角化运动点，因此被提升到三维的动态点必须从其他来源获得深度。论文关注的问题是：当使用学习得到的度量单目深度为这些动态点提供深度时，会引入怎样的误差，以及这些误差在空间和时间上如何表现。
+
+### 核心思路/方法
+- 在六个动态 SLAM 序列上分析行人点的重投影残差与相对真值的度量偏差。
+- 讨论两关键帧共享平移模型中存在的一参数 gauge 族：缩放端点深度会改变度量配置（包括共享平移），同时保持所有图像方位不变。
+- 在两个度量深度模型上做直接误差分解，分析同一行人在每个关键帧上共享的误差成分。
+- 使用打乱对应关系的控制实验，考察剩余点特定误差中的时间依赖性。
+- 比较空间平均与短间隔差分对误差的抑制效果。
+- 通过受控的真值参考实验，考察用静态 SLAM 地图校准深度时度量误差的转移。
+
+### 主要贡献
+- 揭示动态点在被学习度量深度提升后，可同时表现为图像重投影残差较小（行人点中位残差 0.7–2.2px）但度量位置仍偏离真值（0.31–0.80 m）。
+- 指出两关键帧共享平移模型存在一参数 gauge 族，说明图像方位一致性不能保证度量配置的唯一性。
+- 通过误差分解表明，同一行人在每个关键帧上的点存在明显的共享误差成分，且剩余点特定误差具有额外时间依赖性。
+- 说明空间平均对这类误差抑制有限，而短间隔差分能抵消相当一部分误差，包括完整三维位移。
+- 通过受控实验表明，以静态 SLAM 地图为参考校准深度会把该参考的度量误差转移到行人深度中。
+
+### 局限性
+摘要未提供足够信息说明实验所用数据集的具体构成、度量深度模型的身份与训练细节、误差分解的定量比例、短间隔差分在不同运动模式下的适用边界，以及方法在非行人动态对象上的泛化表现。
+
+### 阅读优先级
+中。理由：论文聚焦单目惯性 SLAM 中动态点深度提升的误差结构，问题定义清晰且与动态 SLAM、度量深度结合的前端设计直接相关；但摘要未给出完整实验细节与定量对比，是否优先精读取决于读者对动态对象前端、度量深度误差传播或 gauge 问题的具体兴趣。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -767,6 +1805,43 @@ Monocular-inertial SLAM cannot triangulate independently moving points without a
 **Matched keywords:** simultaneous localization and mapping, SLAM, mapping, localization
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Invariant EKF Based Active SLAM for 3D Exploration with Frontier-Guided Uncertainty-Aware Action Selection
+- 作者：Mengya Xu, Shengduo Chen, Xianjia Yu, Liang Zhao, Tomi Westerlund, Shoudong Huang, Qi Hao
+- 出版日期：2026-12-01T10:44:13Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；无二级分类
+- 链接：摘要页 https://arxiv.org/abs/2612.01506 ；PDF https://arxiv.org/pdf/2612.01506
+
+### 一句话总结
+论文提出一种基于右不变扩展卡尔曼滤波（RIEKF）的主动 SLAM 框架，用于未知三维有障碍环境中的探索，通过 frontier 引导的全局规划与逐步不确定性感知的局部动作选择，改善估计精度、一致性与探索完成度。
+
+### 研究问题
+论文关注自主探索中的主动同时定位与建图（active SLAM），需要平衡环境覆盖与估计精度。摘要指出，基于协方差的规划依赖不确定性估计，而传统 EKF-SLAM 由于线性化误差可能低估不确定性，从而影响规划效果。论文要解决的是：在未知三维有障碍环境中，如何利用更可靠的不确定性估计进行主动 SLAM 探索与动作选择。
+
+### 核心思路/方法
+论文提出一个基于 RIEKF 的主动 SLAM 框架，面向未知三维环境中的探索任务。框架将基于 frontier 的全局规划与逐步不确定性感知的局部动作选择相结合。具体地，在每一步中，候选动作首先根据其与当前子目标的接近程度进行过滤，然后从保留的候选集合中选择使预测协方差迹最小的动作。RIEKF 同时用于在线 SLAM 估计和候选动作的协方差预测。
+
+### 主要贡献
+- 提出基于 RIEKF 的主动 SLAM 框架，用于未知三维有障碍环境中的探索。
+- 将 frontier 引导的全局规划与逐步不确定性感知的局部动作选择结合，并在局部选择中采用“先按与当前子目标接近程度过滤候选动作，再最小化预测协方差迹”的策略。
+- 使用 RIEKF 同时完成在线 SLAM 估计与候选动作协方差预测。
+- 摘要称 MATLAB 实验在不同环境和噪声水平下相比基于 EKF 的对照方法提升了估计精度和一致性，并相对其他规划策略在多种设置下具有有竞争力的精度和探索完成度；Gazebo 和实体地面机器人实验进一步展示了框架的实际适用性。
+
+### 局限性
+- 摘要未提供足够信息说明该方法在更大规模、更复杂动态环境中的可扩展性与鲁棒性。
+- 摘要未提供足够信息说明 RIEKF 相比 EKF 在不同噪声模型或强非线性条件下的具体失效边界。
+- 摘要未提供足够信息说明实验中的具体环境规模、障碍复杂度、传感器配置、机器人平台参数与定量指标细节。
+- 摘要未提供足够信息说明计算开销、实时性以及与更多先进主动 SLAM 方法的完整对比。
+- 摘要未提供足够信息说明该方法对 frontier 检测质量、子目标选择策略和参数设置的敏感性。
+
+### 阅读优先级
+中。理由：论文主题聚焦三维主动 SLAM、RIEKF 与不确定性感知规划，问题定义和方法组合清晰，且摘要声称包含 MATLAB、Gazebo 与实体机器人实验，适合关注主动 SLAM 与三维探索的研究者参考；但仅依据当前摘要，无法判断其相对现有方法的完整定量优势、计算复杂度和实际部署限制，因此优先级定为中而非高。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Active simultaneous localization and mapping (SLAM) for autonomous exploration requires balancing environment coverage and estimation accuracy. Covariance-based planning relies on uncertainty estimates, which conventional extended Kalman filter (EKF) SLAM can underestimate because of linearization errors. This paper presents a right-invariant extended Kalman filter (RIEKF) based active SLAM framework for exploration in unknown three-dimensional environments with obstacles. The framework combines frontier-based global planning with stepwise uncertainty-aware local action selection. At each step, candidate actions are first filtered by their proximity to the current sub-goal, and the action minimizing the predicted covariance trace is then selected from the retained set. RIEKF is used for both online SLAM estimation and candidate-action covariance prediction. MATLAB experiments across different environments and noise levels demonstrate improved estimation accuracy and consistency over EKF-based counterparts, together with competitive accuracy and exploration completion relative to alternative planning strategies across settings. Gazebo and physical ground-robot experiments further demonstrate the practical applicability of the framework.
@@ -780,6 +1855,39 @@ Active simultaneous localization and mapping (SLAM) for autonomous exploration r
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** None
 **Matched keywords:** simultaneous localization and mapping, SLAM, mapping, localization
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Anchorless Robot SLAM with UWB Radar: Per-Reflection AoA and Metric Loop Closure
+- 作者：Thomas Vreys, Anton Lambrecht, Adelina Giurea, Jono Vanhie-Van Gerwen, Jeroen Hoebeke, Eli De Poorter
+- 出版日期：2026-12-01T09:00:43Z
+- 分类：主分类为 3D Reconstruction & Multi-view Geometry；二级分类摘要未提供
+- 链接：[摘要](https://arxiv.org/abs/2612.01307)｜[PDF](https://arxiv.org/pdf/2612.01307)
+
+### 一句话总结
+本文提出一种无锚点 UWB 雷达 SLAM 系统，利用每个反射的距离与到达角（AoA）构建占据子图，并通过度量回环检测与位姿图优化抑制里程计漂移。
+
+### 研究问题
+在视觉退化环境中，相机和 LiDAR 可能失效，机器人 SLAM 需要仍可靠的传感方式。UWB 雷达是有前景的替代方案，但无锚点 UWB 雷达 SLAM 在缺乏定制天线阵列或平台运动时难以估计反射方位，并且缺乏度量回环闭合来约束累积里程计漂移。
+
+### 核心思路/方法
+系统在移动机器人上使用五个商用 Qorvo IEEE802.15.4z 收发器，属于无锚点方案。每个接收器测量单个反射的距离与 AoA，前端将这些观测融合为概率占据子图。后端通过相关网格匹配对齐局部地图，依据相对最佳竞争对齐的分数裕量接受回访，并在位姿图中优化得到的度量约束。
+
+### 主要贡献
+- 提出无锚点 UWB 雷达 SLAM 系统，使用五个商用收发器，不依赖定制天线阵列。
+- 利用逐反射 AoA 与距离信息，前端融合为概率占据子图。
+- 后端采用相关网格匹配进行局部地图对齐，并以分数裕量判定回环，再将度量约束纳入位姿图优化。
+- 在 454 s 录制、带动捕真值与注入里程计噪声的实验中，最高噪声水平下回环闭合将中位 ATE 从 1.562 m 降至 0.138 m；接受的回环达到 98.4% 精度，相对位姿误差为 6.5 cm 与 2.7 度；与仅距离融合相比，逐反射 AoA 产生更多有效回环和更准确地图。
+
+### 局限性
+摘要未提供足够信息说明计算开销、实时性、不同环境泛化能力、传感器标定敏感性、失败案例及与更多基线方法的系统比较。实验规模与场景多样性也仅能从摘要中的单次 454 s 录制有限推断，摘要未提供足够信息。
+
+### 阅读优先级
+高。理由：该工作直接针对视觉退化环境下 SLAM 的传感可靠性问题，提出了无锚点 UWB 雷达方案，并给出明确的回环精度与 ATE 改善数据；若关注多传感器 SLAM、雷达 SLAM 或回环检测，摘要层面的贡献与量化结果具有较强参考价值。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -797,6 +1905,39 @@ Robotic Simultaneous Localization and Mapping (SLAM) in visually degraded enviro
 **Primary category:** 3D Reconstruction & Multi-view Geometry
 **Secondary categories:** None
 **Matched keywords:** dense reconstruction, sparse reconstruction
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：$HTP$: Hessian Tube Priors on Neural SDFs for Sparse Vessel Reconstruction
+- 作者：Ashish Sinha, Ghassan Hamarneh
+- 出版日期：2026-11-30T22:26:46Z
+- 分类：3D Reconstruction & Multi-view Geometry
+- 链接：https://arxiv.org/abs/2612.00468
+
+### 一句话总结
+论文提出一种尺度不变的 Hessian 管状先验 $HTP$，用于在稀疏标注下约束神经 SDF 重建细长、分支血管，以缓解切片间歧义、细管收缩和平面片伪影等问题。
+
+### 研究问题
+从稀疏标注中准确重建血管是一个不适定问题。受离散分辨率限制，现有方法往往难以建模细小且高度分支的解剖结构，容易产生断开的血管段以及相邻血管融合。神经 SDF 虽然可以用连续表面表示血管几何，并借助 eikonal、曲率、Hessian 等一阶或二阶正则项约束平滑性、连通性和管状性，但仍无法解决血管的切片间歧义：平均曲率会使细管收缩，奇异 Hessian 惩罚在精确 SDF 上会消失，零高斯曲率则会导致平面片。
+
+### 核心思路/方法
+论文引入 $HTP$，一种尺度不变的 Hessian 先验，使神经 SDF 偏向管状几何，同时不惩罚小血管。具体而言，将管状能量表述为血管表面高斯曲率与平均曲率平方之比，并在未观测区域内对其进行空间调制，以促进管状性，同时防止平面片以及悬浮物或孤岛。
+
+### 主要贡献
+- 提出尺度不变的 Hessian 管状先验 $HTP$，用于神经 SDF 的稀疏血管重建。
+- 将管状能量定义为高斯曲率与平均曲率平方之比，并在未观测区域进行空间调制，以促进管状结构并抑制平面片和孤岛。
+- 在脑部血管、气道和脑动脉瘤等多种解剖结构上评估稀疏重建，摘要称其在 Dice 和 clDice 上持续优于现有正则项，并且与稠密重建的 Dice 差距保持在 0.5% 以内。
+- 摘要还说明，利用稀疏重建的血管训练以半径、长度等血管属性为条件的潜在扩散模型，可实现真实且可控的 3D 血管合成。
+
+### 局限性
+摘要未提供足够信息说明方法的具体失败情形、计算开销、对稀疏标注模式的敏感性、泛化边界或临床验证情况；摘要未提供足够信息说明与稠密重建差距之外的其他定量限制；摘要未提供足够信息说明扩散模型合成实验的详细设置与评估范围。
+
+### 阅读优先级
+高。理由：该论文直接针对稀疏标注下神经 SDF 血管重建的关键不适定性问题，提出明确的几何先验，并在多种解剖结构上与现有正则项比较；若关注 3D 血管重建、神经隐式表示或稀疏监督几何建模，摘要显示其具有较强相关性。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1030,6 +2171,47 @@ An embodied agent must render earlier scene regions after they have left its rec
 **Matched keywords:** Gaussian Splatting, 3DGS, rendering, splatting
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：EcoLGS: Economical Language Gaussian Splatting for 3D Semantic Understanding
+- 作者：Mengjiao Ma, Deheng Zhang, Xiaoye Wang, Runyi Yang, Lei Sun, Luc Van Gool, Danda Pani Paudel
+- 出版日期：2026-12-02T13:34:30Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：[摘要](https://arxiv.org/abs/2612.03828) / [PDF](https://arxiv.org/pdf/2612.03828)
+
+### 一句话总结
+EcoLGS 将稠密 Gaussian Splatting 表示为稀疏语义场，在受控预算下通过三阶段流程降低语言高斯泼溅的存储与计算开销，同时保持开放词汇 3D 语义理解性能。
+
+### 研究问题
+语言高斯泼溅（LGS）支持对 3D 场景的开放词汇交互，但为大规模场景高斯分配高维语义特征会带来显著的存储和计算成本。摘要指出，直接压缩 RGB 高斯表示存在两难：朴素子采样会损害语义性能，而基于渲染的压缩仍然开销高昂。论文因此关注如何在紧张的高斯预算下实现经济的 3D 语义理解。
+
+### 核心思路/方法
+EcoLGS 将稠密 Gaussian Splatting 表示为稀疏语义场，包含三个阶段：
+1. **Importance Sampling**：在给定受控预算下，依据原生高斯属性的确定性评分对稠密高斯排序，并保留前 M 个。
+2. **Position-Fixed RGB Refinement**：固定位置，利用光度损失优化保留高斯的尺度、旋转、不透明度和颜色，使少量保留高斯覆盖整个场景空间。
+3. **Feature Lifting**：采用免训练的多视角 lifting 为每个高斯分配语言特征。
+
+### 主要贡献
+- 提出 EcoLGS，将稠密 Gaussian Splatting 表示为稀疏语义场，以应对高维语义特征的存储与计算成本。
+- 设计三阶段流程：重要性采样、位置固定的 RGB 精炼、免训练多视角特征 lifting。
+- 摘要称在紧张高斯预算下取得最先进的 2D 和 3D 开放词汇理解性能，并保持与稠密表示可比的性能，同时所需预算减少 10.X 倍。
+- 摘要称该方法通过以远更少的高斯保留丰富语义信息，支持 3D 场景图生成、GaussianVLM 推理以及复杂环境中的前馈 3DGS 编码等场景级关系理解应用。
+- 摘要称源代码将公开。
+
+### 局限性
+- 摘要未提供足够信息说明具体实验数据集、评价指标细节、基线设置与消融结果。
+- 摘要未提供足够信息说明“10.X 倍”预算减少中的具体数值与统计口径。
+- 摘要未提供足够信息说明 Importance Sampling 评分函数的具体构成与敏感性分析。
+- 摘要未提供足够信息说明方法在极端预算、复杂场景或不同场景规模下的失效情形。
+- 摘要未提供足够信息说明计算效率、存储占用的定量对比与运行时开销。
+
+### 阅读优先级
+**中**。理由：该论文面向语言高斯泼溅的存储与计算成本问题，提出结构清晰的三阶段稀疏化方案，并声称在紧张预算下保持开放词汇 2D/3D 理解性能，与 3D 语义理解、场景图生成和 GaussianVLM 推理相关；但当前仅有摘要与元数据，实验细节、基线对比和局限性均未充分呈现，建议在需要评估其方法细节或复现实验时再优先精读全文。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Language Gaussian Splatting (LGS) enables open-vocabulary interaction with 3D scenes, but assigning high-dimensional semantic features to large scene Gaussians requires substantial storage and computational costs. A straightforward solution is to compress the RGB Gaussian representation before constructing the semantic fields. However, naive subsampling degrades semantic performance, while rendering-based compression remains costly. We introduce EcoLGS, which represents the dense Gaussian Splatting as a sparse semantic field. EcoLGS has three stages: Importance Sampling, Position-Fixed RGB Refinement, and Feature Lifting. Given a controlled budget, Importance Sampling ranks the dense Gaussians by a deterministic score of their native Gaussian attributes and keeps the top M. Position-Fixed RGB Refinement then optimizes their scales, rotations, opacities, and colors with a photometric loss, so that the few retained Gaussians cover the whole scene space.~Finally, training-free multi-view lifting assigns a language feature to each Gaussian. Experiments demonstrate that EcoLGS achieves state-of-the-art 2D and 3D open-vocabulary understanding under tight Gaussian budgets, maintaining performance comparable to dense representations while requiring 10.X less budget. Beyond open-vocabulary understanding, EcoLGS enables efficient scene-level relational understanding by preserving rich semantic information with far fewer Gaussians, supporting applications such as 3D scene graph generation, GaussianVLM reasoning, and feed-forward 3DGS encoding in complex environments. Our source code will be publicly available.
@@ -1043,6 +2225,47 @@ Language Gaussian Splatting (LGS) enables open-vocabulary interaction with 3D sc
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** None
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, 3DGS, splatting
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Splagent: 3DGS-Guided Agentic Discovery and Reconstruction of Compositional Indoor Scenes
+- 作者：Xuqian Ren, Hao Li, Yalun Dai, Fangzhou Hong, Zhaoxi Chen, Kim-Hui Yap, Juho Kannala, Minye Wu, Ziwei Liu
+- 出版日期：2026-12-02T12:29:08Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：[摘要](https://arxiv.org/abs/2612.03734)｜[PDF](https://arxiv.org/pdf/2612.03734)
+
+### 一句话总结
+Splagent 是一个以共享 3D Gaussian Splatting（3DGS）场景为枢纽的智能体框架，通过视觉语言智能体在已标定图像中发现室内物体、建立场景级物品清单，并据此指导程序化构建与网格生成，从而把室内环境重建为可独立编辑的组合式资产集合。
+
+### 研究问题
+现有对象级重建方法常常遗漏输入图像中可见的物体，尤其是仅在少数视角中出现的小物体。论文关注如何在室内场景中更完整地发现物体，并重建为可独立编辑和操作的组合式资产。
+
+### 核心思路/方法
+- 使用共享的 3DGS 场景作为统一空间参考。
+- 视觉语言智能体在已标定图像中搜索物体，并利用全分辨率近景图像帮助识别小物体实例。
+- 利用场景几何跨视角关联检测结果，并与场景级布局清单进行核对和调和。
+- 形成物品清单，为每个物体关联支撑观测和测得的 3D 包围盒，进而指导程序化构建与网格生成。
+- 当生成资产未通过基于源观测的验证时，框架可回到同一高斯场景中调整放置、重新测量包围盒，或渲染替代视角以重新生成。
+
+### 主要贡献
+- 提出以 3DGS 共享场景为引导的智能体式组合室内场景发现与重建框架。
+- 通过全分辨率近景、跨视角几何关联和场景级清单核对，提升物体发现与重建的完整性，摘要称其在整体和小物体恢复上优于所评估的多视角基线。
+- 建立生成资产与源观测、3D 包围盒之间的关联，并支持验证失败后的回访修正与再生成。
+- 在 ScanNet++ 和作者采集的室内场景上，摘要报告整体与小物体恢复优于评估基线，完整流程产生更准确的重建几何。
+- 迁移实验显示，用测得的物品清单替换原生提议可改善部分后端的前景重建。
+
+### 局限性
+- 摘要未提供足够信息说明方法在大规模场景、实时性、计算开销或失败案例方面的表现。
+- 摘要未提供足够信息说明验证机制的具体判定标准与错误率。
+- 摘要未提供足够信息说明“部分后端”具体指哪些后端，以及迁移实验的完整设置。
+- 摘要未提供足够信息说明与基线对比的定量指标细节和消融实验结论。
+
+### 阅读优先级
+中。理由：论文聚焦室内组合式对象级重建中的小物体遗漏问题，提出 3DGS 引导的智能体发现与可回访修正流程，并报告在 ScanNet++ 等场景上的整体与小物体恢复优势；若关注 3DGS 场景表示、智能体式重建或可编辑室内资产，具有较高相关性。但摘要未给出定量细节与充分局限性信息，需阅读全文后才能判断方法稳健性与适用范围。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1060,6 +2283,44 @@ Object-level reconstruction allows individual objects in an indoor scene to be e
 **Matched keywords:** Gaussian Splatting, rendering, splatting, simulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：EPGS-World: Contactable Physical Gaussian Worlds for Real-Time Simulation of Robot Interaction with Elastoplastic Environments
+- 作者：Zhenyu Liang, Taicong Chen, Luyu Ju, Jack C. P. Cheng, Chi-Keung Tang
+- 出版日期：2026-12-02T09:40:22Z
+- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.03496 ；PDF https://arxiv.org/pdf/2612.03496
+
+### 一句话总结
+EPGS-World 提出一种可接触的物理高斯框架，使机器人能与弹塑性高斯环境进行实时交互仿真。
+
+### 研究问题
+论文关注如何将物理增强的高斯泼溅环境扩展到可变形地形，并用于具身智能体的训练与测试。摘要指出的关键困难有两点：第一，高斯图元通常只作为视觉层，接触作用所在的几何与渲染几何不一致；第二，像 MPM 这类精确弹塑性求解器成本过高，难以支持实时交互。
+
+### 核心思路/方法
+论文提出 EPGS-World 框架，用于机器人同弹塑性高斯环境交互的实时仿真。方法要点包括：
+- 使用可接触的可变形高斯基元，让渲染和接触共享同一个演化协方差；
+- 引入 elastic fabric（EF）律，防止塑性流动下高斯被拉长或压扁；
+- 采用窗口式多分辨率仿真，把细分辨率集中在预期机器人接触区域，并只积分跟随机器人的活动窗口；
+- 使用协作式多 GPU 求解器，将耦合接触分组为簇，并通过主机内存在无点对点链路条件下交换数据。
+
+### 主要贡献
+- 提出 EPGS-World 框架，实现机器人同弹塑性高斯环境的实时交互仿真。
+- 让接触发生在渲染所对应的高斯基元上，并设计 EF 律约束塑性流动下的高斯形变。
+- 结合窗口式多分辨率仿真与协作式多 GPU 求解，以支持实时性能。
+- 摘要称在五个重建场景上的实验表明：相比已有物理高斯方法，EPGS-World 更忠实地将接触保持在渲染高斯上；相比已有弹塑性求解器，它能在消费级 GPU 上实时运行。
+- 为具身智能体提供可变形地形上的仿真世界，用于训练、测试和基准评估交互行为。
+
+### 局限性
+摘要未提供足够信息说明方法的定量精度、与 MPM 等精确求解器的误差对比、五个场景的具体类型与规模、多 GPU 配置要求、消费级 GPU 上的具体帧率或吞吐指标，以及失败情形与适用范围。
+
+### 阅读优先级
+高。理由：该论文同时涉及神经场景表示、具身/机器人交互仿真与实时弹塑性物理，问题定义明确，且摘要声称在接触一致性和消费级 GPU 实时性上相对已有方法有改进；但具体实验细节需阅读全文确认。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Physically augmented Gaussian splatting can turn real environments into digital twins for training embodied agents. Extending these worlds to deformable terrain is difficult: Gaussian primitives usually serve only as a visual layer, so contact acts on geometry other than the rendered one, and accurate elastoplastic solvers such as the material point method (MPM) are too costly for real-time interaction. We present EPGS-World, a framework for real-time simulation of robot interaction with elastoplastic Gaussian environments. Contactable deformable Gaussian primitives share one evolving covariance for rendering and contact, and an elastic fabric (EF) law prevents elongated or flattened Gaussians under plastic flow. Windowed multiresolution simulation concentrates fine resolution around anticipated robot contact and integrates only an active window following the robot. A cooperative multi-GPU solver groups coupled contacts into clusters and exchanges data through host memory without peer-to-peer links. Experiments on five reconstructed scenes show that EPGS-World keeps contact on the rendered Gaussians more faithfully than prior physical Gaussian methods and, unlike prior elastoplastic solvers, runs in real time on consumer GPUs. EPGS-World provides embodied agents with simulation worlds for training, testing, and benchmarking interactive behaviors on deformable terrains, combining visual realism, continuum physical fidelity, and real-time throughput on consumer hardware.
@@ -1073,6 +2334,39 @@ Physically augmented Gaussian splatting can turn real environments into digital 
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** None
 **Matched keywords:** Gaussian Splatting, novel view synthesis, view synthesis, rendering, splatting
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：SplatAtlas: A Reusable State-Level Benchmark for Gaussian Splatting
+- 作者：Xuan Lin, Qingshan Xu, Yuexin Ma, Chang Tang, Kun Sun
+- 出版日期：2026-12-02T09:00:12Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：[摘要](https://arxiv.org/abs/2612.03433)｜[PDF](https://arxiv.org/pdf/2612.03433)
+
+### 一句话总结
+论文构建 SplatAtlas，将 30 种 Gaussian Splatting 方法在 31 个场景上的 930 个训练状态与训练历史、渲染记录和测量结果关联，用于研究图像质量之外的可复用表示差异。
+
+### 研究问题
+不同 Gaussian Splatting 方法在常规评估下往往取得相似的新视角合成（NVS）质量，但它们训练得到的 Gaussian 表示可能差异显著。论文关注：这些表示差异是否呈现方法特有、可跨场景复现的模式，以及能否通过可复用的训练状态与记录支持超越图像分数的分析。
+
+### 核心思路/方法
+论文构建 SplatAtlas 基准：在四个数据集的 31 个常见场景上比较 30 种方法，并将 930 个训练状态与保存的训练历史、渲染记录和测量结果关联。基于这些状态与记录，分析不同方法在相似图像质量下的表示差异及其跨场景模式。
+
+### 主要贡献
+- 构建 SplatAtlas，一个面向 Gaussian Splatting 的可复用状态级基准。
+- 覆盖 30 种方法、31 个场景、四个数据集，并关联 930 个训练状态与训练历史、渲染记录和测量。
+- 发现表示差异呈现方法特有模式，且这些模式在不同场景间复现，尽管图像质量相近。
+- 提供可复用状态和记录，支持研究超越图像分数的跨场景模式。
+
+### 局限性
+摘要未提供足够信息说明具体数据集名称、评价指标细节、方法选择标准、计算成本、状态复用方式及潜在偏差等局限。
+
+### 阅读优先级
+中。理由：该工作强调“状态级”可复用基准与跨场景表示差异分析，对关注 Gaussian Splatting 评估方法和表示分析的研究者有参考价值；但摘要未给出具体实验结论细节，若仅关心单一方法性能提升，优先级可能有限。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1090,6 +2384,39 @@ Different Gaussian splatting methods often achieve similar novel-view synthesis 
 **Matched keywords:** 4D Gaussian, novel view synthesis, view synthesis, rendering
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：GeoDYN: 4D Geometry-Grounded Video Diffusion for Dynamic View Synthesis
+- 作者：Minjun Kang, Inkyu Shin, Myungchul Kim, Seungho Han, In So Kweon, Kuk-Jin Yoon
+- 出版日期：2026-12-02T08:03:55Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：摘要页 https://arxiv.org/abs/2612.03356 ；PDF https://arxiv.org/pdf/2612.03356
+
+### 一句话总结
+GeoDYN 提出以 4D 高斯先验在扩散主干多个 DiT 模块中“传输源视频特征”而非渲染外观，从而提升动态新视角合成对未观测区域与弱先验区域的适应能力。
+
+### 研究问题
+动态新视角合成既需要与观测视频保持几何一致，又需要合成未观测区域。摘要指出，现有几何条件生成方法会把重建的 4D 先验渲染到目标视角，并将不完整视图编码为条件，导致孔洞与渲染伪影扩散进视频扩散主干的潜在特征。论文因此质疑“先验如何传递”与“主干规模”同等重要。
+
+### 核心思路/方法
+GeoDYN 使用 4D 高斯先验，将源视频特征传输到目标相机与场景时间，而不是传输渲染外观；该传输发生在主干的多个 DiT 模块中。每个 GeoDYN 模块对传输特征进行细化并自适应融合，在几何先验覆盖目标视图较少的弱先验区域降低几何引导。摘要强调其与基线使用相同 1.3B 主干、几何先验和训练数据集进行对比。
+
+### 主要贡献
+- 提出以 4D 高斯先验传输源视频特征、并在多个 DiT 模块注入的 GeoDYN 框架。
+- 设计模块内特征细化与自适应融合，针对弱先验区域降低几何引导。
+- 在 Cam×Time 基准上，相同 1.3B 主干、几何先验与训练数据下，相较像素渲染基线 LPIPS 降低 34%、FID 降低 48%；弱先验 PSNR 增益 2.7 dB，强先验增益 1.2 dB，前者超过后者两倍。
+- 在 14B 主干且训练数据比 14B 像素渲染基线少 3.4× 的条件下，于两个单目基准取得最低 FID，并在空间与时间控制的保真度上优于该基线。
+
+### 局限性
+摘要未提供足够信息说明方法的具体失败情形、计算开销、对 4D 高斯先验质量的敏感性、极端弱先验场景表现及更广泛数据集上的泛化性。
+
+### 阅读优先级
+高。理由：摘要给出了明确的机制主张（特征传输优于外观渲染条件）、多尺度主干上的定量改进，以及弱先验区域的针对性收益；对动态新视角合成与几何条件视频扩散方向具有直接参考价值。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Dynamic novel view synthesis requires both geometric consistency with the observed video and the ability to synthesize unobserved regions. Existing geometry-conditioned generative methods render a reconstructed 4D prior into the target view and encode the resulting incomplete view as a condition, so its holes and rendering artifacts spread into the latent features of the video diffusion backbone. We therefore argue that how the prior is delivered can matter as much as backbone scale, and introduce GeoDYN, which uses a 4D Gaussian prior to transport source-video features, rather than rendered appearance, to target cameras and scene times at multiple DiT blocks of the backbone. Each GeoDYN block refines the transported features and fuses them adaptively, reducing geometry guidance in weak-prior regions, where the geometry prior covers little of the target view. With the same 1.3B backbone, geometry prior, and training datasets, GeoDYN reduces LPIPS by 34% and FID by 48% relative to a pixel-rendering baseline on the Cam$\times$Time benchmark, with a weak-prior PSNR gain more than twice the strong-prior gain (2.7 versus 1.2 dB). With a 14B backbone and 3.4$\times$ less training data than a 14B pixel-rendering baseline, GeoDYN achieves the lowest FID on two monocular benchmarks and outperforms that baseline in fidelity across spatial and temporal control.
@@ -1103,6 +2430,45 @@ Dynamic novel view synthesis requires both geometric consistency with the observ
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** None
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, 3DGS, splatting
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Articulating Static Splats: Skill-Evolving Agents for Parameterized 3DGS via Replay-based Policy Improvement
+- 作者：Ruoyu Wu, Beier Wang, Zhongju Wang, Junyan Wang, Yawen Chen, Anton van den Hengel, Huadong Mo, Zhenhong Sun
+- 出版日期：2026-12-02T06:10:52Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：[摘要](https://arxiv.org/abs/2612.03233) / [PDF](https://arxiv.org/pdf/2612.03233)
+
+### 一句话总结
+论文提出 ARISE-GS，一种面向静态 3D Gaussian Splatting 资产的技能演化 LLM 智能体框架，通过回放验证的技能演化与描述条件 DQN 选择器，将静态 Gaussian 资产转化为可参数化控制的 Part-Joint-Motion Gaussian 表示。
+
+### 研究问题
+论文关注如何让静态 3DGS 资产具备可控制的关节式交互能力，以支持交互式数字孪生和虚拟环境。摘要指出，LLM 智能体虽能结合物体功能语义先验与程序化执行，但存在两个问题：看似合理的推理可能产生结构不一致的编辑；反复试错并不自动转化为可复用的构建经验。因此需要解决技能跨对象迁移的有效性验证，以及如何结合当前结构状态与预期恢复收益来选择技能。
+
+### 核心思路/方法
+论文提出 ARISE-GS，包含三个关键组成：
+1. **Evaluator-Guided Gaussian Parameterization**：将 Native-3D Structural Evaluator 与技能增强的 LLM 智能体结合，以显式资产结构和可操作的三维反馈来约束灵活执行。
+2. **Replay-Validated Skill Evolution**：将局部修复经验转化为经过验证、可复用的过程，支持跨对象的能力积累。
+3. **Description-Conditioned DQN Curator**：通过基于回放的策略改进学习上下文相关的技能价值，依据预期恢复收益与执行成本来指导技能使用。
+
+整体目标是将静态 Gaussian 资产转化为 Part-Joint-Motion Gaussian 表示，即参数化 3DGS。
+
+### 主要贡献
+- 提出 ARISE-GS 框架，用技能演化智能体将静态 3DGS 资产转化为 Parameterized 3DGS 的 Part-Joint-Motion Gaussian 表示。
+- 设计 Evaluator-Guided Gaussian Parameterization，将 Native-3D Structural Evaluator 与技能增强 LLM 智能体结合，以显式结构和三维反馈约束执行。
+- 提出 Replay-Validated Skill Evolution，将局部修复经验转化为经验证的可复用流程，促进跨对象能力积累。
+- 提出 Description-Conditioned DQN Curator，通过基于回放的策略改进学习上下文相关技能价值，按预期恢复收益和执行成本选择技能。
+- 摘要称实验显示关节恢复效果提升、执行成本降低；具体实验设置与数值摘要未提供足够信息。
+
+### 局限性
+摘要未提供足够信息。仅从摘要无法判断方法在哪些对象类别、数据规模、评价指标和失败情形下的具体表现，也无法确认技能迁移验证的覆盖范围与计算开销细节。
+
+### 阅读优先级
+中。理由：论文将 3DGS 参数化、LLM 智能体、技能演化与回放式策略改进结合，问题设定对交互式数字孪生和可控 3D 重建有潜在价值；但摘要未给出具体实验规模、对比基线和定量结果，是否需要优先精读取决于读者对 3DGS 可控编辑或 LLM 智能体技能复用方向的兴趣。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1120,6 +2486,44 @@ Articulating a static 3D Gaussian Splatting (3DGS) asset enables controllable in
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, 3DGS, splatting
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction
+- 作者：Xujie Song, Haowei Sun, Jun Gao, Xintao Yan, Jiawei Wang, Henry X. Liu
+- 出版日期：2026-12-02T05:32:50Z
+- 分类：Neural Scene Representations & Rendering（二级分类：摘要未提供足够信息）
+- 链接：[摘要](https://arxiv.org/abs/2612.03196) / [PDF](https://arxiv.org/pdf/2612.03196)
+
+### 一句话总结
+LoopT$^3$ 将循环式测试时训练网络作为“神经优化器”，对前馈 3DGS 预测的高斯进行迭代修正，并结合视频扩散模型生成的想象视图作为额外约束，以线性时间代价提升重建质量。
+
+### 研究问题
+前馈 3DGS 方法能在数秒内完成场景重建，但只做单次预测、没有反馈机制，因此在长输入序列下重建质量落后于基于优化的方法。论文要解决的问题是：如何在不放弃线性时间效率的前提下，为前馈 3DGS 引入可迭代的反馈修正机制，并改善外推视图的质量。
+
+### 核心思路/方法
+- 提出 LoopT$^3$，一种线性时间的前馈 3DGS 方法，使用循环式测试时训练（TTT）网络充当神经优化器，迭代精炼高斯表示。
+- 每一轮循环中，将当前渲染结果与输入视图之间的残差反馈回同一个网络，用于校正高斯参数。
+- 为提升外推视图质量，采用统一优化框架，把视频扩散模型“想象”出的视图作为额外约束，并与已捕获视图进行交叉校验。
+
+### 主要贡献
+- 将循环 TTT 网络作为前馈 3DGS 的神经优化器，形成带反馈的迭代精炼流程，并保持线性时间。
+- 在 DL3DV-140 与 Tanks&Temples 上、输入视图数为 16 至 64 时，取得所有对比方法中最高的 PSNR；相比此前最优的线性时间方法提升最高 1.25 dB。
+- 据作者所述，这是首个在 64 个输入视图下 PSNR 超过基于优化方法的线性时间前馈 3DGS 方法，同时运行速度快 30 倍以上。
+- 引入扩散模型想象视图后，外推视图 PSNR 进一步提升最高 0.8 dB，最终渲染结果甚至超过扩散模型单独生成的图像。
+
+### 局限性
+- 摘要未提供足够信息说明方法在更大规模场景、更高分辨率或不同输入视图数量下的表现与开销。
+- 摘要未提供足够信息说明循环 TTT 的迭代次数、收敛性及失败案例。
+- 摘要未提供足够信息说明视频扩散模型想象视图引入的额外计算成本与潜在误差传播风险。
+- 摘要未提供足够信息说明除 PSNR 外的其他评价指标及定性结果。
+
+### 阅读优先级
+高。理由：该工作针对前馈 3DGS“单次预测无反馈”的关键短板提出循环 TTT 神经优化器，并在摘要中报告了在 64 视图下以线性时间超过优化方法、速度提升 30 倍以上的明确结果，对 3DGS 重建效率与质量的权衡具有直接参考价值。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Feed-forward 3D Gaussian Splatting (3DGS) methods reconstruct scenes within seconds, but they predict the Gaussians in a single pass without feedback. As a result, they fall behind optimization-based methods in reconstruction quality with long input sequences. To this end, we propose LoopT$^3$, a linear-time feed-forward 3DGS method that uses a looped test-time training (TTT) network as a neural optimizer to refine the Gaussians iteratively. In each loop, it feeds the residuals between its renderings and the input views back into the same network to correct the Gaussians. To improve the quality at extrapolated views, LoopT$^3$ uses a unified optimization framework that treats views imagined by a video diffusion model as additional constraints and cross-checks them against the captured views. On DL3DV-140 and Tanks&Temples with 16 to 64 input views, LoopT$^3$ achieves the highest PSNR among all compared methods and outperforms the previous state-of-the-art linear-time method by up to 1.25 dB. To the best of our knowledge, it is the first linear-time feed-forward 3DGS method that surpasses optimization-based methods in PSNR with 64 input views, while running over 30$\times$ faster. Adding the imagined views further improves PSNR at extrapolated views by up to 0.8 dB, and the final renderings even surpass the images produced by the diffusion model alone.
@@ -1133,6 +2537,47 @@ Feed-forward 3D Gaussian Splatting (3DGS) methods reconstruct scenes within seco
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** None
 **Matched keywords:** NeRF, Gaussian Splatting, 3D Gaussian Splatting, 3DGS, rendering, splatting
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：TrustGS: Trustworthy 3D Gaussian Splatting via Uncertainty-Modulated Rendering
+- 作者：Teng Wang, Teng Yan, Zhiyuan Huang, Zhaoyu Yang, Zhenchao Qi, Bingzhuo Zhong
+- 出版日期：2026-12-02T05:07:55Z
+- 分类：主分类为 Neural Scene Representations & Rendering；二级分类未提供
+- 链接：[摘要](https://arxiv.org/abs/2612.03164) / [PDF](https://arxiv.org/pdf/2612.03164)
+
+### 一句话总结
+论文指出 3D Gaussian Splatting 沿光线进行 alpha 合成时，其权重构成概率分布，由此产生的混合方差可作为无需额外参数、单次前向即可获得的不确定性信号；论文还给出该信号的解析梯度与校准方法。
+
+### 研究问题
+3DGS 渲染中缺乏可靠的不确定性信号。论文关注如何从 3DGS 自身的 alpha 合成权重中导出不确定性，并使该信号可训练、可校准，从而更好地关联真实逐像素误差，并支持无参考的新视角质量排序。
+
+### 核心思路/方法
+- 将 3DGS 沿光线的 alpha 合成权重视为高斯分布上的概率分布，定义混合方差 \(\hat{U}=\mathbb{E}[c^2]-\mathbb{E}[c]^2\)，并将其解释为逐光线场景假设的加权集成分歧，即 3DGS 版本的深度集成预测方差。
+- 通过合成透射率递归推导 \(\hat{U}\) 的完整解析梯度，使其可训练。
+- 使用带 stop-gradient 的异方差负对数似然进行校准，以避免模型通过抬高不确定性来逃避困难像素。
+- 摘要提到进行了受控消融，显示启发式图像信任加权在留出测试视角评估下对重建与校准均为净负面，因此最终配置中不采用该加权。
+
+### 主要贡献
+- 提出一种无参数、单次前向的 3DGS 不确定性信号，并给出其集成方差解释。
+- 推导该不确定性经由 alpha 合成透射率递归的解析梯度，使其可训练。
+- 提出基于 stop-gradient 异方差负对数似然的校准方式。
+- 在摘要所述实验中，校准提升了 \(\hat{U}\) 与真实逐像素误差的相关性及 AUSE 校准质量，并改善重建质量；未校准信号仅与免费图像梯度启发式相当，且后者在低边缘区域失效。
+- 校准后的无参考不确定性可用于在无真值情况下按预期质量排序新视角，这是标准光度指标不具备的能力。
+- 消融表明启发式图像信任加权为净负面，最终配置将其排除。
+
+### 局限性
+- 摘要仅报告了 Deblur-NeRF 运动模糊场景与散焦模糊场景上的结果，未说明对其他退化类型、数据集或场景规模的适用性；摘要未提供足够信息。
+- 摘要未提供计算开销、运行时对比或实现细节；摘要未提供足够信息。
+- 摘要未提供与更多不确定性估计方法的定量对比细节；摘要未提供足够信息。
+- 消融仅提到启发式图像信任加权，其他设计选择的完整消融情况摘要未提供足够信息。
+
+### 阅读优先级
+中。理由：论文聚焦 3DGS 的可信不确定性建模，问题明确，方法有解析梯度与校准设计，并涉及无参考视角质量排序；但摘要仅覆盖模糊场景实验，跨场景泛化与计算成本等关键信息不足，需阅读全文后再判断其广泛适用性。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1150,6 +2595,41 @@ Feed-forward 3D Gaussian Splatting (3DGS) methods reconstruct scenes within seco
 **Matched keywords:** NeRF, Gaussian Splatting, 3D Gaussian Splatting, 3DGS, rendering, splatting
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：CalibGS: Calibrated Selective Geometric Completion for 3D Gaussian Splatting
+- 作者：Yizhao Wang
+- 出版日期：2026-12-02T05:04:57Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：摘要：https://arxiv.org/abs/2612.03163；PDF：https://arxiv.org/pdf/2612.03163
+
+### 一句话总结
+CalibGS 将 3DGS 的致密化重构为“传播 / 表面约束 / 拒绝”的三动作决策，并用多视角几何证据校准候选风险，以在选择性地补全几何时抑制漂浮物与厚表面。
+
+### 研究问题
+3DGS 依赖稀疏的 structure-from-motion 初始化，在无纹理或稀疏观测区域常失败。虽然致密化可降低渲染残差，但在多视角证据不足的区域盲目传播新高斯，容易产生漂浮物、厚表面和几何不一致。论文关注：如何避免把每一个未解释的图像残差都当作新增自由空间基元的证据，从而在不完整几何上实现更可靠的补全。
+
+### 核心思路/方法
+方法从标准 3DGS 热身阶段开始，对高残差候选评估多视角几何证据，包括 track support、三角化几何、重投影一致性、梯度一致性和局部平面结构。CalibGS 不把未校准分数直接当作几何真值，而是校准“早期留出视角受损事件”的概率：低风险候选被传播，具平面支撑的中风险候选被表面约束，其余候选被拒绝。由此将致密化转化为三动作决策。
+
+### 主要贡献
+- 提出 CalibGS 框架，将 3DGS 致密化重构为基于多视角几何证据的三动作决策。
+- 引入校准的风险预测，用于判断高残差候选是否应传播、表面约束或拒绝，而非盲目新增自由空间基元。
+- 在匹配 0.20M 高斯预算下，于稀疏视角 DTU 上报告 24.18 dB PSNR 和 0.694 mm Chamfer distance，相对 GaussianPro 将 Chamfer distance 降低 31.4%、深度不一致性降低 36.6%。
+- 在 DTU 校准划分上，针对所定义的早期候选损害代理，校准风险预测器达到 0.836 AUROC 和 0.024 ECE；独立重建指标用于量化最终几何。
+- 在 Replica、Tanks and Temples 和 Mip-NeRF 360 上进一步展示在困难无纹理与稀疏视角区域的几何和视角一致性改进。
+- 项目代码与 3DGS 模型见 https://github.com/zqeslwyz/CalibGS。
+
+### 局限性
+摘要未提供足够信息。摘要未说明计算开销、超参数敏感性、三动作阈值的具体设定与泛化边界；也未提供各数据集的完整定量结果和失败案例分析。
+
+### 阅读优先级
+中。理由：该论文针对 3DGS 在稀疏/无纹理区域的致密化可靠性问题，提出风险校准与选择性几何补全，问题明确且与神经渲染中的几何质量相关；摘要给出了关键定量结果和多个数据集验证，但未提供方法细节、消融和效率信息，需阅读全文后才能判断其通用性与实际收益。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 3D Gaussian Splatting (3DGS) relies on sparse structurefrom-motion initialization and often fails in textureless or sparsely observed regions. While densification can reduce rendering residuals, blindly propagating new Gaussians in regions with insufficient multi-view evidence frequently creates floaters, thick surfaces, and inconsistent geometry. We introduce CalibGS, a calibrated selective geometric completion framework that reformulates densification as a three-action decision. Starting from a standard 3DGS warm-up, CalibGS evaluates high-residual candidates using multi-view geometric evidence, including track support, triangulation geometry, reprojection consistency, gradient agreement, and local planar structure. It calibrates the probability of an early held-out-view damage event, rather than treating an uncalibrated score as final geometric truth. Low-risk candidates are propagated, intermediate-risk candidates with planar support are surface-constrained, and the remaining candidates are rejected. CalibGS therefore improves incomplete geometry without treating every unexplained image residual as evidence for new free-space primitives. Under a matched 0.20M Gaussian budget, CalibGS achieves 24.18 dB PSNR and 0.694 mm Chamfer distance on sparse-view DTU, reducing Chamfer distance by 31.4% and depth inconsistency by 36.6% relative to GaussianPro. On the DTU calibration split for the defined early candidate-damage proxy, its calibrated risk predictor reaches 0.836 AUROC and 0.024 ECE, while the independent reconstruction metrics quantify final geometry. Results on Replica, Tanks and Temples, and Mip-NeRF 360 further demonstrate improved geometry and view consistency in challenging textureless and sparse-view regions. The project code and 3DGS model can be found at https: //github.com/zqeslwyz/CalibGS.
@@ -1163,6 +2643,44 @@ Feed-forward 3D Gaussian Splatting (3DGS) methods reconstruct scenes within seco
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** None
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, splatting, localization
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：VLA-ED: View-Level Asymmetric Environmental Change Detection via Adaptive Gaussian Splatting and Probabilistic Mask Learning
+- 作者：Teng Wang, Teng Yan, Zhenchao Qi, Beibei Du, Bingzhuo Zhong
+- 出版日期：2026-12-02T04:51:36Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：abstract_url: https://arxiv.org/abs/2612.03148；pdf_url: https://arxiv.org/pdf/2612.03148
+
+### 一句话总结
+VLA-ED 将多视角环境变化检测建模为基于 3D Gaussian Splatting 的非对称分解问题：先在参考场景上学习删除掩码，再从后状态观测中重建新增残差，以缓解视角变化带来的投影歧义和 2D 差分不可靠问题。
+
+### 研究问题
+论文关注多视角环境变化检测。摘要指出，视角变化会引入严重的投影歧义，使直接的 2D 图像比较不可靠；现有方法要么依赖对视角敏感的 Image Differencing，要么联合建模所有场景变化，因而在 3D 中容易混淆删除与新增线索。论文要解决的问题是在视角变化条件下实现多视角一致的变化定位，并区分删除与新增两类变化。
+
+### 核心思路/方法
+论文提出 VLA-ED 框架，将变化检测表述为非对称分解问题，主要包括以下步骤：
+1. 从前状态视角重建参考场景；
+2. 在锚定的参考表示上学习删除掩码；
+3. 从后状态观测中重建残差新增部分。
+为实现多视角一致的变化定位，方法将可学习掩码参数附加到 3D Gaussians 上，并使用相机特定目标进行优化，将“保持重建”的监督与“寻找变化”的监督分离。此外，方法采用保守的双线索剪枝来抑制不可靠的变化基元。
+
+### 主要贡献
+- 提出 VLA-ED，一种基于 3D Gaussian Splatting 的框架，将变化检测建模为非对称分解问题。
+- 设计在锚定参考表示上学习删除掩码、并从后状态观测重建残差新增的流程，以分离删除与新增线索。
+- 将可学习掩码参数附加到 3D Gaussians，并通过相机特定目标优化，以支持多视角一致的变化定位。
+- 使用保守的双线索剪枝抑制不可靠的变化基元。
+- 在 PASLCD 上的实验表明，在所采用场景级评估协议下，VLA-ED 提升了平均 mIoU，同时保持有竞争力的 F1，且在视角偏移较大的场景中收益更明显。摘要未提供具体数值、对比方法数量或消融实验细节。
+
+### 局限性
+摘要未提供足够信息说明方法在计算开销、实时性、对位姿估计误差的敏感性、训练数据需求、失败案例或更广泛数据集上的泛化表现。摘要仅报告了 PASLCD 上的结果，未提供其他数据集的验证信息。摘要未提供足够信息说明双线索剪枝的具体阈值、掩码学习细节及场景级评估协议的完整定义。
+
+### 阅读优先级
+中。理由：论文主题属于神经场景表示与多视角变化检测的交叉方向，非对称 3D 分解和 3D Gaussian 掩码学习具有一定方法新意；但摘要仅给出 PASLCD 上的概要结果，未提供具体指标、消融和失败分析。若读者关注 3D Gaussian Splatting 在变化检测中的应用，可优先阅读；若需要充分实验证据支撑方法选择，则需进一步查看全文。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1180,6 +2698,45 @@ Multi-view environmental change detection is challenging because viewpoint varia
 **Matched keywords:** scene representation, neural scene representation, inverse rendering, rendering
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Physically Based Neural Inverse Rendering for Reflectance-Aware Non-Line-of-Sight Reconstruction
+- 作者：Ziheng Wang, Qilin Sun
+- 出版日期：2026-12-02T04:45:58Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：[摘要](https://arxiv.org/abs/2612.03146) | [PDF](https://arxiv.org/pdf/2612.03146)
+
+### 一句话总结
+论文将非视域（NLOS）成像重新表述为反射率恢复问题，提出基于物理的神经逆渲染框架，在无需改动采集硬件的前提下，从瞬态测量中同时重建隐藏场景几何与反射率参数。
+
+### 研究问题
+瞬态 NLOS 测量同时编码隐藏场景的几何与反射特性，但现有 NLOS 重建方法将反射率坍缩为各向同性强度体，因而丢失反射率信息。论文要解决的问题是：如何在不改变采集硬件的情况下，从 NLOS 瞬态数据中恢复可解释的反射率图，而不仅是几何。
+
+### 核心思路/方法
+- 将 NLOS 成像建模为反射率恢复问题，并在真实波域与虚拟波域中表述该重建问题。
+- 使用基于物理的反演方法提供初始化。
+- 用神经场景表示对该初始化进行细化，并预测额外的反射率参数。
+- 引入在 NLOS 空间中运行的、基于物理的可微瞬态渲染管线，用于优化这些参数。
+
+### 主要贡献
+- 提出一个神经逆渲染框架，将 NLOS 成像转化为反射率恢复问题，且不改变采集硬件。
+- 结合真实波域与虚拟波域，以物理反演初始化加神经场景表示细化的方式求解。
+- 引入 NLOS 空间中基于物理的可微瞬态渲染管线以优化反射率参数。
+- 摘要称在合成与真实数据集上的实验表明，方法提升了重建质量，并在几何之外恢复了可解释的反射率图。
+
+### 局限性
+- 摘要未提供足够信息说明具体实验设置、数据集规模、对比基线、定量指标与消融实验细节。
+- 摘要未提供足够信息说明方法对噪声、采样条件或硬件参数的敏感性。
+- 摘要未提供足够信息说明反射率参数化形式、优化耗时与计算开销。
+- 摘要未提供足够信息说明失败案例或适用边界。
+
+### 阅读优先级
+中。理由：论文聚焦 NLOS 重建中常被忽略的反射率信息，问题定义清晰，方法组合（物理反演初始化、神经场景表示、可微瞬态渲染）与该领域相关；但摘要未给出定量结果与实验细节，是否值得优先精读需结合全文的实验充分性与可复现性再判断。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 A transient non-line-of-sight (NLOS) measurement encodes both the geometry and the reflectance properties of a hidden scene. Existing NLOS reconstruction methods, however, collapse reflectance into an isotropic intensity volume. In this work, we propose a neural inverse rendering framework that recasts NLOS imaging as a reflectance-recovery problem without any change to the capture hardware. We formulate this reconstruction problem in both the real and the virtual wave domains by using a physics-based inversion method as an initialization, and refining this initialization with a neural scene representation that predicts additional reflectance parameters. To optimize these parameters, we introduce a physically based differentiable transient rendering pipeline in NLOS space. Experiments on synthetic and real datasets show that our method improves reconstruction quality and recovers interpretable reflectance maps beyond geometry alone.
@@ -1193,6 +2750,42 @@ A transient non-line-of-sight (NLOS) measurement encodes both the geometry and t
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** None
 **Matched keywords:** 4D Gaussian, view synthesis, relighting, rendering
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：VFOM-GS: Volumetric Fourier Opacity Maps for Relightable Gaussian Smoke Reconstruction
+- 作者：Youchen Xie, Yuefan Shen, Kui Wu, Chen Li, Chenhui Li, Changbo Wang, Jiancong Huang
+- 出版日期：2026-12-02T04:02:46Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：[摘要](https://arxiv.org/abs/2612.03104) / [PDF](https://arxiv.org/pdf/2612.03104)
+
+### 一句话总结
+VFOM-GS 提出一种阴影感知的 4D 高斯重建框架，通过体积傅里叶不透明度图显式建模光侧透射率，使动态烟雾重建结果可重光照，并保持高效的高斯光栅化。
+
+### 研究问题
+从渲染的多视角视频重建动态烟雾，需要恢复细尺度几何并处理自阴影。现有体积高斯重建多关注相机侧透射率，忽略光源侧衰减，导致阴影被烘焙进基元颜色，限制重光照能力。
+
+### 核心思路/方法
+- 将自阴影形成与重建密度场显式耦合，构建阴影感知的 4D 高斯重建框架。
+- 提出体积傅里叶不透明度图（VFOM），用紧凑傅里叶基编码解析高斯射线剖面，以估计光源侧透射率。
+- 提出逐像素深度归一化（PDN），将编码区间拟合到每条光线的局部深度范围，提高有效深度分辨率。
+- 使基于 VFOM 的渲染管线中光源与相机两路均具备可微性，从而支持高斯参数的梯度优化；该管线将衰减与颜色分离建模，同时保留高效高斯光栅化。
+
+### 主要贡献
+- 显式建模光源侧透射率与自阴影，避免将阴影烘焙进基元颜色，从而支持重光照。
+- 提出 VFOM 与 PDN 两项技术，用于紧凑编码光侧透射率并提升深度分辨率。
+- 构建可微的光源与相机双路渲染管线，实现高斯参数端到端优化并保留高效光栅化。
+- 摘要称在多个数据集上兼顾实时渲染效率与质量：稠密视角合成数据上质量更优，稀疏视角真实拍摄数据上质量具有竞争力。
+
+### 局限性
+摘要未提供足够信息。未给出具体失败情形、计算开销数值、对稀疏视角真实数据的定量差距、对特定烟雾类型或光照条件的适用性限制。
+
+### 阅读优先级
+中。理由：该工作针对高斯烟雾重建中的光侧阴影与可重光照问题，问题定位清晰，方法包含 VFOM、PDN 与可微双路渲染等明确技术点；但摘要未提供定量实验细节与局限性说明，是否值得优先精读取决于读者对可重光照动态烟雾重建及高斯表示优化的直接兴趣。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1210,6 +2803,45 @@ Reconstructing dynamic smoke from rendered multi-view videos requires recovering
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, splatting, simulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：SplatSlopes: A Real2Sim2Real RGB-D Test-Time Training Framework for Humanoid Locomotion on Challenging Terrain
+- 作者：Aneesh Chavan, Claudia Castagna, Rohan Chandra
+- 出版日期：2026-12-02T03:30:02Z
+- 分类：主分类为 Neural Scene Representations & Rendering；二级分类：摘要未提供足够信息
+- 链接：摘要页 https://arxiv.org/abs/2612.03074 ；PDF https://arxiv.org/pdf/2612.03074
+
+### 一句话总结
+论文提出 SplatSlopes，一个利用 3D Gaussian Splatting 生成新视角并进行 RGB-D 测试时训练的 Real2Sim2Real 框架，用于提升仿真中训练的人形机器人行走策略在真实复杂地形上的泛化能力。
+
+### 研究问题
+论文关注仿真训练的人形机器人行走策略如何克服域偏移，也就是缩小 sim2real gap（仿真到现实的差距），并泛化到未见的真实环境。作者指出，通过 Real2Sim2Real 环境生成进行测试时训练的研究正在增长，但针对基于 RGB 的、照片级真实的 RL 行走策略测试时训练，这一范式仍相对未被充分探索；现有面向人形机器人行走的 Real2Sim2Real 框架大多局限于深度与本体感知，或者没有充分利用 RGB 信息。
+
+### 核心思路/方法
+- 采用 Real2Sim2Real 测试时训练框架，通过环境生成来应对域偏移。
+- 使用 3D Gaussian Splatting 生成新视角，以支持基于 RGB 的测试时训练，并用于提供地形属性信息。
+- 在具有不同几何形状和地形类型的挑战性户外地形上，对最先进的人形机器人行走策略进行微调与评估。
+- 在微调环境中得到的策略被验证并部署到人形机器人平台上。
+
+### 主要贡献
+- 证明 3D Gaussian Splatting 可以有效用于生成新视角，以支持基于 RGB 的测试时训练，并能提供地形属性信息。
+- 提出面向人形机器人行走的 RGB-D Real2Sim2Real 测试时训练框架 SplatSlopes。
+- 在挑战性户外地形上微调后，行走更鲁棒，能够适应特定场景且不出现灾难性遗忘，对分布外速度（最高 2.0 m/s）具有更高泛化能力；在多种策略、 embodiments 和环境上，成功率平均提升 23 个百分点。
+- 微调后的策略在人形机器人平台上完成验证与部署。
+
+### 局限性
+- 论文摘要未提供关于计算开销、实时性、对 RGB-D 传感器质量或标定误差的敏感性等信息。
+- 摘要未提供 3D Gaussian Splatting 重建失败情形、户外光照变化影响或安全失败案例的细节。
+- 摘要未提供具体实验规模、基线细节、统计显著性以及“23 个百分点”提升的逐项分解。
+- 上述未提及内容均属于“摘要未提供足够信息”。
+
+### 阅读优先级
+高。理由：论文直接针对人形机器人 sim2real 泛化与 RGB 测试时训练这一相对空白方向，结合 3D Gaussian Splatting 与 Real2Sim2Real，并报告了成功率平均提升 23 个百分点及真机部署；对关注神经场景表示、机器人行走策略泛化和测试时训练的研究者有较强相关性。但若只关心理论分析或大规模基准细节，摘要信息仍有限。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 We aim to enable humanoid robot locomotion policies trained in simulation to generalize to unseen, real-world environments by overcoming domain shift, also known as closing the sim2real gap. A growing area of research focuses on doing so through test-time training via Real2Sim2Real environment generation. This paradigm is relatively unexplored for photorealistic RGB-based test-time training of RL locomotion policies. Most state-of-the-art Real2Sim2Real frameworks for humanoid locomotion are either limited to depth and proprioception or do not use RGB information to its full potential. In this paper, we demonstrate that 3D Gaussian Splatting can be utilized effectively to generate novel views for RGB-based test-time training and can inform terrain properties. To test the limits of our framework, we finetune and evaluate state-of-the-art humanoid locomotion policies in challenging outdoor terrain with varying geometry and terrain type. Finetuning in our environments leads to more robust locomotion, adaptation to specific scenes without catastrophic forgetting, higher generalization to out of distribution velocities up to $2.0\,\mathrm{m\,s^{-1}}$ and a 23 percentage point increase in success rate on average across a variety of policies, embodiments and environments. Finetuned policies are validated and deployed on a humanoid platform.
@@ -1223,6 +2855,48 @@ We aim to enable humanoid robot locomotion policies trained in simulation to gen
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** None
 **Matched keywords:** NeRF, neural radiance field, radiance field, radiance
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation
+- 作者：Yan Tian, Qiutao Song, Zhaocheng Xu, Weiping Ding, Mahmoud Hassaballah, Karen Egiazarian, Aura Conci, Abdulkadir Sengur, Leszek Rutkowski
+- 出版日期：2026-12-02T01:13:49Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：摘要页 https://arxiv.org/abs/2612.02959 ；PDF https://arxiv.org/pdf/2612.02959
+
+### 一句话总结
+该论文提出 MCSP，将多视角一致性与形状先验引入扩散模型，用于缺失牙齿的生成，以缓解多视角编辑中的视角一致性问题，以及 NeRF 微调中碰撞避免项因缺乏人牙形状先验而导致的异常结果。
+
+### 研究问题
+摘要指出的问题主要有两点：
+1. 扩散模型在多视角编辑中依赖 score distillation sampling（SDS）来施加 3D 感知，但 SDS 无法建模多视角的联合图像分布。
+2. 神经辐射场（NeRF）微调中的碰撞避免项由于缺乏人牙形状先验，常产生异常结果。
+论文面向的任务是缺失牙齿的生成，摘要称其在医疗治疗和模式识别中具有重要作用。
+
+### 核心思路/方法
+- 提出 MCSP，即融合多视角一致性（Multiview Coherence）与形状先验（Shape Priors）。
+- 在多视角编辑阶段构造多视角分数蒸馏函数（MSDS），通过引入一个编码视角间一致性的兼容函数来实现；摘要说明该兼容函数基于图像到图像的翻译与重建损失。
+- 通过加入由扩散模型蒸馏得到的形状先验来修复缺陷牙齿，并鼓励该牙齿先验与生成牙齿之间的一致性，以避免碰撞冲突。
+- 摘要提到在两个牙齿生成数据集上进行了实验，称相较主流方法在多视角一致性与真实感上有一定幅度提升。具体数据集名称、评价指标与数值结果：摘要未提供足够信息。
+
+### 主要贡献
+1. 针对 SDS 无法建模多视角联合图像分布的问题，提出多视角分数蒸馏函数 MSDS，并引入基于图像到图像翻译与重建损失的视角间一致性兼容函数。
+2. 针对 NeRF 微调中碰撞避免项缺乏人牙形状先验的问题，引入扩散模型蒸馏的形状先验，并约束该先验与生成牙齿的一致性。
+3. 摘要报告在两个牙齿生成数据集上提升了生成牙齿的多视角一致性与真实感。具体提升幅度与对比方法细节：摘要未提供足够信息。
+
+### 局限性
+- 摘要未提供足够信息说明方法的具体网络结构、训练细节、推理开销与超参数设置。
+- 摘要未提供足够信息说明两个数据集的具体来源、规模、评价指标定义及定量结果数值。
+- 摘要未提供足够信息说明与哪些“主流方法”进行了对比，以及比较的公平性与统计显著性。
+- 摘要未提供足够信息说明形状先验的来源、适用范围，以及在复杂缺牙情形下的失败模式或临床可用性评估。
+- 摘要未提供足够信息说明该方法是否仅适用于牙齿生成，以及在其他多视角生成任务上的泛化能力。
+
+### 阅读优先级
+中。理由：论文针对扩散模型多视角编辑中的一致性与形状先验问题提出了明确的模块化思路（MSDS 与形状先验约束），与多视角生成、NeRF 微调及医学牙齿生成相关；但摘要未给出定量结果、数据集细节与对比方法信息，是否值得优先精读需结合全文实验部分进一步判断。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1240,6 +2914,46 @@ The generation of a missing tooth plays an important role in medical treatment a
 **Matched keywords:** inverse rendering, rendering, world model
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：A Physics-Grounded World Model of Brain Tissue: Rendering, Inverting and Intervening on Microstructure in MRI
+- 作者：Mert Sisman, Seyyed Ali Hosseini, Manxi Xu, Alexandra G. Roberts, Nesrine Rahmouni, Alexey V. Dimov, Jinwei Zhang, Thanh D. Nguyen, Pascal Spincemaille, Pedro Rosa-Neto, Yi Wang
+- 出版日期：2026-12-01T22:35:31Z
+- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.02861) / [PDF](https://arxiv.org/pdf/2612.02861)
+
+### 一句话总结
+该论文构建了一个基于物理约束的大脑组织“世界模型”，可在 MRI 信号与体素级组织微观状态（铁、髓鞘、自由水等）之间进行渲染、反演和干预，并进一步用于疾病阶段建模与 MRI 采集方案规划。
+
+### 研究问题
+论文试图解决的问题是：毫米级 MRI 体素信号来自微米级组织来源（如储存铁、髓鞘和自由水），如何建立一个可渲染、可反演、可干预的物理 grounded 世界模型，从而把 MRI 信号与组织微观结构联系起来，并支持反演组织参数、生成疾病干预后的“健康双胞胎”以及优化 MRI 采集。
+
+### 核心思路/方法
+- **渲染**：训练一个神经算子，基于 100K 个 0.2 μm 模拟微观结构，从一个体素的组织状态渲染多回波梯度回波幅度和磁化率，并包含纤维方向依赖性。
+- **反演**：采用“学习初始化 + 物理拟合”的逆渲染方法，恢复铁、髓鞘和自由水图。
+- **干预**：对推断出的组织状态通过无标签疾病阶段进行干预，生成基于模型的健康双胞胎。
+- **采集规划**：由于模型可微，可利用 Cramér-Rao 界对回波序列进行排序，以服务特定组织目标，并通过回顾性去除体内扫描回波后的重拟合验证预测排序。
+
+### 主要贡献
+- 提出一个物理 grounded 的大脑组织世界模型，能够对 MRI 信号进行渲染、反演和干预。
+- 神经算子在三个队列（1,379 次扫描）中复现了白质衰减率的方向依赖性。
+- 逆渲染在噪声、协议和生成器偏移下的合成大脑上优于经典和学习的基线；其图谱在离体多发性硬化大脑中与组织学一致。
+- 通过学习到的无标签疾病阶段干预组织状态，生成模型-based 健康双胞胎；在已知真实健康扫描的合成对上，物理双胞胎在不同训练集大小下均优于组织空间、图像到图像和 flow-matching 双胞胎，其变化误差仅比给定受试者真实区域变化的 oracle 高 0.03–0.07。
+- 模型可微并可用于 MRI 采集规划：Cramér-Rao 界可对组织特异目标的回波序列排序，回顾性去除回波后的体内重拟合确认了预测排序（Spearman 相关 = 0.92）。
+- 在阿尔茨海默病中，模型将信号变化归因于铁、髓鞘和水，并揭示仅靠衰减率无法显示的相反符号变化。
+
+### 局限性
+- 摘要未提供足够信息说明模型在真实临床采集条件下的泛化边界、计算成本、对模拟微观结构生成器准确性的依赖程度，以及干预所用“无标签疾病阶段”的具体定义与验证范围。
+- 摘要未提供足够信息说明在体应用中的大规模前瞻性验证、不同扫描仪/协议间的稳健性细节，以及组织学一致性评估的样本量和统计细节。
+- 摘要未提供足够信息说明模型对纤维方向建模的适用范围是否覆盖全部脑区，以及反演参数的可识别性和不确定性量化细节。
+
+### 阅读优先级
+**高**。理由：论文将 MRI 信号形成、组织微观结构反演、疾病干预和采集规划统一在一个可微物理世界模型中，并给出多队列、合成数据、离体组织学和在体采集规划验证；对神经场景表示、医学影像物理建模和 MRI 采集优化交叉方向具有较高参考价值。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 An MRI scan can be read as a rendering of tissue microstructure: the signal of a millimeter voxel comes from micrometer-scale sources such as storage iron, myelin sheaths and water. We build a physics-grounded world model of brain tissue that can be rendered, inverted and intervened on. A neural operator, trained on 100K simulated microstructures at 0.2 um, renders multi-echo gradient-echo magnitude and magnetic susceptibility from a voxel's tissue state, including its dependence on fiber orientation. It reproduces the orientation dependence of the white-matter decay rate measured in three cohorts (1,379 scans). Inverse rendering (a learned initialization followed by a physics fit) recovers iron, myelin and free-water maps; it outperforms classical and learned baselines on synthetic brains under noise, protocol and generator shifts, and its maps agree with histology in an ex vivo multiple-sclerosis brain. Intervening on the inferred tissue state through a label-free disease stage produces model-based healthy twins. On synthetic pairs where the true healthy scan is known, physics twins are more accurate than tissue-space, image-to-image and flow-matching twins at every training-set size, and their change error is only 0.03-0.07 above that of an oracle given each subject's true regional change. The model is differentiable, so it can also plan MRI acquisitions: Cramer-Rao bounds rank echo schedules for tissue-specific targets, and refitting in vivo scans with retrospectively removed echoes confirms the predicted ranking (Spearman correlation = 0.92). In Alzheimer's disease, the model attributes signal changes to iron, myelin and water and reveals changes of opposite sign that decay rate alone does not show.
@@ -1253,6 +2967,49 @@ An MRI scan can be read as a rendering of tissue microstructure: the signal of a
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** Embodied / Robotics / AR Applications
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, rendering, splatting, manipulation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：LocoMan: A Large-Scale Dataset and Benchmark for Whole-Body Humanoid Loco-Manipulation
+- 作者：Tengjie Zhu, Guanzhu Ren, Tianshuo Yang, Fulong Liu, Yuyao Zhu, Jiancong Ma, Jiacheng Yang, Guanyu Cai, Quanbao Lin, Zhongshan Liu, Ru Ying, Ping Luo, Xiaokang Yang, Liang Xu, Yichao Yan, Yao Mu
+- 出版日期：2026-12-01T12:27:04Z
+- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.01678 ；PDF https://arxiv.org/pdf/2612.01678
+
+### 一句话总结
+LocoMan 提出了面向全身人形机器人移动操作的大规模数据集与基准，覆盖 121 个任务、六类能力、14,510 条真人示范轨迹与多类下游评估，并揭示全身协调、长时执行与策略-控制器兼容性仍是持续挑战。
+
+### 研究问题
+论文关注全身人形机器人的移动操作（loco-manipulation），即整合移动、灵巧操作与自适应姿态控制的能力。摘要指出，现有数据集与基准对这些协同行为覆盖有限，或任务套件较窄，因而难以系统评估人形机器人的能力。LocoMan 旨在提供统一资源，用于学习全身技能并系统评估人形机器人的能力与泛化性。
+
+### 核心思路/方法
+- 构建大规模数据集与基准 LocoMan，包含 121 个任务、六类能力类别，强调主动的下肢参与、协同操作与长时程执行。
+- 通过沉浸式全身遥操作采集 14,510 条人类示范轨迹，涉及 301 个物体，总计 42.37 小时运动数据。
+- 通过混合渲染增强多样视觉观测，覆盖 384 个 3D Gaussian Splatting 场景，并结合域随机化。
+- 系统设计并基准测试四类下游评估任务：人形策略能力评估、高低层策略集成、sim-to-real 迁移、未见任务泛化。
+- 对代表性策略进行广泛评估，并在对应的仿真与物理任务上开展真实世界评估。
+
+### 主要贡献
+- 提出 LocoMan 大规模数据集与基准，覆盖 121 个任务与六类能力，强调全身移动操作与长时程执行。
+- 提供 14,510 条全身遥操作人类示范轨迹、301 个物体与 42.37 小时运动数据。
+- 通过 384 个 3D Gaussian Splatting 场景的混合渲染与域随机化，丰富视觉观测多样性。
+- 设计四类下游评估任务，系统评估人形策略能力、策略集成、sim-to-real 迁移与未见任务泛化。
+- 评估结果揭示全身协调、长时程执行与策略-控制器兼容性方面的持续挑战；真实世界评估显示零样本 sim-to-real 迁移，并在涉及新物体与目标组合的未见任务上取得一定成功率。
+- 为学习全身技能与系统评估人形机器人能力及泛化性提供统一资源。
+
+### 局限性
+- 摘要未提供足够信息说明数据集在真实世界采集规模、物体类别分布、任务难度分层等方面的具体局限。
+- 摘要未提供足够信息说明四类下游评估任务的具体指标、基线策略数量与统计显著性。
+- 摘要未提供足够信息说明零样本 sim-to-real 迁移的定量成功率与失败模式细节。
+- 摘要未提供足够信息说明未见任务泛化中“modest success”的具体数值与任务范围。
+- 摘要未提供足够信息说明 3D Gaussian Splatting 场景与域随机化对策略性能的消融影响。
+
+### 阅读优先级
+高。理由：该工作同时提供大规模全身人形移动操作数据集与多维度基准，直接面向具身智能中全身协调、长时程执行与 sim-to-real 迁移等关键问题；摘要明确给出数据规模、任务覆盖与评估设计，对关注人形机器人学习、数据集与基准构建的研究具有较高参考价值。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1270,6 +3027,48 @@ Whole-body humanoid loco-manipulation is crucial and challenging for general-pur
 **Matched keywords:** SLAM, Gaussian Splatting, splatting, robotics, mapping, simulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes
+- 作者：Sibaek Lee, Seongbo Ha, Minchul Kang, Kyeongsu Kang, Hyeonwoo Yu
+- 出版日期：2026-12-01T10:37:03Z
+- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.01495)｜[PDF](https://arxiv.org/pdf/2612.01495)｜[代码](https://github.com/Lab-of-AI-and-Robotics/PhysMap)
+
+### 一句话总结
+PhysMap 是一个在线高斯泼溅 SLAM 系统，利用 DINOv3 特征为场景中每个物体估计密度、杨氏模量和泊松比，并将交互测量结果作为地图观测以改进物理参数估计。
+
+### 研究问题
+现有在线 3D 地图能够捕捉场景几何并回答关于物体的语言查询，但不能说明物体在被推动或按压时如何响应。现有物理参数估计器通常离线工作，一次只处理一个已完成物体，并且仅依赖外观信息。论文要解决的是：如何在在线建图过程中同时估计物体的物理参数，并使其在模糊、部分视角等条件下仍然可靠。
+
+### 核心思路/方法
+- 构建在线高斯泼溅 SLAM 系统，估计每个物体的密度、杨氏模量和泊松比。
+- 物理参数从同时用于开放词汇查询的 DINOv3 特征中估计。
+- 每个外观估计带有标准差，并与识别出的物体类别先验融合，以提升在模糊和部分视角下的可靠性。
+- 将交互测得的数值视为地图的一种观测，类似相机帧，并通过高斯过程传播到相似物体。
+- 该高斯过程同时用于选择下一个需要测量的物体。
+
+### 主要贡献
+- 提出在线高斯泼溅 SLAM 系统 PhysMap，在在线建图过程中估计物体的密度、杨氏模量和泊松比。
+- 利用 DINOv3 特征同时支持开放词汇查询与物理参数估计，并通过标准差和类别先验融合提升可靠性。
+- 将交互测量作为地图观测，通过高斯过程传播到相似物体，并用于主动选择下一个测量对象。
+- 摘要报告：在 Replica 和 ScanNet 上，相比基于外观的方法，密度误差降低超过一半，刚度误差至少降低 20%，每场景耗时低于 2 秒，而其他方法为 26 秒到 70 分钟；同时保持底层 SLAM 最高 15 FPS 的跟踪精度。
+- 摘要报告：在 ABO-500 和真实称重物体 captures 上给出最低质量误差，其参数可驱动一个已建图真实房间的仿真。
+- 摘要报告：每场景由高斯过程选择测量三个物体，可使其余物体的密度和刚度误差降低超过 25%。
+
+### 局限性
+- 摘要未提供足够信息说明方法在非刚体、透明或高反光物体上的表现。
+- 摘要未提供足够信息说明对交互测量次数、测量噪声或物体类别先验错误时的敏感性。
+- 摘要未提供足够信息说明真实场景实验的规模、物体种类和完整评估协议。
+- 摘要未提供足够信息说明方法在更大规模或动态场景中的可扩展性。
+
+### 阅读优先级
+中。理由：论文主题位于神经场景表示与机器人/AR 应用的交叉点，若关注在线建图、物理参数估计或交互式场景仿真，具有较直接的参考价值；但摘要仅给出结果概述，未展开实验细节与失败条件，是否高优先级需结合读者对高斯泼溅 SLAM 和物理参数估计的具体兴趣判断。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Online 3D maps capture the geometry of a scene and answer language queries about its objects, but they do not tell how the objects respond when pushed or pressed. Existing estimators of physical parameters work offline on one finished object at a time and from appearance alone. We present PhysMap, an online Gaussian splatting SLAM system that estimates the density, Young's modulus, and Poisson's ratio of every object from the DINOv3 features that also answer open-vocabulary queries. Each appearance estimate carries a standard deviation and is fused with a prior for the recognized object category, which keeps it reliable under blur and partial views. A value measured by interaction is treated as an observation of the map like a camera frame and propagated to similar objects by a Gaussian process that also selects the next object to measure. On Replica and ScanNet, our system reduces the density error of appearance-based methods by more than half and the stiffness error by at least 20\% in under 2\,s per scene against 26\,s to 70\,min for the others, while keeping the tracking accuracy of the underlying SLAM at up to 15 FPS. It also gives the lowest mass error on ABO-500 and on real captures of weighed objects, and its parameters drive the simulation of a mapped real room. Measuring three objects per scene chosen by the Gaussian process lowers the density and stiffness errors of the others by over 25\%. Code is available at https://github.com/Lab-of-AI-and-Robotics/PhysMap.
@@ -1285,6 +3084,48 @@ Online 3D maps capture the geometry of a scene and answer language queries about
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, 3DGS, splatting, manipulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：GSWAM: A Unified Gaussian World Action Model for Robotic Manipulation
+- 作者：Chengzhi Zhao, Hongbo Duan, Yueyang Weng, Xiaopeng Zhang, Yongjin Mu, Bin Qian, Yanjie Li
+- 出版日期：2026-12-01T09:12:28Z
+- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.01342) / [PDF](https://arxiv.org/pdf/2612.01342)
+
+### 一句话总结
+GSWAM 提出一种基于 3D Gaussian Splatting 的世界动作模型，在统一 3D 空间中联合建模场景动态与机器人动作，以改善 2D 图像空间方法在空间动态、跨视角几何一致性和视觉-动作对齐上的不足。
+
+### 研究问题
+现有世界动作模型（WAMs）大多在 2D 图像空间中运行，因此难以显式捕捉空间场景动态、维持跨视角几何一致性，并有效对齐视觉观测与机器人动作。论文试图解决如何在统一 3D 空间中同时建模未来观测与机器人动作的问题。
+
+### 核心思路/方法
+- 以 3D Gaussian Splatting（3DGS）为基础构建世界动作模型，在统一 3D 空间中联合建模场景动态和机器人动作。
+- 使用 Gaussian 变分自编码器（GSVAE）将 3DGS 场景压缩为几何一致的潜在表示。
+- 在一个共享的 3D 锚定空间中对齐场景与动作，从而显式建模 3D 场景动态与机器人动作之间的联合分布。
+- 设计基于 3D 锚点的空间扩散 Transformer，用于建模场景与动作之间的空间交互。
+- 针对两种模态不同的生成特性，采用解耦的 flow timesteps，使模型能够联合学习场景-动作生成以及动作条件下的未来场景预测。
+
+### 主要贡献
+- 提出 GSWAM，将世界动作模型从 2D 图像空间推进到基于 3DGS 的统一 3D 空间。
+- 引入 GSVAE，将 3DGS 场景压缩为几何一致的潜在表示。
+- 在共享 3D 锚定空间中显式对齐场景与动作，并建模二者的联合分布。
+- 设计 3D 锚点空间扩散 Transformer 与解耦 flow timesteps，以适配场景和动作两种模态的联合生成。
+- 摘要称在仿真和真实机器人操作任务上，GSWAM 在动作生成与未来场景预测方面均优于代表性现有方法。
+
+### 局限性
+- 摘要未提供足够信息说明具体实验设置、数据集、基线方法、评价指标和定量结果。
+- 摘要未提供足够信息说明真实世界实验的规模、任务类型和硬件条件。
+- 摘要未提供足够信息说明 3DGS 表示与 GSVAE 的计算开销、实时性或内存需求。
+- 摘要未提供足够信息说明方法在跨视角泛化、遮挡、动态物体或复杂光照条件下的失效情况。
+- 摘要未提供足够信息说明解耦 flow timesteps 的消融实验与超参数敏感性。
+
+### 阅读优先级
+高。理由：该论文聚焦世界动作模型从 2D 图像空间向统一 3D 空间的转变，问题定位明确，方法涵盖 3DGS、GSVAE、3D 锚定空间对齐和空间扩散 Transformer，与神经场景表示及机器人操作两个方向都直接相关；但优先级判断仅基于摘要信息，具体价值仍需阅读全文验证。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 World action models (WAMs) provide a promising learning paradigm for robotic manipulation by jointly modeling future observations and robot actions. However, most existing methods operate in 2D image spaces, making it difficult to explicitly capture spatial scene dynamics, maintain cross-view geometric consistency, and effectively align visual observations with robot actions. To address this, we propose GSWAM, a world action model based on 3D Gaussian Splatting (3DGS), which jointly models scene dynamics and robot actions in a unified 3D space. We first compress 3DGS scenes into geometrically consistent latent representations using a Gaussian variational autoencoder (GSVAE). Furthermore, we align scenes and actions within a shared 3D-anchored space, enabling GSWAM to explicitly model the joint distribution between 3D scene dynamics and robot actions. Based on this representation, we design a 3D-anchor-based spatial diffusion transformer to model spatial interactions between scenes and actions. To accommodate their different generative characteristics, we further employ decoupled flow timesteps for the two modalities, allowing the model to jointly learn scene-action generation and action-conditioned future scene prediction. Experiments on both simulated and real-world robotic manipulation tasks demonstrate that GSWAM outperforms representative existing methods in both action generation and future scene prediction.
@@ -1298,6 +3139,47 @@ World action models (WAMs) provide a promising learning paradigm for robotic man
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** Embodied / Robotics / AR Applications
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, 3DGS, rendering, splatting, mapping, localization
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting
+- 作者：Thanh Nguyen Canh, Xiem HoangVan, Nak Young Chong
+- 出版日期：2026-12-01T07:27:09Z
+- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.01170 ；PDF https://arxiv.org/pdf/2612.01170
+
+### 一句话总结
+USGLoc 将 3D 语义高斯地图中的不确定性贯穿视觉定位流程，在输出相机位姿的同时给出位姿不确定性估计。
+
+### 研究问题
+摘要指出，视觉定位应同时估计相机位姿及其不确定性，以支持贝叶斯状态估计器中的规范化融合。然而，近期的语义 3D Gaussian Splatting 定位器虽然精度高，却只返回点估计；而不确定性感知的建图方法只量化地图可靠性，不执行定位。论文要解决的是：如何把地图不确定性传播到定位过程和最终位姿估计中。
+
+### 核心思路/方法
+- 使用“证据语义高斯地图”表示环境：每个高斯存储关于开放词汇语义的 Dempster–Shafer 信念，以及显式编码认知不确定性的 vacuity 质量。
+- 将查询观测嵌入同一证据空间。
+- 利用 vacuity 指导 2D–3D 语义匹配，把检索歧义转化为多个位姿假设。
+- 在位姿细化中，vacuity 进一步调控对应选择与渲染残差。
+- 采用 tempered Laplace 近似估计每个细化假设的协方差，形成 SE(3) 上的高斯混合后验，并归约为单一高斯以供下游滤波。
+
+### 主要贡献
+- 提出 USGLoc，一种证据视觉定位器，将地图不确定性传播到定位流程及最终位姿估计。
+- 以证据语义高斯地图统一表达开放词汇语义信念与认知不确定性，并用 vacuity 驱动匹配、假设生成和位姿细化。
+- 输出 SE(3) 上的位姿后验不确定性，并归约为单一高斯供下游滤波使用。
+- 摘要报告：无外部位姿先验时，7Scenes 平均定位误差 0.83cm/0.26°，12Scenes 为 0.62cm/0.26°；在 7Scenes 最置信查询上位置误差 0.30cm，优于按 PnP 协方差排序的强场景坐标基线（0.46cm）。
+
+### 局限性
+- 摘要未提供足够信息说明计算开销、实时性或在嵌入式/机器人平台上的运行表现。
+- 摘要未提供足够信息说明在更大规模、动态或光照剧烈变化场景中的泛化能力。
+- 摘要未提供足够信息说明对开放词汇语义检测/分割质量的敏感程度及失败模式。
+- 摘要未提供足够信息说明与更多不确定性感知定位基线的系统对比。
+- 摘要未提供足够信息说明高斯混合后验归约为单一高斯所引入的近似误差。
+
+### 阅读优先级
+高。理由：该论文同时面向视觉定位精度与位姿不确定性估计，直接关联贝叶斯状态估计中的融合需求；摘要给出了明确的平均误差和最置信查询对比结果，且主题处于神经场景表示与机器人/AR 应用的交叉方向，适合关注不确定性感知定位的研究者优先阅读。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1317,6 +3199,39 @@ Visual localization should estimate both camera pose and its uncertainty to enab
 **Matched keywords:** feed-forward reconstruction, scene reconstruction, Gaussian Splatting, scene representation, rendering, splatting
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：FlowSplat: Global Gaussian Allocation for Sparse-View Reconstruction Using Normalizing Flows
+- 作者：Guy Levy, Dana Cohen-Bar, Dor Verbin, Or Patashnik, Daniel Cohen-Or
+- 出版日期：2026-11-30T18:55:21Z
+- 分类：Neural Scene Representations & Rendering
+- 链接：[摘要](https://arxiv.org/abs/2611.41893)｜[PDF](https://arxiv.org/pdf/2611.41893)
+
+### 一句话总结
+FlowSplat 用归一化流建模场景条件的三维连续分布，以前馈方式预测全局高斯基元分配，使基元数量与模型架构解耦，并在较少基元下取得更优重建质量。
+
+### 研究问题
+论文关注高斯泼溅（Gaussian Splatting）中的全局基元分配问题：单个基元的局部外观较易优化，但如何在整幅场景中分配有限数量的基元，是一个具有挑战性的全局优化问题。逐场景优化通常依赖初始化、致密化和剪枝等启发式；而在前馈重建中，这些启发式难以适用，基元分配往往依赖像素对齐预测，或依赖带有固定预算和学习查询的解码器。论文旨在解决前馈稀疏视角重建中基元分配不灵活、预算固定等问题。
+
+### 核心思路/方法
+FlowSplat 是一个前馈场景重建模型。它通过学习一个以场景为条件、定义在三维空间上的连续分布，来预测全局基元分配；该分布用归一化流表示，并以渲染损失端到端训练，不依赖直接的三维监督。推理时，模型从该连续分布中采样基元位置。通过这种采样方式，基元数量与模型架构解耦，因此同一个模型可以在不同的推理时采样预算下运行。
+
+### 主要贡献
+- 提出 FlowSplat：一个学习全局基元分配的前馈场景重建模型，通过场景条件的三维连续分布建模基元位置。
+- 使用归一化流表示该连续分布，并由渲染损失端到端训练，无需直接三维监督。
+- 通过从连续分布采样基元位置，使基元数量与模型架构解耦，单一模型可覆盖广泛的推理时采样预算。
+- 摘要称其在少于先前方法的基元数量下达到最先进的重建质量，并且在推理时增加基元数量可进一步改善效果，且无需额外训练。
+
+### 局限性
+摘要未提供足够信息说明方法的具体失效场景、对训练数据规模或场景类型的依赖、采样预算上限、计算开销，以及稀疏视角设置下的定量鲁棒性边界。摘要未提供足够信息。
+
+### 阅读优先级
+中。理由：该工作针对高斯泼溅前馈重建中的全局基元分配问题，提出以归一化流建模连续分布，使基元预算与架构解耦，这一思路对稀疏视角重建和高斯表示分配研究有参考价值；但摘要未给出实验设置、数据集、定量对比细节与局限分析，需阅读全文后才能判断其实际效果与适用范围。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Gaussian Splatting has become a widely adopted 3D scene representation, combining high visual fidelity with fast rendering. Although the local appearance of primitives is relatively straightforward to optimize, allocating a finite set of primitives across an entire scene is a challenging global optimization problem. Per-scene optimization techniques typically address this through heuristics for initialization, densification, and pruning. In feed-forward reconstruction, where these heuristics are difficult to apply, primitive allocation often relies on pixel-aligned prediction or decoders with learned queries that have fixed budgets. We introduce FlowSplat, a feed-forward scene reconstruction model that learns to predict a global primitive allocation by modeling a scene-conditioned continuous distribution over 3D space. We represent this distribution using normalizing flows, trained end-to-end from rendering losses without direct 3D supervision. By sampling primitive positions from a continuous distribution, FlowSplat decouples the primitive count from the model architecture, allowing a single model to operate across a wide range of inference-time sampling budgets. FlowSplat achieves state-of-the-art reconstruction quality with fewer primitives than prior methods, and further improves with larger primitive counts at inference time, without additional training.
@@ -1330,6 +3245,45 @@ Gaussian Splatting has become a widely adopted 3D scene representation, combinin
 **Primary category:** Neural Scene Representations & Rendering
 **Secondary categories:** Embodied / Robotics / AR Applications
 **Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, novel view synthesis, view synthesis, rendering, splatting, world model
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering
+- 作者：Hongjin Chen, Liangwei Qin, Shaojie Ren, Weicheng Feng, Jingwen Sun, Zezhi Liu, Liang Xu, Tonghua Su, Chen Gao, Yong Li, Zhibo Chen
+- 出版日期：2026-11-30T17:44:56Z
+- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications
+- 链接：abstract_url: https://arxiv.org/abs/2611.41729；pdf_url: https://arxiv.org/pdf/2611.41729
+
+### 一句话总结
+NavCWM 提出一种免训练框架，通过可执行的 3D 场景代码将语义路径规划与视觉渲染解耦，并可在冻结视频生成器或 3D Gaussian Splatting 后端上完成导航规划与新视角合成。
+
+### 研究问题
+论文关注具身导航中的空间推理与语义目标到达问题。摘要指出，当前视频世界模型常将空间状态与视觉外观耦合在像素或潜空间 rollout 中，导致模式崩塌和跨域泛化能力有限。论文希望避免这种耦合，使导航规划不依赖单一渲染器的视觉外观表示。
+
+### 核心思路/方法
+NavCWM 的核心是“代码世界模型”：给定历史第一视角观测和语言指令，代码前端合成并依据观测视图对场景程序进行视觉细化，然后规划一条通向指令目标的无碰撞路径。该代码前端可驱动两种可互换后端：其一是由结构代理引导的冻结视频生成器，其二是用于直接新视角合成的 3D Gaussian Splatting。方法强调可执行 3D 场景代码作为解耦语义路径规划与视觉渲染的中间表示。
+
+### 主要贡献
+- 提出 NavCWM，一个免训练框架，用可执行 3D 场景代码将语义路径规划与视觉渲染解耦。
+- 在 Target-Bench 上，将冻结视频渲染器的加权总体分数从 0.277 提升至 0.503，取得免训练 state-of-the-art，并超过微调参考模型。
+- 同一场景代码与代理可零样本迁移到另外两个冻结视频渲染器，并取得可比结果。
+- 代理消融表明性能增益来自完整无纹理 3D 几何，而非稀疏 landmark、单平面运动或彩色 mesh。
+- 在真实室内外场景中，将可执行空间记忆与 Gaussian Splatting 结合，在长时程规划中优于 episodic memory，并支持指令驱动的数据生成。
+- 摘要称其为首个面向导航的代码世界模型，指向可解释、可验证、渲染器无关的世界表示。
+
+### 局限性
+- 摘要未提供足够信息说明计算开销、实时性与部署成本。
+- 摘要未提供足够信息说明代码前端失败模式、语言指令复杂度范围及对感知噪声的鲁棒性。
+- 摘要未提供足够信息说明真实场景实验的规模、评价指标细节与统计显著性。
+- 摘要未提供足够信息说明零样本迁移到其他渲染器时的具体条件与失败案例。
+- 摘要未提供足够信息说明与更多导航世界模型或规划方法的系统对比。
+
+### 阅读优先级
+高。理由：论文提出将语义路径规划与视觉渲染解耦的代码世界模型，属于具身导航与神经场景表示交叉方向；摘要给出了明确的基准提升、零样本迁移与真实场景结果，并声称首个导航代码世界模型，若关注具身世界模型、可解释空间表示或渲染器无关规划，值得优先阅读。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1770,6 +3724,44 @@ Radio-frequency (RF) relighting aims to predict received angular power spectra f
 **Matched keywords:** bundle adjustment, mapping, localization
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：OrthoSLAM: Aerial Localization and Mapping without a Surface Model
+- 作者：Oussema Dhaouadi, Dominik Muhle, Nick Alexander Hübner, Markus Gross, Daniel Cremers
+- 出版日期：2026-12-02T18:02:56Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：https://arxiv.org/abs/2612.04261
+
+### 一句话总结
+论文提出 OrthoBA 与 OrthoSLAM，在不依赖数字表面模型（DSM）的情况下，利用正射影像作为唯一参考地图，联合估计无人机的地理参考相机位姿与地标高度，实现在线定位与稀疏建图。
+
+### 研究问题
+无人机在卫星定位不可靠时，需要精确的六自由度定位。已有方法通过将实时图像与带地理参考的正射影像匹配，并借助共同配准的 DSM 提供高度对齐的 3D 锚点位置，从而支持透视 n 点相机定位。但当 DSM 数据未对齐、粗糙、不准确或过时时，会破坏相机定位。论文旨在解决无 DSM 条件下的空中定位与建图问题。
+
+### 核心思路/方法
+论文提出 OrthoBA，一种滑动窗口光束法平差估计器，在没有 DSM 的情况下联合估计地理参考相机位姿与地标高度。方法考察了平地上的弱倾斜约束，并说明惯性测量与相对高度测量如何约束朝向和垂直漂移。在此基础上，论文构建 OrthoSLAM，结合该后端与传感器约束，实现在线定位和稀疏建图，且仅使用正射影像作为参考地图。系统在给定近似初始位姿的条件下运行。
+
+### 主要贡献
+- 提出 OrthoBA：无需 DSM 的滑动窗口光束法平差估计器，联合估计地理参考相机位姿与地标高度。
+- 分析平地上的弱倾斜约束，并展示惯性与相对高度测量对朝向和垂直漂移的约束作用。
+- 构建 OrthoSLAM：基于上述后端与传感器约束的在线定位与稀疏建图系统，仅以正射影像为参考地图。
+- 在 10 次合成飞行与 26 次真实飞行中，系统在无 DSM 输入条件下达到近米级水平精度，并取得高于所有基线的联合位姿召回率。
+- 将空中定位与稀疏建图扩展到没有高分辨率表面模型的区域。
+
+### 局限性
+- 系统需要近似初始位姿，摘要未提供该初始位姿获取方式及其误差容忍范围的细节。
+- 摘要未提供关于惯性测量与相对高度测量具体配置、传感器融合细节及失败模式的信息。
+- 摘要未提供关于稀疏建图密度、长期稳定性、计算开销或实时性能的细节。
+- 摘要未提供与基线方法的详细对比实验设置及消融实验信息。
+- 摘要未提供在真实飞行中 DSM 缺失场景的具体覆盖范围与泛化能力分析。
+
+### 阅读优先级
+中。理由：该论文针对无人机在无 DSM 条件下的地理参考定位与稀疏建图，问题定义清晰，且同时包含合成与真实飞行实验，对空中定位、正射影像匹配与传感器约束融合方向具有参考价值；但摘要未提供方法细节、实时性能与失败模式等关键信息，需阅读全文后才能判断其实际适用性与可复现性。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Accurate six-degree-of-freedom localization is essential for unmanned aerial vehicle navigation when satellite positioning is unreliable. Prior work has addressed this problem by matching live images against geographically referenced orthophotos. Co-registered digital surface models (DSMs) provide height-aligned 3D anchor positions that enable perspective-n-point camera localization. Misaligned, coarse, inaccurate, or out-of-date DSM data can corrupt this camera localization. We propose OrthoBA, a sliding-window bundle adjustment estimator that jointly estimates georeferenced camera poses and landmark heights without a DSM. We examine weak tilt constraints on flat ground and show how inertial and relative altitude measurements can constrain both orientation and vertical drift. We then build OrthoSLAM on top of this back end and sensor constraints to enable online localization and sparse mapping, using the orthophoto as the sole reference map. With an approximate initial pose, the system achieves near-meter horizontal accuracy and higher joint pose recall than all baselines without a DSM input across 10 synthetic and 26 real flights. With OrthoSLAM, we extend aerial localization and sparse mapping to areas without a high-resolution surface model.
@@ -1783,6 +3775,46 @@ Accurate six-degree-of-freedom localization is essential for unmanned aerial veh
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** world modeling
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：JudgeJEPA: Outcome-Aware Latent World Modeling via Group-Relative Feedback
+- 作者：Qingchen Xie, Shengwen Zheng, Fan Yang, Yufei Guo
+- 出版日期：2026-12-02T16:28:35Z
+- 分类：主分类 Embodied / Robotics / AR Applications；次分类：摘要未提供足够信息
+- 链接：abstract_url: https://arxiv.org/abs/2612.04116；pdf_url: https://arxiv.org/pdf/2612.04116
+
+### 一句话总结
+JudgeJEPA 提出让潜在世界模型借助多模态大语言模型对自身预测生成的视觉结果进行语义评判，并将评判与几何反馈整合为组相对偏好，以缓解传统未来表征匹配中的“均匀监督问题”。
+
+### 研究问题
+论文关注潜在空间预测式世界模型中的监督信号问题：传统未来表征匹配主要采用逐点回归，对图像块、时间步和特征维度基本一视同仁，导致学习信号被任务无关变化稀释，同时对决定具身结果的关键物理交互和任务相关动态强调不足。作者将这一局限称为“uniform supervision problem”。
+
+### 核心思路/方法
+- 框架目标：使潜在世界模型能够从对自身预测的语义评判中学习。
+- 轨迹生成：使用条件流匹配解码器，从 JEPA 预测的表征生成多样化的轨迹假设，并渲染为可解释的视觉结果。
+- 语义评判：由多模态大语言模型评估这些视觉结果的物理合理性和任务相关性。
+- 反馈转化：提出 JudgeGRFO，将语义评判与几何反馈整合为组相对偏好，以利用成功与失败假设之间的对比信息，并处理评判可能存在的校准偏差。
+- 训练引导：利用这些偏好引导奖励加权的流匹配，使模型趋向更高质量轨迹，并将结果层面的反馈传播回潜在预测学习。
+
+### 主要贡献
+- 明确指出并命名了潜在世界模型未来表征匹配中的“uniform supervision problem”。
+- 提出 JudgeJEPA 框架，将多模态大语言模型对预测结果的语义评判引入潜在世界模型学习。
+- 提出 JudgeGRFO，将语义判断和几何反馈转化为组相对偏好，并用于奖励加权流匹配。
+- 摘要称在 EgoDex、Physion、Maze 和 MazeR 上取得了最先进或有竞争力的表现，任务覆盖自我中心轨迹预测、物理推理和视觉规划。
+
+### 局限性
+- 摘要未提供足够信息说明计算开销、多模态大语言模型评判的可靠性边界及失败案例。
+- 摘要未提供足够信息说明各数据集上的具体指标、消融实验细节和基线设置。
+- 摘要未提供足够信息说明 JudgeGRFO 中语义判断与几何反馈的具体权重或融合机制细节。
+- 摘要未提供足够信息说明方法对多模态大语言模型质量、渲染保真度或任务类型的依赖程度。
+
+### 阅读优先级
+高。理由：该论文直接针对潜在世界模型中监督信号分配这一基础问题，方法上结合 JEPA、流匹配、多模态大语言模型评判和组相对偏好，且摘要声称在多个具身与物理推理基准上表现突出；对关注世界模型、具身预测和视觉规划的研究者有较高参考价值。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1800,6 +3832,39 @@ Learning predictive world models in latent space has emerged as a prominent para
 **Matched keywords:** dynamic Gaussian, simulation, world model, world modeling
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：PhysVerse: Deformable Simulation-Ready 4D World Modeling from Monocular Videos
+- 作者：Changjing Liu, Yiming Huang, Beilei Cui, Liangjing Shao, Animesh Garg, Hongliang Ren
+- 出版日期：2026-12-02T15:52:48Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.04049) / [PDF](https://arxiv.org/pdf/2612.04049)
+
+### 一句话总结
+PhysVerse 提出一种可从单目视频构建“可形变仿真就绪”的 4D 世界模型，通过共享场景状态把重建、视频生成与 MPM 形变仿真连接起来。
+
+### 研究问题
+现有以重建和生成为中心的方法主要捕捉几何与视觉动态，很少表示软体仿真器所需的、空间变化的材料参数，因此保留的场景状态无法直接用于可形变仿真。论文要解决的是：如何从单目视频获得同时包含几何、视觉动态与材料参数的状态，并使其可直接支撑形变仿真与未来视频预测。
+
+### 核心思路/方法
+给定单目视频，使用前馈重建器在一次前向中联合预测深度、动态高斯原语，以及杨氏模量、泊松比和密度的稠密图。重建出的几何与材料图用于初始化基于 MPM 的可形变仿真；同一深度与材料图也作为未来视频预测的条件。生成的帧可再次输入重建器，以恢复几何与材料图，从而形成重建—生成—仿真之间的共享场景状态闭环。
+
+### 主要贡献
+- 提出 PhysVerse，一个将重建、视频生成与可形变仿真通过共享场景状态连接的 4D 世界模型。
+- 使用前馈重建器从单目视频一次预测深度、动态高斯原语及杨氏模量、泊松比、密度稠密图。
+- 用重建几何与材料图初始化 MPM 形变仿真，并用深度与材料图条件化未来视频预测。
+- 在外科与通用机器人视频基准上评估；摘要称实验表明重建状态支持 MPM 下的形变推演，深度与材料条件化提升视频保真度和时间一致性。
+
+### 局限性
+摘要未提供足够信息说明方法的具体失败情形、计算开销、对材料参数估计精度的定量评估、跨场景泛化能力，以及生成帧回灌重建器后的误差累积情况。摘要未提供足够信息。
+
+### 阅读优先级
+中。理由：该工作面向机器人/具身应用，试图把单目视频重建、生成式预测与物理仿真统一到共享状态中，问题定位清晰且与可形变仿真直接相关；但摘要仅给出任务框架与总体实验结论，未提供详细定量结果、基线对比和局限性说明，是否值得深入阅读需结合全文实验与实现细节进一步判断。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 World modeling aims to predict future observations while retaining a scene state for downstream use. Existing reconstruction and generation-centric methods mainly capture geometry and visual dynamics, and rarely represent the spatially varying material parameters a soft-body simulator requires, so the retained state cannot be used directly for deformable simulation. We present PhysVerse, a deformable simulation-ready 4D world model that links reconstruction, video generation, and deformable simulation through a shared scene state. Given monocular video, a feed-forward reconstructor jointly predicts depth, dynamic Gaussian primitives, and dense maps of Young's modulus, Poisson's ratio, and density in a single pass. The reconstructed geometry and material maps initialize MPM-based deformable simulation, while the same depth and material maps condition future video prediction. Generated frames can be passed once again through the reconstructor to recover geometry and material maps. We evaluate PhysVerse on both surgical and general robotic video benchmarks. Experiments show that the reconstructed state supports deformable rollout under MPM, and that depth and material conditioning improve video fidelity and temporal consistency.
@@ -1813,6 +3878,40 @@ World modeling aims to predict future observations while retaining a scene state
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** rendering, manipulation, mapping
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：WARM-T: A Whole Arm Teleoperation Framework for Dexterous Manipulation and Robot Learning
+- 作者：Liyou Zhou, Omar Faris, Sebastian Pattinson, Fulvio Forni
+- 出版日期：2026-12-02T11:42:53Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.03667 ；PDF https://arxiv.org/pdf/2612.03667 ；项目页 https://cam-cambridge.github.io/warm-t-website
+
+### 一句话总结
+WARM-T 是一个面向冗余机械臂全臂关节遥操作的框架，通过虚拟模型控制弥合人臂与机械臂的形态差异，用单一算法实现直观的全臂控制，并用于采集模仿学习数据。
+
+### 研究问题
+现有的人到机器人遥操作方案通常将人手姿态映射到机器人末端执行器，因此难以适用于需要零空间控制的冗余机械臂全臂遥操作；论文要解决的是如何让操作者直观控制整条机械臂的关节运动，并采集可用于机器人学习的数据。
+
+### 核心思路/方法
+论文提出 WARM-T 全臂遥操作框架，目标是实现对机械臂完整关节构型的直观控制。方法上利用虚拟模型控制来弥合人臂与机器人臂之间的形态差异，使同一算法能够操作不同的机械臂。摘要还提到该方法具备顺应性与低延迟特性，并用于在零空间控制至关重要的任务中提升表现；采集的数据可用于训练自主操作策略。
+
+### 主要贡献
+- 提出 WARM-T 全臂遥操作框架，支持对整条冗余机械臂关节的直观控制，而不仅是末端执行器映射。
+- 利用虚拟模型控制桥接人臂与机器人臂的形态差异，实现用单一算法操作不同机器人臂。
+- 展示了零空间控制对任务成功至关重要的任务场景，并指出方法的顺应性和低延迟有助于提升任务表现。
+- 证明采集的数据可用于训练自主操作策略。
+- 软件已开源，项目页为 https://cam-cambridge.github.io/warm-t-website 。
+
+### 局限性
+摘要未提供足够信息说明具体实验设置、机器人平台数量、任务数量、成功率指标、数据规模、策略学习效果对比、用户研究结果，以及方法在不同机械臂上的泛化边界与失败情形。摘要也未提供足够信息说明虚拟模型控制的具体实现细节、延迟与顺应性的定量评估方式，以及开源软件的具体范围。
+
+### 阅读优先级
+中。理由：论文聚焦冗余机械臂全臂遥操作与模仿学习数据采集，问题明确，方法思路和开源信息较清晰；但摘要未给出定量实验结果、任务规模和策略学习效果细节，是否需要优先精读取决于读者对全臂遥操作、零空间控制或机器人学习数据采集的具体兴趣。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1830,6 +3929,41 @@ Teleoperation of robot arms is the backbone of dataset collection for imitation 
 **Matched keywords:** robot navigation, mapping, localization
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots
+- 作者：Chaehyeuk Lee, Sehyeon Yoon, Sooyong Shin, Youngsun Je, Jinmyoung Lee, Seula Lee, Tu Vo, Sheir A. Zaheer, Chan Y. Park
+- 出版日期：2026-12-02T07:30:44Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.03322) / [PDF](https://arxiv.org/pdf/2612.03322)
+
+### 一句话总结
+NavOCR 是一个无需人工筛选的数据集生成器，利用传统 OCR、开放地图资源和视觉-语言嵌入模型过滤，从网络图像中自动构建面向机器人导航的“导航相关文本”检测数据集。
+
+### 研究问题
+传统 OCR 系统与数据集倾向于检测所有可见文本（如广告、价签），这些与导航任务无关的文本会产生噪声语义线索，使机器人难以判断哪些文本（如房间名、店铺招牌、楼层标签）对导航真正有用。直接人工整理现有 OCR 数据集以仅保留导航相关文本，需要大量人工成本。
+
+### 核心思路/方法
+NavOCR 不依赖人工整理，而是结合三类手段自动判定哪些文本实例可作为机器人导航的“地点标识”：传统 OCR 用于文本检测、开放地图资源提供参照信息、视觉-语言嵌入模型用于过滤。基于该判定流程，从网络可用图像中构建数据集。作者提出目标是在一天内完成从数据收集到模型训练的完整流程，以便快速适配不同环境和语言。
+
+### 主要贡献
+- 提出 NavOCR，一个无需人工筛选的导航相关文本检测数据集生成器，可自动构建数据集。
+- 设计结合传统 OCR、开放地图资源与视觉-语言嵌入模型过滤的自动化流程。
+- 强调端到端流程可在单日内完成，以支持对多样环境和语言的快速适配。
+- 摘要称，用 NavOCR 生成数据集训练的紧凑模型在检测准确率上更高，且计算效率显著优于大语言模型和开放词汇检测器。
+- 摘要称，检测导航相关文本可提升机器人导航中定位与建图所用语义线索的质量。
+- 公开代码：https://github.com/kc-ml2/NavOCR
+
+### 局限性
+摘要未提供足够信息。摘要未给出数据集规模、覆盖场景与语言范围、过滤准确率、具体实验设置与量化指标，也未说明方法在开放地图资源缺失或视觉-语言嵌入模型误判情形下的表现。
+
+### 阅读优先级
+中。理由：该工作面向机器人导航中的语义线索降噪，提出自动化数据集生成思路并声称兼顾精度与计算效率，对 OCR 数据集构建和机器人定位建图语义信息处理有参考价值；但摘要未提供实验细节与量化证据，需阅读全文后才能判断其实际效果与泛化性。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Textual cues provide important navigation-relevant semantic information like room names, store signs, and floor labels. However, conventional optical character recognition (OCR) systems and datasets are designed to detect all visible text, including advertisements and price tags, regardless of their relevance to navigation tasks. This characteristic of OCR can produce noisy semantic cues, making it difficult to identify which text is useful for robot navigation. A straightforward solution is to curate existing OCR datasets by retaining only navigation-relevant text and removing irrelevant annotations, but this process requires substantial manual effort. To address this problem, we introduce NavOCR, a dataset generator for navigation-relevant text detection that does not require manual curation. By leveraging conventional OCR, open map resources, and filtering with a vision- language embedding model, NavOCR identifies which text instances serve as place identifiers for robot navigation and constructs datasets from images available on the web. NavOCR aims to complete the entire process within a single day, from data collection to model training, enabling rapid adaptation to diverse environments and languages. Compact models trained on datasets generated by NavOCR achieve higher detection accuracy and substantially better computational efficiency than large language models and open vocabulary detectors. We further show that detecting navigation-relevant text improves the quality of semantic cues used for localization and mapping in robot navigation applications. Our code is available at https://github.com/kc-ml2/NavOCR.
@@ -1843,6 +3977,50 @@ Textual cues provide important navigation-relevant semantic information like roo
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** geometric reasoning, manipulation, simulation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：DexUnison: A Benchmark and Automated Data Engine for Dexterous Manipulation
+- 作者：Zhongjin Luo, Haiyang Sun, Naiyu Fang, Zhenwei Wu, Shuhan Fang, Zhoujian Li, Siyuan Huang, Jianbo Liu, Hongsheng Li
+- 出版日期：2026-12-02T05:07:57Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.03165 ；PDF https://arxiv.org/pdf/2612.03165 ；项目页 https://dexunison.github.io/
+
+### 一句话总结
+论文提出 DexUnison 灵巧手操作仿真基准（100 个桌面任务）及自动化数据引擎 DexFactory，用于降低任务演示与环境/评估器构建成本，并据摘要所述表明现有代表性策略在该基准上仍具高挑战性。
+
+### 研究问题
+摘要指出，夹爪操作已受益于大规模演示数据集与标准化基准，但将这一进展扩展到灵巧手时，缺乏能在功能任务中捕捉细粒度手-物交互的资源。现有两类路径存在瓶颈：脚本化生成器需要任务特定工程；遥操作则需要大量操作者投入，从而限制可用于学习与评估的行为范围。
+
+### 核心思路/方法
+- 构建 DexUnison：一个仿真基准，包含跨多种应用场景的 100 个桌面任务，覆盖功能活动中的持续手内操作与独立手指驱动。
+- 每个任务同时提供：用于策略学习的演示、可执行环境、可配置初始状态、任务特定评估器。
+- 提出 DexFactory 自动化数据引擎，协调场景构建、操作合成与评估器生成。
+- 使用 Code-as-Policy（CaP）从语言提示生成任务对象与控制程序。
+- 使用参考引导强化学习，将来自视频与 3D 数据的重定向人类交互转化为机器人策略；学习到的策略提供演示与可调用技能，将灵巧接触控制与 CaP 的几何推理和任务排序连接。
+- CaP 引入递归自我改进（RSI）机制，将任务内调试与已验证代码/过程知识的跨任务复用结合，以支持基准的增量扩展。
+
+### 主要贡献
+- 提出 DexUnison 仿真基准：100 个桌面任务，覆盖持续手内操作与独立手指驱动，并为任务配套演示、可执行环境、可配置初始状态与任务特定评估器。
+- 提出 DexFactory 自动化数据引擎，面向场景构建、操作合成与评估器生成的协同自动化。
+- 将 CaP 的语言提示生成（对象与控制程序）与参考引导强化学习得到的策略演示/可调用技能结合，形成从接触控制到任务排序的连接。
+- 在 CaP 中引入 RSI 机制，通过任务内调试与跨任务代码/过程知识复用支持基准增量扩展。
+- 摘要报告对代表性策略的评估显示 DexUnison 仍高度具有挑战性，可作为推进可靠灵巧操作的测试平台。
+
+### 局限性
+- 摘要未提供足够信息说明 100 个任务的具体任务分布、难度分层与场景多样性细节。
+- 摘要未提供足够信息说明 DexFactory 各模块的成功率、自动化程度边界与失败模式。
+- 摘要未提供足够信息说明参考引导强化学习对视频/3D 数据质量、重定向误差与真实机器人迁移的依赖程度。
+- 摘要未提供足够信息说明 RSI 机制的具体实现、收敛性或跨任务复用带来的性能增益。
+- 摘要未提供足够信息给出代表性策略的具体名称、量化指标、对比基线及实验规模。
+- 摘要未提供足够信息说明仿真到真实的验证结果或真实机器人实验情况。
+
+### 阅读优先级
+高。理由：该工作同时提出标准化灵巧手操作基准与自动化数据引擎，问题定位明确（脚本工程与遥操作成本限制数据与评估），且摘要称代表性策略仍高度挑战，若关注灵巧手操作、基准构建或自动化演示生成，具备较强阅读价值；但需注意摘要未给出的实验细节应在全文核实。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1860,6 +4038,40 @@ Large-scale demonstration datasets and standardized benchmarks have advanced gri
 **Matched keywords:** world modeling
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Wander-VAG: Unified Video-Action-Geometry World Modeling for Causal Panoramic Exploration
+- 作者：Dongli Wu, Yinrui Ren, Jing OU, Hongye Hou, Tongyan Hua, Xiaobao Wei, Zhuoxiao Li, Wufan Zhao
+- 出版日期：2026-12-02T03:57:27Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.03099 ；PDF https://arxiv.org/pdf/2612.03099
+
+### 一句话总结
+论文提出 Wander-VAG，将全景探索中每个生成片段建模为视频、动作与几何共享 ERP 球面流形的联合转移状态，并用三流 Mixture-of-Transformers 实现因果预测。
+
+### 研究问题
+全景探索需要预测相机运动时未来的 360 度观测，并要求外观、运动与结构在等距柱状投影（ERP）球面上保持一致。现有全景生成方法把相机轨迹当作外部控制，不能把运动作为演化历史的一部分来生成；World Action Models 虽联合生成观测与动作，但其面向透视视角的动作表示未与 ERP 观测的周期球面拓扑显式建立空间对应，几何也通常只是辅助输出而非持续状态。
+
+### 核心思路/方法
+作者将每个生成片段表述为视频—动作—几何的联合转移状态，三者共享 ERP 球面作为共同空间流形并在预测间传播。为此提出 Wander-VAG：一种三流 Mixture-of-Transformers，具有独立的状态表示、Transformer 专家与流头，并通过 Causal Mixture Attention 耦合。方法引入 ERP 对齐的动作表示与 ERP-aware RoPE，为跨状态交互建立共享球面参考；以深度为中心的几何状态在转移间携带场景结构。掩码动作训练使外部动作不可用时仍能恢复运动，从而支持受控与无动作 rollout。
+
+### 主要贡献
+- 提出视频—动作—几何联合的全景世界建模范式，将三者统一到 ERP 球面空间流形上并作为持续状态传播。
+- 设计三流 Mixture-of-Transformers 架构，以 Causal Mixture Attention 耦合独立状态表示、专家和流头。
+- 引入 ERP 对齐动作表示与 ERP-aware RoPE，建立跨状态的球面空间对应；并以深度中心几何状态承载场景结构。
+- 通过掩码动作训练支持动作恢复及受控/无动作两种 rollout。
+- 摘要报告：相较最强竞品，生成 FVD 降低 16.6%，动作恢复误差降低 33.3%，GT 引导 rollout FVD 降低 26.6%。
+
+### 局限性
+摘要未提供足够信息。论文未在给定摘要中说明数据集规模、评测场景范围、计算开销、长期 rollout 误差累积、几何状态精度上限或失败案例等细节。
+
+### 阅读优先级
+中。理由：该工作面向全景视频—动作—几何联合世界建模，问题表述和 ERP 球面一致性设计具有针对性，且摘要给出多项定量改进；但当前仅有摘要与元数据，缺少实验设置、基线细节与局限性讨论，需阅读全文后才能判断其泛化性与实际价值。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Panoramic exploration predicts future 360-degree observations as the camera moves through a scene. It requires appearance, motion, and structure to remain coherent over the equirectangular projection (ERP) sphere. Existing panoramic generators treat camera trajectories as external controls, predicting the visual consequence of prescribed motion without generating motion as part of the evolving history. Although World Action Models jointly generate observations and actions, their perspective-oriented action representations do not explicitly establish spatial correspondence with the periodic spherical topology of ERP observations, while geometry commonly remains an auxiliary output rather than a persistent state. We therefore formulate each generated segment as a joint video-action-geometry transition state whose components share the ERP sphere as a common spatial manifold and are propagated across predictions. To realize this formulation, we propose Wander-VAG, a triple-flow Mixture-of-Transformers with separate state representations, Transformer experts, and flow heads coupled by Causal Mixture Attention. An ERP-aligned action representation and ERP-aware RoPE establish a shared spherical reference for cross-state interaction, while a depth-centric geometry state carries scene structure across transitions. Masked-action training further enables motion recovery when an external action is unavailable, supporting both controlled and action-free rollout. Experiments show that Wander-VAG reduces generation FVD by 16.6%, action-recovery error by 33.3%, and GT-guided rollout FVD by 26.6% over the strongest competing methods.
@@ -1873,6 +4085,47 @@ Panoramic exploration predicts future 360-degree observations as the camera move
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** autonomous driving, simulation, world model
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：CrashTransfer: Evaluating Autonomous Vehicle Safety with Dashcam Crash-Conditioned World Models
+- 作者：Kensuke Nakamura, Wenhao Ding, Ran Tian, Apoorva Sharma, Karen Leung, Boris Ivanovic, Marco Pavone, Andrea Bajcsy, Sushant Veer
+- 出版日期：2026-12-02T03:15:11Z
+- 分类：主分类 Embodied / Robotics / AR Applications；次分类：摘要未提供足够信息
+- 链接：摘要页 https://arxiv.org/abs/2612.03058 ；PDF https://arxiv.org/pdf/2612.03058
+
+### 一句话总结
+CrashTransfer 利用行车记录仪中的真实碰撞视频，通过参考条件视频世界模型，把这些不安全交互迁移到原本安全的车队驾驶场景中，从而在物理仿真中构建可复用的安全关键场景，用于闭环评估自动驾驶策略。
+
+### 研究问题
+摘要指出，评估自动驾驶策略的安全性，需要在能暴露碰撞和近失事件等真实场景中进行，但这类数据很难通过量产车队大规模采集。基于物理的仿真虽然可控、可重复，但其价值取决于周围智能体行为模型是否真实。主要用常规驾驶数据训练的世界模型，往往难以可靠生成安全关键交互。因此，问题在于：如何利用非结构化的行车记录仪碰撞视频，构建可复用于物理仿真闭环评估的安全关键驾驶场景。
+
+### 核心思路/方法
+- 提出 CrashTransfer 框架，利用非结构化行车记录仪碰撞视频构建可复用的安全关键驾驶场景。
+- 核心是一个参考条件视频世界模型：将自然行车记录仪视频中的不安全交互，迁移为初始安全车队驾驶场景的反事实延续。
+- 通过“agentic reconstruction procedure”从生成的视频中恢复轨迹，并构建可直接供模拟器使用的驾驶日志。
+- 重放恢复出的非自车轨迹，可让不同策略在相同周围智能体行为下进行闭环评估。
+
+### 主要贡献
+- 提出 CrashTransfer 框架，将行车记录仪碰撞视频用于物理仿真中的安全关键场景构建。
+- 提出参考条件视频世界模型，实现从不安全交互视频到安全初始场景反事实延续的迁移。
+- 设计了从生成视频恢复轨迹并构建模拟器就绪驾驶日志的重建流程。
+- 支持在相同非自车行为下对不同策略进行闭环日志重放评估。
+- 摘要报告：在闭环日志重放评估中部署 10 个驾驶策略，即使最安全的策略也在 20.9% 的生成场景中发生碰撞。
+
+### 局限性
+- 具体世界模型架构、训练数据规模、视频生成质量指标：摘要未提供足够信息。
+- agentic reconstruction 的具体算法、轨迹恢复精度与误差分析：摘要未提供足够信息。
+- 除“10 个驾驶策略”和“最安全策略碰撞率 20.9%”外，各策略的详细配置与完整评测结果：摘要未提供足够信息。
+- 场景多样性、仿真保真度、sim-to-real 差距及计算成本：摘要未提供足够信息。
+- 摘要未提供足够信息说明该方法对行车记录仪视角、碰撞类型或数据质量的依赖与适用范围。
+
+### 阅读优先级
+中。理由：该工作直接面向自动驾驶安全评估中的数据稀缺与安全关键场景生成问题，提出从真实碰撞视频到闭环仿真场景的完整链路，并给出多策略碰撞率结果，对安全评测和世界模型应用有参考价值；但摘要未提供方法细节与充分实验信息，需阅读全文后才能判断其技术可靠性与泛化能力。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1890,6 +4143,44 @@ Assessing the safety of autonomous driving policies requires evaluation in reali
 **Matched keywords:** manipulation, world model, world modeling
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos
+- 作者：Jiayi Wu, Hadi Alzayer, Botao He, Zihao He, Cornelia Fermuller, Jia-Bin Huang, Furong Huang, Ruoshi Liu, Yiannis Aloimonos
+- 出版日期：2026-12-02T02:38:17Z
+- 分类：Embodied / Robotics / AR Applications（无二级分类）
+- 链接：https://arxiv.org/abs/2612.03019
+
+### 一句话总结
+RobotZero 提出了一种仅用人类第一视角视频后训练、无需机器人特定参数更新的世界模型，通过具身无关的稠密动作—接触表示，预测夹爪、灵巧手乃至人形平台的动作后果与接触。
+
+### 研究问题
+现有机器人世界模型依赖特定具身的动作接口和机器人交互数据，跨具身迁移能力差。人类第一视角视频比受控环境采集的机器人操作视频更多样、灵活和自然，可能更适合作为世界建模的经验来源。核心难点在于如何通过共享表示在不同具身之间建立桥梁。
+
+### 核心思路/方法
+以预训练视频扩散模型为骨干构建世界模型 RobotZero。仅在人类第一视角交互数据上后训练后，模型可预测夹爪、灵巧手（包括人形平台）的动作后果和接触，且无需机器人特定参数更新。其具身无关的稠密动作—接触表示包含两部分：
+- **Visual Geometry Action (VGA)**：在观测相机坐标系中用稠密表面法线描述身体运动；
+- **Visual Contact Field (VCF)**：在同一相机坐标系中表示接触，不依赖固定的手指或关节索引。
+
+给定历史 RGB、VGA 和相机轨迹，RobotZero 联合预测未来 RGB 与接触；VCF 直接从视频 token 特征中读出，无需额外接触 token，也无需历史接触输入。
+
+### 主要贡献
+- 提出仅用人类第一视角视频后训练的具身无关世界模型 RobotZero。
+- 设计 VGA 与 VCF 组成的稠密动作—接触共享表示，避免固定手指/关节索引，实现跨具身迁移。
+- 在五种机器人具身上，视频保真度与动作跟随在 20 个数据集—指标对中的 18 个排名第一。
+- 在人类和机器人视频上，接触预测优于各自的最先进方法。
+- 摘要指出，基于 VLM 对预测候选 rollout 进行排序，可进一步提升离线 rollout 选择的成功率。
+
+### 局限性
+摘要未提供足够信息（未给出失败案例、计算成本、数据规模、真实机器人部署细节或表示适用边界等）。
+
+### 阅读优先级
+**高**。理由：该工作直接针对跨具身世界模型的关键瓶颈（动作接口与接触表示的具身依赖性），提出仅用人类视频后训练、无需机器人特定更新的方案，并在多种具身与多项指标上给出对比结果，对具身智能与世界模型方向具有较强参考价值。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Robot world models often rely on embodiment-specific action interfaces and robot interaction data, so they transfer poorly across embodiments. Human egocentric videos often capture more diverse, flexible, and natural interactions than robot manipulation videos collected in controlled environments, and may therefore provide a particularly effective source of experience for world modeling. The key challenge is to bridge embodiments through a shared representation. A human is one embodiment among many. If observations, actions, and contact share one representation across bodies, human interactions alone could post-train a pretrained video model that transfers directly to diverse robot embodiments. We introduce RobotZero, a world model built on a pretrained video diffusion backbone. After post-training only on human egocentric interactions, RobotZero predicts action consequences and contact for grippers and dexterous hands, including humanoid platforms, without robot-specific parameter updates. Its embodiment-agnostic, dense action--contact representation has two parts. Visual Geometry Action (VGA) describes body motion through dense surface normals in the observing camera's frame, while Visual Contact Field (VCF) represents contact in the same camera frame without fixed finger or joint indexing. Given historical RGB, VGA, and the camera trajectory, RobotZero jointly predicts future RGB and contact. It reads VCF directly from video-token features, without additional contact tokens or historical contact input. Across five robot embodiments, RobotZero ranks first on 18 of 20 dataset--metric pairs for video fidelity and action following against recent world models. It also outperforms the respective state-of-the-art contact prediction methods on human and robot videos. VLM-based ranking of predicted candidate rollouts can further improve the success rate of offline rollout selection.
@@ -1903,6 +4194,40 @@ Robot world models often rely on embodiment-specific action interfaces and robot
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** manipulation, mapping
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation
+- 作者：Aathman Tharmasanthiran, Robin M. A. Eshraghi, Jayanth Srinivasa, Akshay Jajoo, Upinder Kaur
+- 出版日期：2026-12-02T01:43:36Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.02981 ；PDF https://arxiv.org/pdf/2612.02981
+
+### 一句话总结
+论文提出 ANCHOR，一种“先验证后提交”的执行运行时框架，将零样本视觉语言导航与移动操作中的执行职责从 VLM 规划器中解耦出来，通过类型化语义原语、几何适配器、全身逆运动学求解和视觉门控提升任务成功率。
+
+### 研究问题
+端到端 VLA 策略将高层语义推理与具体机器人形态的运动控制耦合，在场景布局或机器人形态变化时性能显著下降。模块化工具调用智能体虽解耦低层控制，但仍依赖基础模型在文本记录中跟踪任务状态、判断视觉定位并派发不可逆的物理动作。论文关注：如何将这类“执行职责”移入专用运行时框架，以实现可靠的零样本机器人自主性。
+
+### 核心思路/方法
+ANCHOR 是一个 verify-before-commit 的执行框架。无状态、可替换的 VLM 规划器只通过类型化语义原语行动；几何适配器将 2D 图像和地图点提升为 3D 度量目标，供现成的地图构建、导航、分割和抓取模块使用。为缓解“基座导航膨胀障碍”和“近距离感知”之间的空间不匹配，采用可见性约束的全身逆运动学求解器，将基座放置与 6-DoF 操作耦合。程序化转移规则根据执行结果直接更新任务检查表和不确定性感知空间记忆；多阶段视觉门控在运动前筛除错误定位，并在事后审计轨迹。
+
+### 主要贡献
+- 提出将执行职责集中到专用运行时框架 ANCHOR 的设计，使 VLM 规划器保持无状态、可替换，并仅通过类型化语义原语操作。
+- 引入几何适配器，将 2D 图像与地图点转换为 3D 度量目标，以连接现成建图、导航、分割与抓取模块。
+- 设计可见性约束的全身逆运动学求解器，耦合基座放置与 6-DoF 操作，以处理基座导航与近距离感知之间的不匹配。
+- 通过程序化转移规则和多阶段视觉门控，实现任务检查表更新、不确定性感知空间记忆维护，以及运动前筛选与运动后审计。
+- 摘要报告：零样本、无演示条件下，R2R-CE 导航成功率从匹配骨干的工具调用智能体的 48.0% 提升到 63.0%；在五个形态适配的 OmniGibson 家庭任务上，平均部分完成 q-score 从演示训练的 2025 BEHAVIOR Challenge 冠军的 26.6% 提升到 67.3%。
+
+### 局限性
+摘要未提供足够信息说明计算开销、实时性、硬件平台细节、失败案例分布、视觉门控的误判率、对现成模块质量的敏感性，以及更大规模场景或更多任务类型上的泛化表现。摘要也未提供消融实验细节和统计显著性信息。
+
+### 阅读优先级
+高。理由：该工作直接针对零样本视觉语言导航与移动操作中的执行可靠性问题，提出可替换 VLM 规划器的运行时框架，并在摘要中给出明确的导航成功率与多任务部分完成分数对比；对具身智能体系统设计、工具调用式机器人规划和零样本部署方向具有较高参考价值。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1920,6 +4245,46 @@ End-to-end vision-language-action (VLA) policies entangle high-level semantic re
 **Matched keywords:** dynamic Gaussian, rendering, robotics, manipulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Anticipating Physical Consequences: Skill-Conditioned World Tokens for Robotic Manipulation
+- 作者：Shuyang Hao, Shuaijun Liu, Chenglong Zhang, Feiyang You, Ningxin Su
+- 出版日期：2026-12-01T14:01:19Z
+- 分类：主分类 Embodied / Robotics / AR Applications；次分类 Neural Scene Representations & Rendering
+- 链接：摘要页 https://arxiv.org/abs/2612.01845 ；PDF https://arxiv.org/pdf/2612.01845
+
+### 一句话总结
+论文提出 APC（Anticipating Physical Consequences）框架，利用技能条件化的世界 token 为 VLA 模型注入聚焦于技能相关物理转变的 3D 前向预测，以提升机器人操作的连续控制精度。
+
+### 研究问题
+摘要指出，Vision-Language-Action（VLA）模型在机器人操作中表现突出，但缺乏复杂交互所需的显式 3D 物理前向预见能力。引入世界模型虽可预测未来状态，但无条件预测整个全局场景会稀释模型的表征能力，导致空间先验不精确。论文关注的问题是：如何让世界模型式的前向预测聚焦于与当前技能相关的物理转变，而非无关的全局上下文。
+
+### 核心思路/方法
+- 提出 APC 框架，使用 **技能条件化的世界 token（skill-conditioned world tokens）** 进行前向预测。
+- 通过 **潜在世界瓶颈（latent world bottleneck）** 将宏观意图与微观连续控制显式解耦。
+- 将未来预测条件化于预期的宏观技能，使表征能力集中于技能引发的物理转变，过滤任务无关的全局上下文。
+- 为保证真正的 3D  grounding，训练时对该潜在瓶颈施加严格正则：**多步运动学跟踪**与基于**残差动态高斯头（residual dynamic Gaussian head）** 的局部几何渲染。
+- 以这些聚焦任务的空间先验为条件，实现更稳健、几何更精确的连续控制。
+
+### 主要贡献
+- 提出技能条件化的世界 token 机制，将前向预测聚焦于技能相关的物理转变。
+- 设计潜在世界瓶颈以解耦宏观意图与微观连续控制。
+- 引入多步运动学跟踪与残差动态高斯头的局部几何渲染作为训练正则，以保证 3D  grounding。
+- 摘要称大量实验表明 APC 显著优于反应式 VLA 基线（具体实验设置与指标摘要未提供足够信息）。
+
+### 局限性
+- 摘要未提供足够信息说明具体实验环境、数据集、基线配置与量化结果。
+- 摘要未提供足够信息说明计算开销、实时性及在高斯渲染正则下的训练成本。
+- 摘要未提供足够信息说明方法在非操作类任务或更复杂长程任务上的泛化能力。
+- 摘要未提供足够信息说明失败案例与消融实验细节。
+
+### 阅读优先级
+**中**。理由：论文主题处于 VLA、世界模型与 3D 场景表征交叉方向，问题动机清晰，方法要点明确；但当前仅有摘要与元数据，缺少实验细节与定量证据，适合作为方向跟踪阅读，待全文可获取后再评估其实际效果与可复现性。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Vision-Language-Action (VLA) models excel in robotic manipulation but often lack the explicit 3D physical foresight required for complex interactions. While integrating world models enables the anticipation of future states, unconditionally forecasting the entire global scene inherently dilutes a model's representational capacity, yielding imprecise spatial priors. In reality, physical interactions are strictly skill-dependent: the spatial geometric focus required to pick up an object differs drastically from the planar dynamics needed to push it. To address this, we propose Anticipating Physical Consequences (APC), a foresight-augmented VLA framework utilizing skill-conditioned world tokens. APC explicitly decouples macro-level intent from micro-level continuous control via a latent world bottleneck. By conditioning future predictions on the anticipated macro-skill, APC concentrates its representational capacity entirely on skill-induced physical transitions, effectively filtering out task-irrelevant global contexts. To guarantee genuine 3D grounding, this latent bottleneck is rigorously regularized during training via multi-step kinematic tracking and localized geometry rendering using a residual dynamic Gaussian head. Conditioned on these highly focused, task-centric spatial priors, APC achieves substantially more robust and geometrically precise continuous control. Extensive experiments demonstrate that APC significantly outperforms reactive VLA baselines, establishing a highly effective paradigm for 3D spatial reasoning in robotics.
@@ -1935,6 +4300,47 @@ Vision-Language-Action (VLA) models excel in robotic manipulation but often lack
 **Matched keywords:** autonomous driving, world modeling
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：AeroOcc: Geometry-Aware 4D Occupancy Generation for Aerial World Modeling
+- 作者：Jianqiang Xiao, Zhengyang Han, Xiang Deng, Zhekai Zhang, Changfeng Sun, Liqiang Nie
+- 出版日期：2026-12-01T12:22:34Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.01672 ；PDF https://arxiv.org/pdf/2612.01672
+
+### 一句话总结
+论文提出面向空中世界的 AeroOcc 基准与几何感知框架，用于无条件生成 4D 语义占用，并通过 GA-ESS、4D Geometric Anchor 与 Vertical-Motion Bridge 改善航空场景下的语义占用重建与生成质量。
+
+### 研究问题
+机载传感器只能提供部分观测，因此需要学习空中占用时空分布的可生成模型，为未来预测式世界模型提供基础。现有 4D 占用生成方法主要面向自动驾驶，其平面运动与受限视角不同于航空环境，存在场景与运动模式不匹配的问题。论文聚焦于航空环境中的无条件 4D 语义占用生成。
+
+### 核心思路/方法
+- 构建 AeroOcc 基准：包含 11 个模拟环境、431 个飞行 episode、41,497 帧，表示为 64×64×32 的语义占用网格，并显式包含 free 与 unknown 状态。
+- 提出 Geometry-Adaptive Explicit Spatial Synthesis（GA-ESS）：针对航空观测空间异质性下固定 HexPlane 特征融合的局限，自适应调制空间平面特征，以改善语义占用重建。
+- 引入 4D Geometric Anchor：在 latent diffusion 中通过共享时空坐标显式建立分解平面 token 之间的对应关系，增强几何交互。
+- 设计 Vertical-Motion Bridge：在无外部运动条件的情况下，对自预测的垂直位移进行建模。
+- 任务设定为无条件空中 4D 语义占用生成。
+
+### 主要贡献
+- 指出现有 4D 占用生成方法面向自动驾驶，与航空环境的平面运动与视角约束不同，并填补航空 4D 语义占用生成基准的空白。
+- 发布 AeroOcc 数据集/基准，包含多环境飞行片段与显式 free/unknown 状态的语义占用网格。
+- 提出 GA-ESS、4D Geometric Anchor 和 Vertical-Motion Bridge，用于提升航空占用重建与生成建模。
+- 摘要报告实验结果为：masked semantic reconstruction mIoU 从 59.80% 提升至 63.87%，提升 4.07 个百分点；生成 FID 从 85.48 降至 52.95，降低 38.1%。
+
+### 局限性
+- 摘要未提供足够信息说明真实飞行数据上的验证情况；所述数据来自 11 个模拟环境。
+- 摘要未提供足够信息说明计算开销、推理速度、模型参数量或部署可行性。
+- 摘要未提供足够信息说明与更多航空占用生成方法的完整对比范围。
+- 摘要未提供足够信息说明下游 UAV 运动规划任务的实际效果。
+- 摘要未提供足够信息说明 64×64×32 分辨率对不同飞行高度、速度与场景尺度的适用边界。
+
+### 阅读优先级
+中。理由：论文问题定位清晰，面向航空 4D 语义占用生成这一特定缺口，并提供基准与几何感知方法；摘要给出了明确的定量改进。但当前信息主要来自摘要，实验细节、真实场景验证与下游规划效果均未展开，适合作为航空世界模型与 4D 占用生成方向的候选阅读文献，而非仅凭摘要即可判定为高优先级必读。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Three-dimensional semantic occupancy provides a structured representation of scene geometry, free space, and unobserved regions, offering a promising foundation for unmanned aerial vehicle (UAV) motion planning. However, onboard sensors provide only partial observations, motivating generative models that learn the spatiotemporal distribution of aerial occupancy as a foundation for future predictive world models. Existing 4D occupancy generation methods target autonomous driving, whose planar motion and constrained viewpoints differ from aerial environments. To address this gap, we introduce AeroOcc, a benchmark and geometry-aware framework for unconditional aerial 4D semantic occupancy generation. AeroOcc contains 41,497 frames from 431 flight episodes across 11 simulated environments, represented as 64*64*32 semantic occupancy grids with explicit free and unknown states. To address the limitations of fixed HexPlane feature fusion under spatially heterogeneous aerial observations, we propose Geometry-Adaptive Explicit Spatial Synthesis (GA-ESS), which adaptively modulates spatial plane features to improve semantic occupancy reconstruction. To enhance geometric interactions during latent diffusion, we introduce a 4D Geometric Anchor that explicitly establishes correspondence among factorized plane tokens through shared space-time coordinates. A complementary Vertical-Motion Bridge models self-predicted vertical displacement without external motion conditions. Extensive experiments demonstrate a 4.07-percentage-point improvement in masked semantic reconstruction mIoU (59.80% to 63.87%) and a 38.1% reduction in generative FID (85.48 to 52.95) over a retrained baseline.
@@ -1948,6 +4354,39 @@ Three-dimensional semantic occupancy provides a structured representation of sce
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** rendering, manipulation, simulation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：3D Manipulation Sketches Make Robot Data Generation Controllable
+- 作者：Yangtao Chen, Chuan Mao, Zijun Pan, Hongyu Duan, Ziheng Xi, Sipeng Zheng, Haiweng Xu, Chaoyi Xu, Yanwei Fu, Yong-Lu Li, Zongqing Lu
+- 出版日期：2026-12-01T06:08:48Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2612.01057) | [PDF](https://arxiv.org/pdf/2612.01057)
+
+### 一句话总结
+论文提出 Sketch，一种围绕轻量、可编辑的 3D 操作草图构建的机器人演示合成框架，用草图同时引导视频生成并为动作恢复提供度量参考，从而提升机器人数据生成的可控性。
+
+### 研究问题
+机器人学习依赖演示数据，但遥操作采集成本高，灵巧操作数据也难以合成。生成式人类视频提供了替代方案，但如何控制交互过程并恢复可执行的机器人动作仍然具有挑战性。
+
+### 核心思路/方法
+Sketch 以轻量、可编辑的 3D 操作草图为中枢：每个草图由少量平面面片构成的粗略物体代理，以及一个表示预期手部运动的移动球体组成。草图的渲染结果用于引导视频生成；同时保留的物体几何与轨迹为动作恢复提供度量参考。通过时序对齐和接触细化，将视频中导出的手部运动与预设的物体轨迹和表面连接起来。随后进行机器人抓取与运动合成，并通过合成（compositing）生成同步的视觉观测、状态和动作目标，用于策略学习。
+
+### 主要贡献
+- 提出基于 3D 操作草图的机器人演示合成框架 Sketch，使生成过程更可控，并为动作恢复提供几何与轨迹参考。
+- 在每种方法 384 次请求上，Sketch 达到 70.31% 的运动控制准确率，而纯文本条件为 9.11%。
+- 在 72 个案例的仿真基准上，轨迹回放成功率达到 40.3%，最强对比基线为 18.1%。
+- 在五个物理机器人任务上，将合成演示从 216 扩展到 648 并扩大布局覆盖后，在相同训练更新预算下，π_{0.5} 策略成功率从 23% 提升到 41%。
+
+### 局限性
+摘要未提供足够信息。摘要未说明方法在大规模场景、复杂灵巧操作、草图构建成本、生成视频质量依赖或真实机器人部署范围等方面的具体局限。
+
+### 阅读优先级
+高。理由：该工作直接针对机器人演示数据合成中的可控性与可执行动作恢复问题，摘要给出了明确的量化结果，包括运动控制准确率、仿真轨迹回放成功率和真实机器人策略成功率提升，与具身智能和机器人学习数据生成方向高度相关。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1967,6 +4406,40 @@ Robot learning relies on demonstrations that are costly to collect through teleo
 **Matched keywords:** rendering, robotics, manipulation, world model, world modeling
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control
+- 作者：Shu Han, Bohan Li, Shuaiwei Wang, Gen Li, Hangyu Li, Yu Dong, Ji Wu, Hao Zhao, Xiaopeng Li
+- 出版日期：2026-11-30T18:59:29Z
+- 分类：主分类为 Embodied / Robotics / AR Applications；无次级分类
+- 链接：摘要页 https://arxiv.org/abs/2611.41903 ；PDF https://arxiv.org/pdf/2611.41903
+
+### 一句话总结
+LoopCA 提出一种带循环计算的双流扩散 Transformer，将相机参数与机器人动作统一对齐到像素网格，用于联合生成 RGB 视频与点图，从而以更低参数和延迟实现具身 4D 世界建模。
+
+### 研究问题
+论文关注具身智能中的联合 4D 世界建模问题，即同时预测未来外观与 3D 几何，作为策略训练和数据生成的学习模拟器。摘要指出视频扩散 Transformer 作为主流骨干在机器人场景面临两个挑战：一是联合外观—几何生成会随深度增加参数与延迟，导致机器人部署成本高；二是动作与相机属于异构模态，缺乏统一对齐，泛化的相机—动作控制仍然困难。
+
+### 核心思路/方法
+LoopCA 采用循环双流扩散 Transformer：RGB 视频与点图由共享骨干的双流联合生成，并通过 stop-gradient 侧向连接将 RGB 上下文传递给几何流。其循环核心使用按逻辑深度区分的条件与多出口监督，以减少骨干参数并支持可调推理深度以降低延迟。方法还将相机参数与机器人运动渲染到共享像素网格，分别表示为逐像素 Plücker 射线场和 Rendering-Aligned Action Fields（RAAFs），从而对齐相机与动作条件。解码器与训练目标等细节摘要未提供足够信息。
+
+### 主要贡献
+- 提出 LoopCA，一种用于广义相机—动作控制下高效、准确 4D 世界建模的循环双流扩散 Transformer。
+- 通过共享骨干、stop-gradient 侧向连接、按逻辑深度条件化和多出口监督，降低骨干参数并支持可调推理深度。
+- 将相机参数和机器人运动统一表示为像素网格上的 Plücker 射线场与 RAAFs，以对齐异构的相机与动作条件。
+- 在相机多样化的 RoboTwin 基准上报告 27.91 dB PSNR 与 3.67 cm 3D 点误差，相较非循环基线参数减少 35.7%。
+- 报告两循环推理在 PSNR 仅下降 0.15 dB 的情况下降低 25.7% 延迟；用 LoopCA 生成视图增强策略可使操作成功率提升 61.8 个百分点。
+
+### 局限性
+摘要仅给出单一 RoboTwin 基准上的结果，未说明其他机器人平台、真实场景或更广泛任务上的泛化表现；未提供训练数据规模、模型参数量绝对值、推理硬件与延迟绝对值；未说明循环深度增加时的性能边界与失效情形；未提供与更多同类方法的系统对比。上述信息摘要未提供足够信息。
+
+### 阅读优先级
+高。理由：该工作直接针对具身 4D 世界模型在机器人部署中的参数、延迟与相机—动作对齐三个关键问题，摘要给出了明确的定量结果，包括参数减少 35.7%、延迟降低 25.7% 以及策略增强带来 61.8 个百分点成功率提升，对具身智能与世界模型方向具有较强参考价值。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Anticipating how actions and cameras reshape the observed world is central to embodied intelligence. Joint embodied 4D world models achieve this by predicting future appearance and 3D geometry, serving as learned simulators for policy training and data generation. Video diffusion Transformers have become the mainstream backbone for such models, but face two challenges in robotics. First, joint appearance-geometry generation increases both parameters and latency with depth, making deployment on robots costly. Second, generalized camera-action control remains challenging, as actions and cameras are heterogeneous modalities lacking unified alignment. We present LoopCA, a looped dual-stream diffusion Transformer for efficient and accurate 4D world modeling under generalized camera-action control. LoopCA jointly generates RGB videos and pointmaps through dual streams that share a backbone, using stop-gradient laterals to pass RGB context to geometry. A looped core with logical-depth-specific conditioning and multi-exit supervision reduces backbone parameters and enables adjustable inference depth for lower latency. We render camera parameters and robot motion onto a shared pixel grid as per-pixel Plücker ray fields and Rendering-Aligned Action Fields (RAAFs), aligning camera and action conditions. On a camera-diverse RoboTwin benchmark, LoopCA achieves 27.91 dB PSNR and 3.67 cm 3D point error while reducing parameters by 35.7% relative to the non-looped baseline. Furthermore, two-loop inference reduces latency by 25.7% with only a 0.15 dB PSNR drop, and augmenting policies with LoopCA-generated views raises manipulation success by 61.8 percentage points. These results establish LoopCA as an efficient, accurate, and controllable 4D world model for robotics.
@@ -1980,6 +4453,46 @@ Anticipating how actions and cameras reshape the observed world is central to em
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** manipulation, simulation, world model
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：RoMA: VLM as Universal Robot Policy via Environment Scaling
+- 作者：Siyuan Hu, Haiwen Diao, Kairui Hu, Weichen Fan, Ziwei Liu
+- 出版日期：2026-11-30T18:21:28Z
+- 分类：主分类 Embodied / Robotics / AR Applications；次分类未提供
+- 链接：[摘要](https://arxiv.org/abs/2611.41797) ｜ [PDF](https://arxiv.org/pdf/2611.41797)
+
+### 一句话总结
+RoMA 提出用 VLM 编码智能体自动合成大规模可执行仿真环境，将 VLM 同时用作“智能体式世界模型”和端到端机器人策略，在零外部机器人数据或人类演示条件下实现零样本迁移。
+
+### 研究问题
+摘要指出，VLM 已具备以代码建模 3D 物理场景、从 RGB 图像推断 3D 几何等原生能力。论文试图回答：能否把这些原生能力转化为机器人世界模型与策略，并在不依赖外部机器人数据或人类演示的情况下，实现跨仿真器、硬件与真实世界的零样本迁移。
+
+### 核心思路/方法
+论文提出 RoMA，包含三个层面：
+1. **VLM 作为智能体式世界模型**：由 VLM 编码智能体合成 5,000 个可执行仿真环境，每个环境配有自动验证的成功检查，使 RoMA-27B 能在零外部机器人数据或人类演示下训练。
+2. **VLM 作为机器人策略**：在 Qwen3.8-27B 基础上于这些环境中进行后训练，激活闭环物理推理，结合原生 2D grounding、对数值相机与机器人输入的校准数学计算以及迭代反馈来规划原子动作，且不使用外部感知工具；同时在七个基准上保留多模态与数学推理能力。
+3. **零样本迁移**：RoMA-27B 可直接迁移到未见过的仿真器、硬件配置与真实世界。
+摘要给出的量化结果包括：环境池从 100 扩展到 5,000 使 LIBERO-Pro 成功率从 11.07% 提升至 56.07%，Spatial 达 70.8%，超过在 LIBERO 上直接用 RL 训练的策略；RoboLab-120 上总体成功率 39.3%、Score 53.0，优于 DROID 训练策略与 Isaac Sim RL 模型；真实世界 30 次试验中，在紧配合插入、直立堆叠与多阶段操作等高精度任务上达到 76.7% 成功率。
+
+### 主要贡献
+- 提出将 VLM 同时作为智能体式世界模型与端到端机器人策略的 RoMA 框架。
+- 通过 VLM 编码智能体自动合成 5,000 个带自动验证成功检查的可执行仿真环境，实现零外部机器人数据与零人类演示训练。
+- 展示环境规模扩展带来的性能提升，并报告在 LIBERO-Pro、RoboLab-120 及真实世界任务上的零样本迁移结果。
+- 摘要称其在保留多模态与数学推理能力的同时激活闭环物理推理，且不依赖外部感知工具。
+
+### 局限性
+- 摘要未提供足够信息说明训练成本、环境合成失败率或自动成功检查的可靠性。
+- 摘要未提供足够信息说明真实世界试验的任务多样性、硬件平台细节与统计置信度。
+- 摘要未提供足够信息说明在七个基准上的具体推理能力变化或消融结果。
+- 摘要未提供足够信息说明方法在非刚体、动态或高接触复杂性任务上的适用边界。
+
+### 阅读优先级
+**高**。理由：论文直接针对“VLM 作为通用机器人策略”与“环境 scaling”两个关键问题，摘要给出了跨仿真器与真实世界的零样本迁移结果及明确的规模扩展增益，对具身智能与机器人策略学习方向具有较高参考价值。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
@@ -1997,6 +4510,45 @@ Everyday world knowledge, coding, 2D grounding, and mathematics already give vis
 **Matched keywords:** robot perception, simulation, world model
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model
+- 作者：Matthias Heyrman, Marco Hutter
+- 出版日期：2026-11-30T18:09:18Z
+- 分类：Embodied / Robotics / AR Applications（secondary_categories 为空）
+- 链接：[摘要](https://arxiv.org/abs/2611.41771)｜[PDF](https://arxiv.org/pdf/2611.41771)
+
+### 一句话总结
+提出“地形锚定想象”（TGI）：让世界模型只学习机器人对预生成地形的响应，而地形几何、奖励、终止与机器人感知均通过对地形几何的可微查询获得，从而减少仿真交互并加速感知型足式运动策略训练。
+
+### 研究问题
+感知型足式运动的无模型强化学习（如 PPO）需要向仿真器查询极大量次数（摘要称可达数十亿次）来计算每个时间步的状态转移，采样与训练成本高。基于世界模型的强化学习可减少交互，但通常世界模型还需预测机器人所处环境及策略的感知输入；而仿真中地形在训练前已生成、已知，因此让世界模型重复学习地形本身并不必要。
+
+### 核心思路/方法
+- 世界模型被设计为仅学习“机器人如何响应预生成地形”，不负责生成地形。
+- 奖励、终止条件和机器人感知由对地形几何的可微查询计算；地形或感知设置变化时，改变的是查询而非世界模型所学内容。
+- 策略在需要接触丰富运动的 3D 地形上训练（用于攀爬），并展示利用 3D 感知通过悬垂物下方。
+- 世界模型预测机器人每个身体部位的接触力，使接触力相关奖励可在“想象”中使用。
+- 在地形边缘处截断梯度以减少摔倒。
+
+### 主要贡献
+- 提出 TGI 训练框架，将地形几何作为已知锚点，把世界模型的学习对象限定为机器人动力学响应。
+- 支持通过可微地形查询获得奖励、终止与感知，并支持接触力奖励在想象中可用。
+- 在 3D 攀爬地形与含悬垂物的场景中训练策略，并报告与 PPO 仿真训练相比：成功率匹配或更优（人形机器人摔倒更多）；相同迭代次数下，人形机器人在 2.5D 地形上的训练时间减少 6.1 倍，接触丰富四足运动减少 4.9 倍（PPO 使用默认设置）。
+
+### 局限性
+- 摘要未提供足够信息说明世界模型的泛化能力、对真实机器人的迁移效果及 sim-to-real 表现。
+- 摘要未提供足够信息说明方法对非预生成地形、在线地形变化或复杂感知噪声的适用性。
+- 摘要未提供足够信息给出成功率、摔倒次数等具体数值及实验规模与基线细节。
+- 摘要提到人形机器人摔倒更多，但未提供足够信息解释原因或给出缓解措施。
+
+### 阅读优先级
+高。理由：该工作直接针对感知型足式运动强化学习中仿真交互成本高的问题，提出可复用的“地形锚定”世界模型训练思路，并给出明确的训练时间缩减与成功率对比；若关注足式机器人学习效率、世界模型与可微仿真查询，值得优先阅读。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Model-free reinforcement learning for perceptive legged locomotion queries the simulator up to billions of times to calculate state transitions at every time step. A world model is a learned, differentiable transition function that requires fewer simulator steps to learn, and model-based reinforcement learning uses it to reduce collection time. Typically, such a model would also have to predict the environment that the robot walks on and the resulting perceptive inputs for the policy. However, the terrain is generated before training and is therefore already known in simulation. We present terrain-grounded imagination (TGI), in which the world model only learns how the robot responds to a pre-generated terrain, and rewards, terminations, and robot perception are computed from differentiable queries of the terrain geometry. New terrain or perception changes the query rather than what the world model learns. Policies are trained on 3D terrains that require contact-rich locomotion for climbing, and we demonstrate using 3D perception to pass under overhangs. A world model that predicts the contact force on every body of the robot also makes rewards on contact forces available in imagination, and cutting the gradient at terrain edges reduces falls. Compared to training in simulation with proximal policy optimization (PPO), TGI policies match or exceed its success rate, with more falls for the humanoid. Training for the same number of iterations takes 6.1x less time for humanoid locomotion on 2.5D terrain and 4.9x less time for contact-rich quadruped locomotion, for which PPO uses default settings.
@@ -2012,6 +4564,47 @@ Model-free reinforcement learning for perceptive legged locomotion queries the s
 **Matched keywords:** manipulation, simulation, world model
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：WB-RSI: Recursive Self-Improvement for Humanoid Whole-Body Manipulation through World-Model Planning and Active Perception
+- 作者：Yutian Zhang, Siyuan Ma, Runhan Huang, Hanyu Zhu, Yudong Gao, Boshi Zhang, Fenghua Zhang, Yuhang Ming, Haozhen Chi, Dibo Hou, Xiaojin Huang, Qiaojun Yu
+- 出版日期：2026-11-30T17:32:10Z
+- 分类：主分类 Embodied / Robotics / AR Applications；次分类：摘要未提供足够信息
+- 链接：摘要页 https://arxiv.org/abs/2611.41697 ；PDF https://arxiv.org/pdf/2611.41697
+
+### 一句话总结
+WB-RSI 提出一种面向人形机器人全身移动操作的自演化智能体框架：它通过统一经验记忆、可复用技能、世界模型规划与主动感知，在不更新模型权重的情况下实现跨部署轮次的递归自我改进。
+
+### 研究问题
+论文关注的是：部署到真实场景中、执行全身移动操作（loco-manipulation）的人形机器人，应当能从自身经验中持续改进，而不必依赖离线重训练。为此需要解决三方面问题：如何跨部署轮次累积并复用经过验证的经验；如何在执行全身动作之前预测其物理后果；如何在接触前主动获取缺失的观测信息。
+
+### 核心思路/方法
+- 框架定位：WB-RSI 是一个围绕“演化式智能体执行框架（agentic harness）”构建的自我演化框架，统一了经验记忆、可复用技能、世界模型规划和主动感知。
+- 执行期调度：智能体编排器（agentic orchestrator）在共享的全身指令接口上安排技能复用、预测性规划、主动观察和失败恢复。
+- 跨轮次巩固：在部署轮次之间，经验证的成功、恢复案例和失败防护机制被整合进记忆与技能中；该过程不更新模型权重。
+- 世界模型规划：预测视觉层面的结果，用于在局部选择有效动作，并减少对基础模型（foundation-model）的常规查询。
+- 主动感知：协调身体运动，将初始不可见的目标纳入视野，并在行动前核验任务几何关系。
+
+### 主要贡献
+- 提出 WB-RSI 框架，将经验记忆、可复用技能、世界模型规划与主动感知统一到人形机器人全身移动操作的智能体执行框架中。
+- 给出不更新模型权重、依靠跨部署轮次巩固“成功/恢复/失败防护”以实现递归自我改进的机制设计。
+- 在执行层引入世界模型规划以减少基础模型调用，并将主动感知用于接触前获取缺失观测与任务几何核验。
+- 据摘要，仿真中 WB-RSI 可跨部署轮次持续改进，在提升任务完成率的同时降低基础模型调用次数与 token 成本；在物理 Unitree G1 人形机器人上，于五项全身移动操作任务中取得 90% 平均成功率，优于领先的 VLA、WAM 与智能体基线。
+
+### 局限性
+- 摘要未提供足够信息说明仿真实验的具体环境、任务集合、评测指标定义与统计方式。
+- 摘要未提供足够信息说明“跨部署轮次持续改进”的轮次数量、增益幅度及消融结果。
+- 摘要未提供足够信息说明失败防护机制的具体判定标准、记忆与技能的表示形式，以及世界模型与主动感知各自的独立贡献。
+- 摘要未提供足够信息说明物理实验中五项任务的具体内容、硬件配置细节、基线对比设置与成功率方差。
+- 摘要未提供足够信息说明方法的适用范围与失效情形（例如未见任务、感知退化或接触密集场景下的表现）。
+
+### 阅读优先级
+中。理由：该工作面向人形机器人全身移动操作的持续自我改进，将经验记忆、世界模型规划与主动感知整合进统一智能体框架，并同时给出仿真持续改进与真机 90% 平均成功率的摘要级结果，还与 VLA、WAM 及智能体基线进行了比较，因此与具身智能和机器人操作方向相关性较强；但当前仅有摘要信息，实验细节、消融与局限均未展开，是否值得精读需结合全文的实验严谨性与可复现性进一步判断。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Humanoid robots deployed for whole-body manipulation should improve from their own experience rather than wait for offline retraining. Achieving such recursive self-improvement (RSI) on humanoids requires accumulating and reusing verified experience across deployments, anticipating the physical consequences of whole-body actions before committing to them, and actively acquiring missing observations before contact. We present \textbf{WB-RSI}, an agentic self-evolving framework for humanoid loco-manipulation built around an evolving agentic harness that unifies experience memory, reusable skills, world-model planning, and active perception. During execution, an agentic orchestrator schedules skill reuse, predictive planning, active observation, and failure recovery over a shared whole-body command interface; between deployment rounds, verified successes, recoveries, and failure guards consolidate into memory and skills without updating model weights. World-model planning forecasts visual outcomes to select effective actions locally and offload routine foundation-model queries, while active perception coordinates body motions to bring initially unseen targets into view and verify task geometry before acting. In simulation, WB-RSI continually improves across deployment rounds, substantially boosting task completion while cutting foundation-model calls and token costs. On a physical Unitree G1 humanoid, WB-RSI achieves 90\% mean success across five whole-body loco-manipulation tasks, outperforming leading VLA, WAM, and agentic baselines.
@@ -2025,6 +4618,42 @@ Humanoid robots deployed for whole-body manipulation should improve from their o
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** manipulation, simulation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning
+- 作者：Tianyuan Dai, Kevin Lin, Yunfan Jiang, Minghuan Liu, Junhong Xu, Justin Tran, Benjamin Nguyen, Yingrui Huang, Linxi "Jim" Fan, Ajay Mandlekar, Yuke Zhu
+- 出版日期：2026-11-30T16:07:31Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：[摘要](https://arxiv.org/abs/2611.41502) / [PDF](https://arxiv.org/pdf/2611.41502)
+
+### 一句话总结
+SimScale 是一个智能体式合成数据生成框架，它从简短的对象类别描述出发，自动构建多样且物理合理的仿真资产，并把单条仿真人类示范扩展为跨几何与位姿的大规模轨迹，使 RGB 视觉运动策略无需真实数据即可零样本迁移到真实世界物体。
+
+### 研究问题
+仿真虽能提供可扩展的机器人训练数据，但存在两个瓶颈：一是构建多样、物理合理的仿真资产；二是在不同几何形态上生成示范。论文关注如何跨多样物体几何实现策略泛化，减少对真实世界示范与人工资产制作的依赖。
+
+### 核心思路/方法
+给定一个对象类别的简短描述，SimScale 搜索多样的互联网图像，提炼其共享结构与几何变化，蒸馏为类别级程序化生成器。该生成器经过迭代修订，直到通过关于类别覆盖与几何有效性的独立评审，从而产出多样、物理合理且可直接用于仿真的资产。给定仿真中的一条人类示范，SimScale 将其适配到多种几何变化上，扩展为跨几何与位姿的数千条轨迹。基于这些数据训练 RGB 视觉运动策略，并零样本迁移到真实世界物体。
+
+### 主要贡献
+- 提出智能体式合成数据生成框架 SimScale，面向跨多样对象几何的策略泛化。
+- 通过互联网图像蒸馏类别级程序化生成器，并以独立评审迭代保证类别覆盖与几何有效性。
+- 将单条仿真人类示范扩展为跨几何与位姿的大规模轨迹，实现从仿真到真实世界的零样本迁移。
+- 摘要报告在超过 5,000 次真实机器人试验、三个双臂操作任务和两种策略架构上，平均优于最强基线约 30%；随着资产从 10 增至 160、每任务轨迹从 1,000 增至 16,000（总计超过 300 小时自动生成数据），真实世界策略性能稳定提升至三个任务均超过 96%，且不使用任何真实世界数据。
+
+### 局限性
+- 摘要未提供足够信息说明方法对对象类别描述质量、互联网图像覆盖度或程序化生成器表达能力的依赖与失效情形。
+- 摘要未提供足够信息说明真实机器人试验的具体任务设置、基线细节、统计显著性与失败案例分析。
+- 摘要未提供足够信息说明计算成本、生成数据的时间开销、仿真环境配置及策略架构的具体选择。
+- 摘要未提供足够信息说明对非双臂任务、非 RGB 感知模态或更复杂场景的泛化能力。
+
+### 阅读优先级
+高。理由：该工作直接针对机器人仿真数据规模化与 sim-to-real 泛化的核心瓶颈，摘要给出了较大规模真实机器人验证与明确的性能提升，且方法涉及智能体式资产生成与示范扩展，对具身智能与机器人学习方向具有较高参考价值。
+
+</details>
 
 <details>
 <summary>Abstract</summary>
