@@ -1,5 +1,1193 @@
 [
   {
+    "arxiv_id": "2612.06255",
+    "version": "v1",
+    "title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
+    "authors": [
+      "Gaia Borghi",
+      "João Carlos Virgolino Soares",
+      "Claudio Semini"
+    ],
+    "abstract": "Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces challenges in reliable camera tracking in scenes with limited texture or poor geometric structure. Recent approaches address degeneracies through Hessian analysis and additional constraints. However, the Hessian reflects how strongly measurements constrain the solution, not necessarily how reliable those constraints are, and may become overconfident when residuals share common errors. We propose CR-GS SLAM, a joint tracker that estimates the camera pose through a Gauss-Newton optimization over robust G-ICP residuals, a map-to-frame photometric term, and a constant-velocity motion prior. Instead of trusting each term's Hessian, we correct its information using a cluster-robust sandwich estimator over image tiles, reducing confidence along directions affected by correlated residuals. Errors shared by the whole frame, which may escape tile statistics, are addressed through innovation tests between the registration estimates and the motion prior. As a result, each source of information contributes constraints according to its estimated directional reliability. Experiments on TUM RGB-D and OpenLORIS datasets show lower ATE RMSE in structureless and self-similar environments compared with several state-of-the-art methods. On OpenLORIS corridors, our method achieves the lowest error among the evaluated methods, with up to 69% reduction compared with GS-ICP SLAM, and 21% compared with Spectral GS-SLAM. The corrected information also reduces the average normalized estimation error squared (ANEES) by approximately a factor of 2.3, while running at 27 FPS on a laptop GPU.",
+    "published": "2026-12-03T18:44:55Z",
+    "updated": "2026-12-03T18:44:55Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [
+      "3D Reconstruction & Multi-view Geometry"
+    ],
+    "matched_keywords": [
+      "SLAM",
+      "Gaussian Splatting",
+      "3D Gaussian Splatting",
+      "3DGS",
+      "splatting"
+    ],
+    "classification_score": 12,
+    "classification_reasons": [
+      "Matched title phrase: Gaussian Splatting",
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract phrase: 3D Gaussian Splatting",
+      "Matched abstract keyword: 3DGS",
+      "Matched title keyword: splatting",
+      "Matched abstract keyword: splatting",
+      "Matched title keyword: SLAM",
+      "Matched abstract keyword: SLAM"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.06255",
+    "pdf_url": "https://arxiv.org/pdf/2612.06255",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.06207",
+    "version": "v1",
+    "title": "Diffusion-Based View Synthesis Revisited",
+    "authors": [
+      "Jian Zhang",
+      "Bangya Liu",
+      "Nuo Chen",
+      "Hao Wang",
+      "Sisong Bei",
+      "Xinyu Gong",
+      "Gordon Wetzstein",
+      "Yipeng Wang",
+      "Zhiwen Fan"
+    ],
+    "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
+    "published": "2026-12-03T18:18:46Z",
+    "updated": "2026-12-03T18:18:46Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV",
+      "cs.GR",
+      "cs.LG",
+      "cs.RO"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "novel view synthesis",
+      "view synthesis"
+    ],
+    "classification_score": 8,
+    "classification_reasons": [
+      "Matched abstract phrase: novel view synthesis",
+      "Matched title phrase: view synthesis",
+      "Matched abstract phrase: view synthesis"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.06207",
+    "pdf_url": "https://arxiv.org/pdf/2612.06207",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.06201",
+    "version": "v1",
+    "title": "RealRecon: Learning 3D Reconstruction on Real-World Data",
+    "authors": [
+      "Nicolas von Lützow",
+      "Katharina Schmid",
+      "Matthias Nießner"
+    ],
+    "abstract": "3D generative models reconstruct complete and detailed geometry from a handful of images, yet they learn almost exclusively from synthetic data, since real-world captures are incomplete and cannot trivially serve as targets for denoising-based training. We present RealRecon, which facilitates training a scene-level generative 3D reconstruction model on real-world data. A teacher trained on synthetic scenes with simulated scans completes real-world scans. A student is then trained on the completed scenes for 3D reconstruction from posed images, exposing it to real-world images and geometry. RealRecon outperforms state-of-the-art baselines for scene reconstruction on real-world datasets, and its teacher those for scan completion. For appearance, a single texture model generates physically based materials together with an RGB texture that bakes the lighting of the capture. Unlike materials, this texture can be supervised from real images, so that appearance is trained on real-world data too, and it matches the captures more closely than relit materials.",
+    "published": "2026-12-03T18:17:37Z",
+    "updated": "2026-12-03T18:17:37Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "3D Reconstruction & Multi-view Geometry",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "3D reconstruction",
+      "scene reconstruction"
+    ],
+    "classification_score": 8,
+    "classification_reasons": [
+      "Matched title phrase: 3D reconstruction",
+      "Matched abstract phrase: 3D reconstruction",
+      "Matched abstract phrase: scene reconstruction"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.06201",
+    "pdf_url": "https://arxiv.org/pdf/2612.06201",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.06124",
+    "version": "v1",
+    "title": "PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation",
+    "authors": [
+      "Xiaoye Wang",
+      "Yang Miao",
+      "Runyi Yang",
+      "Letian Shi",
+      "Deheng Zhang",
+      "Lei Sun",
+      "Luc Van Gool",
+      "Danda Pani Paudel"
+    ],
+    "abstract": "Simulation-ready articulated assets require more than visible surfaces: part decomposition, kinematic structure, and physical properties must all be inferred from a single partial view. We observe that an object's structure can be specified far more coarsely than its geometry, and propose PlanSimArt, which first plans an articulated object and then decodes its geometry under that plan. A multimodal large language model produces an explicit structural plan, comprising part semantics, 3D part layouts, image-space part grounding, joint parameters, and physical attributes. A query-based decoder aggregates contextual representations from the full multimodal conversation with dense image features, enabling parallel prediction of whole-object geometry codes. Since an accurate plan can become a shortcut that allows the geometry decoder to bypass visual evidence, we introduce structural-context corruption during training and supervise decoded shapes with input silhouettes, keeping geometry grounded in visual evidence. The planned layout and decoded shape then condition part synthesis and kinematic assembly, yielding assets directly exportable to URDF and MJCF. On 1,310 objects from PhysXNet and PhysX-Mobility, PlanSimArt achieves the best geometric fidelity and 3D part-layout accuracy among existing methods while remaining competitive in physical-attribute prediction, with roughly $5\\times$ less training compute and a $20\\times$ faster structured-prediction stage than the strongest prior approach. Its image-space grounding further enables a fully automatic pipeline with negligible loss in quality, and the generated assets support robotic manipulation in reconstructed scenes.",
+    "published": "2026-12-03T17:31:07Z",
+    "updated": "2026-12-03T17:31:07Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "manipulation",
+      "simulation"
+    ],
+    "classification_score": 4,
+    "classification_reasons": [
+      "Rescued from exclusion by geometry keywords: geometry, geometric",
+      "Matched abstract keyword: manipulation",
+      "Matched title keyword: simulation",
+      "Matched abstract keyword: simulation"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.06124",
+    "pdf_url": "https://arxiv.org/pdf/2612.06124",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.06035",
+    "version": "v1",
+    "title": "A Hybrid Vision Framework for Autonomous Driving in the FIRA Urban Challenge",
+    "authors": [
+      "Walter Iran Amador Valenzuela",
+      "Bo Zhou",
+      "Meng Cheng Lau"
+    ],
+    "abstract": "Autonomous driving remains a challenging problem in mobile robotics due to the need for reliable perception, decision making, and control under limited computational resources. This paper presents a lightweight hybrid vision framework for autonomous driving in the FIRA Urban Challenge using the AGILEX LIMO platform. The proposed system combines classical computer vision techniques for lane and obstacle detection with a YOLOv8n-based traffic sign recognition module. A hierarchical finite state machine architecture coordinates line following, junction handling, traffic sign interpretation, and obstacle avoidance, while a proportional-derivative controller generates real-time steering commands. To evaluate the suitability of learning-based perception for embedded robotic platforms, a comparative study between AprilTag and YOLO-based traffic sign recognition was conducted. Experimental results demonstrate that although AprilTags provide superior geometric accuracy, the YOLO-based approach offers greater robustness under partial occlusion, varying illumination conditions, and non-ideal viewing angles. Operating entirely on onboard CPU resources using only the RGB stream from an RGB-D camera, the proposed framework achieved an average processing rate of 14.5 FPS while successfully performing autonomous navigation tasks in FIRA-style environments. The results demonstrate that combining lightweight deep learning with classical vision methods provides an effective solution for embedded autonomous driving applications.",
+    "published": "2026-12-03T16:40:26Z",
+    "updated": "2026-12-03T16:40:26Z",
+    "primary_arxiv_category": "cs.RO",
+    "arxiv_categories": [
+      "cs.RO"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "robotics",
+      "autonomous driving"
+    ],
+    "classification_score": 7,
+    "classification_reasons": [
+      "Matched abstract keyword: robotics",
+      "Matched title phrase: autonomous driving",
+      "Matched abstract phrase: autonomous driving"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.06035",
+    "pdf_url": "https://arxiv.org/pdf/2612.06035",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.06016",
+    "version": "v1",
+    "title": "Reason the Scene, Reconstruct the Space, Render the Unseen: TinkerCube for Spatial Intelligence",
+    "authors": [
+      "Zijian Zhang",
+      "Wenqing Tian",
+      "Lihua Zhang",
+      "Qiang Liu",
+      "Liang Wang"
+    ],
+    "abstract": "Spatial reasoning, 3D reconstruction, and novel-view synthesis describe complementary aspects of the physical world, yet are typically isolated, limiting exchange between semantic and geometric evidence. We present TinkerCube, a coordinated multimodal model connecting spatial understanding, target-view geometry prediction, and controllable visual generation. TinkerCube augments a Mixture-of-Transformer-Experts backbone with a multi-view geometry pathway and role-specific interfaces that align 2D appearance, camera states, and cross-view structure in a shared context. Geometry-aware reasoning supplies explicit spatial evidence to the language expert; language-conditioned geometry converts motion and content instructions into target cameras, depths, and point maps; render-guided generation projects a reference-only point cloud into the target view to constrain completion. Three-stage training progressively aligns spatial tokens with language, learns motion-conditioned target geometry, and adapts coverage-aware view synthesis while preserving earlier capabilities. Across spatial question answering, depth prediction and camera control, point-map reconstruction, and novel-view synthesis, TinkerCube delivers consistent performance, with leading results on major spatial-reasoning benchmarks and strong view-synthesis performance on DL3DV and RealEstate10K. These results show that integrating semantic reasoning, 3D geometry, and visual generation through joint training and interaction effectively strengthens spatial intelligence.",
+    "published": "2026-12-03T16:27:27Z",
+    "updated": "2026-12-03T16:27:27Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Geometry Foundation Models",
+    "secondary_categories": [
+      "Neural Scene Representations & Rendering",
+      "Embodied / Robotics / AR Applications"
+    ],
+    "matched_keywords": [
+      "point map",
+      "depth prediction",
+      "3D reconstruction",
+      "novel view synthesis",
+      "view synthesis",
+      "spatial intelligence"
+    ],
+    "classification_score": 4,
+    "classification_reasons": [
+      "Matched abstract phrase: point map",
+      "Matched abstract phrase: depth prediction",
+      "Matched abstract phrase: novel view synthesis",
+      "Matched abstract phrase: view synthesis",
+      "Matched title phrase: spatial intelligence",
+      "Matched abstract phrase: spatial intelligence"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.06016",
+    "pdf_url": "https://arxiv.org/pdf/2612.06016",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05911",
+    "version": "v1",
+    "title": "SLAM3R-V2: Globally Consistent Dense SLAM from Monocular RGB Videos",
+    "authors": [
+      "Yuzheng Liu",
+      "Siyan Dong",
+      "Jincheng Han",
+      "Yi Ma",
+      "Yanchao Yang",
+      "Baoquan Chen"
+    ],
+    "abstract": "While feed-forward dense SLAM systems excel at local reconstruction, they can suffer from accumulated drift over extended trajectories due to the lack of global loop closure. To address this, we introduce SLAM3R-V2, an upgraded version of SLAM3R that achieves globally consistent dense SLAM from monocular RGB videos in a purely feed-forward manner. Our core contribution is a Global-to-Closure (G2C) module, which corrects potential drift upon revisiting through a hierarchical refinement mechanism that balances global geometric consistency with computational efficiency. Alongside G2C, SLAM3R-V2 incorporates minimal yet necessary upgrades to SLAM3R's Image-to-Points (I2P) and Local-to-World (L2W) modules to support fast anchor initialization as well as online tracking and mapping. Implemented on a unified transformer backbone with module-specific adaptations, the entire pipeline seamlessly couples local reconstruction with global refinement. Experiments across diverse datasets show that SLAM3R-V2 outperforms existing dense SLAM methods in both camera tracking accuracy and scene reconstruction quality. Code: https://github.com/PKU-VCL-3DV/SLAM3R-V2.",
+    "published": "2026-12-03T15:29:07Z",
+    "updated": "2026-12-03T15:29:07Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "3D Reconstruction & Multi-view Geometry",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "scene reconstruction",
+      "SLAM",
+      "mapping"
+    ],
+    "classification_score": 5,
+    "classification_reasons": [
+      "Matched abstract phrase: scene reconstruction",
+      "Matched title keyword: SLAM",
+      "Matched abstract keyword: SLAM"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05911",
+    "pdf_url": "https://arxiv.org/pdf/2612.05911",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05821",
+    "version": "v1",
+    "title": "KeyLoc: Keypoints, Not Gaussians, as Landmarks for Visual Relocalization",
+    "authors": [
+      "Wenlei Yang",
+      "Alessio Mazzucchelli",
+      "Elisa Ricci",
+      "Gabriele Costante",
+      "Yiming Wang",
+      "Simone Felicioni"
+    ],
+    "abstract": "Visual relocalization methods based on 3D Gaussian Splatting have recently gained attention, achieving promising results. State-of-the-art methods typically adopt a coarse-to-fine pipeline, where the coarse stage initializes the camera pose by matching query keypoints to Gaussian landmarks. Since refinement can hardly recover from poor initialization, this stage is critical. However, our in-depth investigation identifies three limitations of Gaussian landmarks. First, placement: Gaussian centers may not coincide with the 3D points observed by image keypoints, introducing spatial offsets. Second, descriptors: aggregating features across multiple views with inconsistent appearances can reduce landmark discriminability. Third, coverage: fixed landmark budgets and scoring criteria may exclude useful keypoints. To address these limitations, we introduce KeyLoc, a coarse-only framework that constructs landmarks directly from training-view keypoints rather than Gaussian centers. At query time, it estimates camera poses through keypoint--landmark matching, without map rendering. Experiments on four datasets show that KeyLoc alone rivals or outperforms full coarse-to-fine pipelines while achieving the lowest inference time.",
+    "published": "2026-12-03T14:38:46Z",
+    "updated": "2026-12-03T14:38:46Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "Gaussian Splatting",
+      "3D Gaussian Splatting",
+      "rendering",
+      "splatting"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract phrase: 3D Gaussian Splatting",
+      "Matched abstract keyword: rendering",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05821",
+    "pdf_url": "https://arxiv.org/pdf/2612.05821",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05695",
+    "version": "v1",
+    "title": "ML-2DGS: Real-Time 2D Gaussian Image Fitting for Individual Targets via Learned Gradient Dynamics",
+    "authors": [
+      "Simon Tibensky",
+      "Marek Vanco",
+      "Gregor Rozinaj",
+      "Radoslav Vargic"
+    ],
+    "abstract": "Two-dimensional Gaussian splatting provides an explicit image representation that renders efficiently, but fitting a previously unseen image still requires costly optimization for that target. We present ML-2DGS, a learned optimizer that retains feedback from differentiable rendering while replacing long generic optimization trajectories with a short sequence of rollouts conditioned on gradients. Starting from deterministic content-aware initialization, each rollout renders the current Gaussian state, differentiates its reconstruction loss, and applies a shared transition to the position, anisotropic scale, rotation, and color of every primitive. A compact model with two rollouts initializes, fits, and renders 30k Gaussians at 512x512 in 13.94 ms (71.72 FPS); the same checkpoint processes 105k Gaussians at 1280x720 in 22.55 ms (44.34 FPS). Under matched initialization, rendering, gradient computation, state constraints, and budget, the learned transition improves PSNR over AdamW by 1.23 dB after two gradient evaluations and by 2.76 dB after eight. A separately trained variable horizon model extends the quality versus latency range and reaches 42.93 dB in 0.895 s under a fixed cap of 50 rollouts with incumbent selection based on the objective. These results demonstrate real-time construction, rather than only real-time rendering, of Gaussian image representations for individual targets.",
+    "published": "2026-12-03T13:41:06Z",
+    "updated": "2026-12-03T13:41:06Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "Gaussian Splatting",
+      "differentiable rendering",
+      "rendering",
+      "splatting"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract phrase: differentiable rendering",
+      "Matched abstract keyword: rendering",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05695",
+    "pdf_url": "https://arxiv.org/pdf/2612.05695",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05662",
+    "version": "v1",
+    "title": "CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting",
+    "authors": [
+      "Haoren Zheng",
+      "Ruisi Zhao",
+      "Zechuan Zhang",
+      "Zongxin Yang",
+      "Yi Yang"
+    ],
+    "abstract": "Query-based feed-forward 3D Gaussian reconstruction enables flexible primitive placement with a fixed query budget. Its effectiveness depends on allocating these queries to cover image observations and aggregating multi-view evidence through appropriate geometric relationships. We present CoReSplat, a Coverage-Aware Scaffold Refinement framework with two complementary designs. Angular Coverage Sampling (ACS) constructs a depth-derived scaffold by prioritizing large angular gaps across input views, promoting more even image-space coverage. Scene-Ray Geometric Attention (SRGA) uses Scene-Ray RoPE to encode relative scene layout through global positions in self-attention and query-image correspondence through camera-local directions in cross-attention, complemented by an angular bias. Queries refine Gaussian positions through 3D offsets scaled by local scaffold spacing, and the predicted centers update spatial references for appearance retrieval. This couples geometric refinement with evidence aggregation while maintaining a fixed primitive budget. On DL3DV-Benchmark, CoReSplat achieves the lowest LPIPS among evaluated methods in both pose-conditioned and pose-free settings with 2, 4, and 12 input views. In the pose-conditioned setting, it leads all three metrics at every input-view count and improves PSNR by 1.19-1.72 dB over the strongest baseline. Project page: https://zhroyn.github.io/coresplat_page",
+    "published": "2026-12-03T13:17:14Z",
+    "updated": "2026-12-03T13:17:14Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "Gaussian Splatting",
+      "3D Gaussian Splatting",
+      "splatting"
+    ],
+    "classification_score": 10,
+    "classification_reasons": [
+      "Matched title phrase: Gaussian Splatting",
+      "Matched title phrase: 3D Gaussian Splatting",
+      "Matched title keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05662",
+    "pdf_url": "https://arxiv.org/pdf/2612.05662",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05541",
+    "version": "v1",
+    "title": "EGSplat: Multiview Evidence-Guided Optimization for Sparse-View 3D Gaussian Splatting",
+    "authors": [
+      "Tanveer Younis",
+      "Zhanglin Cheng"
+    ],
+    "abstract": "Sparse-view 3D Gaussian Splatting can fit input images with primitives that appear plausible near the training trajectory but produce floaters, billboard-like structures, and geometric drift under larger viewpoint changes. We view this instability as an evidence-allocation problem: standard 3DGS applies uniform geometric update and densification rules despite differences in multiview support, particularly when limited parallax leaves primitives underconstrained. We propose EGSplat, which adapts sparse-view 3DGS optimization to the multiview evidence available to each primitive. Starting from a sparse-view geometric scaffold, we compute an Angular Support Score using scaffold-consistent visibility, pairwise parallax, and baseline-to-depth normalization. The resulting coefficient balances post-Adam photometric geometry updates with scaffold-based positional stabilization, allowing well-supported primitives to adapt while constraining weakly supported ones. This support also gates scale and rotation updates and guides splitting, cloning, and pruning. A final fixed-topology stage attenuates the opacity of weakly supported primitives using temporally smoothed support, while appearance parameters remain adaptive. Experiments on Tanks and Temples, DL3DV-10K, and Mip-NeRF 360 demonstrate improved PSNR, SSIM, and LPIPS over sparse-view 3DGS baselines, with fewer off-trajectory floaters and billboard-like artifacts.",
+    "published": "2026-12-03T11:56:07Z",
+    "updated": "2026-12-03T11:56:07Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "NeRF",
+      "Gaussian Splatting",
+      "3D Gaussian Splatting",
+      "3DGS",
+      "splatting"
+    ],
+    "classification_score": 17,
+    "classification_reasons": [
+      "Matched abstract keyword: NeRF",
+      "Matched title phrase: Gaussian Splatting",
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched title phrase: 3D Gaussian Splatting",
+      "Matched abstract phrase: 3D Gaussian Splatting",
+      "Matched abstract keyword: 3DGS",
+      "Matched title keyword: splatting",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05541",
+    "pdf_url": "https://arxiv.org/pdf/2612.05541",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05465",
+    "version": "v1",
+    "title": "MDGS: Leveraging Temporal Consistency through Motion Dictionary Learning for Dynamic Gaussian Splatting",
+    "authors": [
+      "The Hiep Nguyen",
+      "Thanh Trieu Le Vo",
+      "Minh Phuc Nguyen",
+      "Duc Dung Nguyen"
+    ],
+    "abstract": "Dynamic Gaussian Splatting has recently emerged as a high-performance paradigm for the real-time reconstruction and rendering of non-rigid scenes. Despite its potential, existing methodologies for autonomous driving often necessitate costly manual 3D annotations, such as bounding box priors and object tracks, to supervise motion decomposition. Conversely, contemporary self-supervised alternatives frequently rely on redundant motion parameterizations and uniform temporal modeling, which fail to prioritize capacity for highly dynamic frames. To address these limitations, we introduce MDGS, a self-supervised framework that represents object motion through a learnable shared dictionary of piecewise cubic Bézier motion primitives. Within this architecture, each Gaussian adaptively selects a sparse combination of primitives via a lightweight routing network. We further introduce learnable temporal knot reparameterization to adaptively allocate temporal modeling capacity to difficult time intervals during optimization. Finally, we propose a geometry-aware pseudo-view augmentation strategy that synthesizes intermediate supervisory views via depth warping and pose interpolation, improving training robustness under sparse viewpoint and temporal coverage.",
+    "published": "2026-12-03T10:54:16Z",
+    "updated": "2026-12-03T10:54:16Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "primary_category": "Dynamic / 4D Reconstruction",
+    "secondary_categories": [
+      "Neural Scene Representations & Rendering"
+    ],
+    "matched_keywords": [
+      "dynamic Gaussian",
+      "Gaussian Splatting",
+      "rendering",
+      "splatting",
+      "autonomous driving"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title phrase: dynamic Gaussian",
+      "Matched abstract phrase: dynamic Gaussian",
+      "Matched title phrase: Gaussian Splatting",
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract keyword: rendering",
+      "Matched title keyword: splatting",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05465",
+    "pdf_url": "https://arxiv.org/pdf/2612.05465",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05416",
+    "version": "v1",
+    "title": "UniCORN: Unified Vision-Centric 4D Occupancy Forecasting and ReasoNing for Autonomous Driving",
+    "authors": [
+      "Yuxiang Yang",
+      "Jiaru Zhong",
+      "Huaiyuan Xu",
+      "Junliang Chen",
+      "Yi Wang",
+      "Lap-Pui Chau"
+    ],
+    "abstract": "Understanding and reasoning about 3D environmental dynamics of diverse traffic scenes are both critical for safe navigation in autonomous driving. Existing priors can solely understand spatio temporal dynamics by a 4D occupancy forecaster, or ratiocinate 3D scenarios using a Vision-Language Model (VLM), with these two functionalities confined to separate systems. To bridge this divide, we propose UniCORN, a vision-centric framework that unifies 4D perception and reasoning within a consolidated VLM. By aligning 4D geometric representation and textual semantics into a shared latent space using a semantic-guided interaction module, UniCORN unifies the understanding and causal reasoning of 4D scene dynamics with a consolidated model. To support the training and standardized evaluation of future-oriented 4D reasoning, we introduce DriveReason-4D, the first largescale and temporally grounded 4D Visual Question Answering (VQA) benchmark for dynamic driving scenes. Given only historical multi-view observations, models are required to reason about future scene evolution. DriveReason-4D contains over 102K future-oriented QA pairs with human-verified Chain-of-Thought (CoT) rationales. Extensive experiments on nuScenes, OpenOccupancy, and DriveReason-4D demonstrate that UniCORN achieves competitive or better performance in both 4D occupancy forecasting and future-oriented scene reasoning.",
+    "published": "2026-12-03T10:20:47Z",
+    "updated": "2026-12-03T10:20:47Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "autonomous driving"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Rescued from exclusion by geometry keywords: geometric",
+      "Matched title phrase: autonomous driving",
+      "Matched abstract phrase: autonomous driving"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05416",
+    "pdf_url": "https://arxiv.org/pdf/2612.05416",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05243",
+    "version": "v1",
+    "title": "StreamOcc: 4D Gaussian Splatting for Stream Occupancy Forecasting",
+    "authors": [
+      "Ye Wu",
+      "Ruiqi Song",
+      "Nanxin Zeng",
+      "Junjie Cheng",
+      "Ximiao Li",
+      "Yunfeng Ai"
+    ],
+    "abstract": "Vision-based 4D occupancy forecasting provides future scene states for autonomous-driving planning. Existing methods typically predict discrete future frames through latent transition or motion propagation, making them sensitive to accumulated errors and fixed output timestamps. We propose StreamOcc, a direct 4D field modeling framework that represents the forecasting interval using structured 4D Gaussian primitives. Historical multi-view image features and the current ego state are used to iteratively refine Gaussian queries and anchors, forming a unified spatio-temporal field. Semantic occupancy at multiple target timestamps can then be sampled independently and in parallel without autoregressive rollout. The refined ego-state representation also supports future trajectory prediction. Experiments on Occ3D-nuScenes show that StreamOcc achieves the best average semantic mIoU among the compared methods, strong motion planning performance, and an inference speed of 8.0 FPS.",
+    "published": "2026-12-03T08:32:24Z",
+    "updated": "2026-12-03T08:32:24Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "primary_category": "Dynamic / 4D Reconstruction",
+    "secondary_categories": [
+      "Neural Scene Representations & Rendering"
+    ],
+    "matched_keywords": [
+      "4D Gaussian",
+      "Gaussian Splatting",
+      "splatting",
+      "autonomous driving"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title phrase: 4D Gaussian",
+      "Matched abstract phrase: 4D Gaussian",
+      "Matched title phrase: Gaussian Splatting",
+      "Matched title keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05243",
+    "pdf_url": "https://arxiv.org/pdf/2612.05243",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05215",
+    "version": "v1",
+    "title": "GaussPilot: Querying Gaussian Futures for End-to-End Autonomous Driving",
+    "authors": [
+      "Rui Song",
+      "Yuhan Zhou",
+      "Tianhui Cai",
+      "Yuxiao Chen",
+      "Maximilian Igl",
+      "George Wilfert",
+      "Yun Zhang",
+      "Wenhao Ding",
+      "Boris Ivanovic",
+      "Marco Pavone",
+      "Jiaqi Ma"
+    ],
+    "abstract": "Recent work has explored accurate future prediction to improve end-to-end autonomous driving by anticipating scene evolution and potential risks. However, perfect future prediction is neither realistic nor necessary for effective planning. Instead, an effective planner should remain robust to inevitable prediction errors. To address this challenge, we propose GaussPilot, a Gaussian-based planning framework that leverages imperfect future predictions through three key components: (i) a Gaussian Scene Forecaster predicts future spatial attributes and latent features, providing structured future information without requiring explicit scene reconstruction; (ii) a Predictive Trajectory Generator generates candidate trajectories by leveraging both observed and predicted Gaussian representations, enabling planning to anticipate future scene evolution; and (iii) a Latent Simulator Proxy evaluates these trajectories through spatiotemporal Gaussian attention, learns planning utility from simulator supervision, and guides trajectory generation through differentiable optimization. By querying Gaussian features, GaussPilot enables future-aware planning without requiring accurate future scene reconstruction. Our experiments show that GaussPilot achieves top-ranking performance on both open-loop (NAVSIM v1 and v2) and closed-loop (NavSafe-$\\infty$) benchmarks, while demonstrating robust planning under increasingly severe future prediction errors.",
+    "published": "2026-12-03T08:18:39Z",
+    "updated": "2026-12-03T08:18:39Z",
+    "primary_arxiv_category": "cs.RO",
+    "arxiv_categories": [
+      "cs.RO"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "scene reconstruction",
+      "autonomous driving"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title phrase: autonomous driving",
+      "Matched abstract phrase: autonomous driving"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05215",
+    "pdf_url": "https://arxiv.org/pdf/2612.05215",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05187",
+    "version": "v1",
+    "title": "Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching",
+    "authors": [
+      "Jianxun Cui",
+      "Ping Wu",
+      "Tianhao Yang",
+      "Xiaoji Zhou",
+      "Shen Zhang",
+      "Jiabao Zhang"
+    ],
+    "abstract": "World-Action Models (WAMs) unify predictive world modeling with closed-loop policy generation for autonomous driving, yet prevailing pixel-level and unconstrained latent reconstruction objectives suffer from a severe objective mismatch in complex urban scenes. We propose MinSu-WAM, a decoder-free Minimal Sufficient World-Action Model replacing generative observation reconstruction with Action-Sensitive Bisimulation Metric (ASBM) contraction, deterministic information bottleneck regularization, decoupled residual rectified-flow latent dynamics, and zero-initialized residual world guidance. Modeling driving as an Exogenous-Endogenous Block MDP, we prove that observation reconstruction induces exogenous mutual information that strictly inflates Conditional Flow Matching (CFM) action velocity variance (Theorem 1), whereas an ASBM-contracted latent flow WAM admits a closed-loop suboptimality bound independent of exogenous dimension and entropy (Theorem 2). Auditing 850 real-world Occ3D-nuScenes scenes shows that 73.8% of temporal 3D dynamics stem from exogenous background; across real-world probing and 1,800 closed-loop MetaDrive evaluations, MinSu-WAM cuts CFM velocity variance by 2.82x and achieves the highest route completion (61.0%) and success rate (29.0%) at 248 Hz. By substituting generative observation fidelity with provably exogenous-invariant, control-sufficient latent geometry, this work establishes a principled foundation for safe, lightweight, and shift-resilient driving world models.",
+    "published": "2026-12-03T07:58:03Z",
+    "updated": "2026-12-03T07:58:03Z",
+    "primary_arxiv_category": "cs.LG",
+    "arxiv_categories": [
+      "cs.LG",
+      "cs.CV",
+      "cs.RO"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "autonomous driving",
+      "world modeling"
+    ],
+    "classification_score": 4,
+    "classification_reasons": [
+      "Matched abstract phrase: autonomous driving",
+      "Matched abstract phrase: world modeling"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05187",
+    "pdf_url": "https://arxiv.org/pdf/2612.05187",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05038",
+    "version": "v1",
+    "title": "Disentangling 3D Gestalt Completion and Dual-Uncertainty Blind-Spot Reasoning in Autonomous Driving",
+    "authors": [
+      "Zhenyu Li"
+    ],
+    "abstract": "Autonomous-driving vision-language models (VLMs) increasingly answer 3D spatial queries, yet existing benchmarks equate absent surface returns with empty space and conflate geometric occlusion, occluded-zone occupancy risk, and model predictive uncertainty. Across 4,649 SemanticKITTI SSC keyframes, we audit 36,134 diagnostic QA pairs and build OccReason-KITTI-Clean (21,049 train / 4,716 Val 08) with single-scan visible anchors, chance-level text/letter probes, and 1:1 matched-occluded-zone occupancy tests (ENV), where 10-feature geometric rules reach 54.68% AUROC. We propose Dual-Head QG-3DGC, uniting 3D frustum completion, paraxial Beer-Lambert attenuation, Metric 3D RoI context-halo pooling, stop-gradient heads, and a 36-token Qwen2.5-VL-7B LoRA bridge. On Val 08, RGB-Only LoRA leads All-6, whereas pure-3D QG-3DGC reaches 72.05% ENV AUROC (75.00% 1:1 bipartite matching, 4.6* lower ECE), cuts horizon MAE to 2.66 m (+17.06%), and cuts AURC to 30.50%, while 36-token LoRA attains 57.55% All-6, 68.83% ENV AUROC, and 27.23% AURC.",
+    "published": "2026-12-03T05:42:41Z",
+    "updated": "2026-12-03T05:42:41Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "autonomous driving"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title phrase: autonomous driving",
+      "Matched abstract phrase: autonomous driving"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05038",
+    "pdf_url": "https://arxiv.org/pdf/2612.05038",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.05011",
+    "version": "v1",
+    "title": "ArtField: Novel View Synthesis with Articulated Motion via Implicit Neural Representations",
+    "authors": [
+      "Lian Fu",
+      "Shuxiang Xie",
+      "Itsuki Hirako",
+      "Lun Miao",
+      "Takeshi Oishi"
+    ],
+    "abstract": "Implicit Neural Representations (INRs) are the standard tool for novel view synthesis of rigid scenes, but articulated objects, whose rigid links move through joints, remain difficult to model. Existing INR-based methods either treat articulation as a generic non-rigid deformation, which lacks kinematic constraints and extrapolates poorly, or assign a separate neural primitive to every link, which fragments the representation and causes artifacts at joint boundaries. We propose ArtField, a framework that renders articulated objects at novel views and novel articulation states from posed multi-view images of two endpoint configurations. ArtField represents the whole object in a single canonical neural field with a semantic responsibility head, so that individual parts are rigidly transformed through composite rendering without any per-part network. The responsibility head is supervised by an interchangeable, uncertainty-aware front end: a vision-language agent names the rigid parts, prompts SAM3 with positive and negative points, and re-prompts the views that fail a multi-view consistency check. Views that are never approved are excluded from supervision, and the accepted part masks are frozen before training. Articulation is recovered without a joint-type prior as a general SE(3) transform by geometry-seeded Monte Carlo search and gradient refinement, and converted to a screw representation for joint reporting and motion interpolation. A guarded dual-state refinement then improves endpoint appearance while rolling back any update that degrades the recovered geometry or motion. On the public SAPIEN and DTA datasets, ArtField recovers every joint axis to within 0.2 degrees without a type prior, renders the best novel views among methods that use posed RGB only, and on the DTA dataset outperforms depth-supervised baselines that are given the joint types.",
+    "published": "2026-12-03T05:17:22Z",
+    "updated": "2026-12-03T05:17:22Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "novel view synthesis",
+      "view synthesis",
+      "rendering"
+    ],
+    "classification_score": 13,
+    "classification_reasons": [
+      "Matched title phrase: novel view synthesis",
+      "Matched abstract phrase: novel view synthesis",
+      "Matched title phrase: view synthesis",
+      "Matched abstract phrase: view synthesis",
+      "Matched abstract keyword: rendering"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.05011",
+    "pdf_url": "https://arxiv.org/pdf/2612.05011",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04995",
+    "version": "v1",
+    "title": "ToolCraft: Learning State-Changing Manipulation Skills For Robotic Tool Use",
+    "authors": [
+      "Priyanka Mandikal",
+      "Shivin Dass",
+      "Roberto Martín-Martín",
+      "Kristen Grauman"
+    ],
+    "abstract": "Tool use is a long-standing challenge in robotics: tasks such as slicing, peeling, and mashing require robots to repeatedly transform objects while adapting to their geometry and material properties. Humans acquire such skills by observing others, reusing familiar movement patterns, and refining them through interaction. Inspired by seminal work in developmental psychology on repeated motor patterns in tool use, we model these behaviors as reusable motion primitives, factorizing them into where to act and how to interact. We introduce ToolCraft, which extracts these primitives from long-horizon demonstrations, organizes them in a compact skill space, and learns representative skill modes. At deployment, these modes support coarse-to-fine exploration on novel objects. We further introduce ToolCraftBench, a physics-based simulation benchmark for repeated tool-mediated object state changes. Across simulation experiments, ToolCraft outperforms monolithic trajectory imitation and fixed-primitive baselines, generalizes across action locations and novel tool geometries, and adapts to unseen objects with few interactions. Real-robot experiments further demonstrate that imperfect primitives recovered from human videos can initialize the skill space and be refined through interaction. These results support learned, reusable tool-use primitives as a data-efficient representation for object state change tasks. Project page: https://vision.cs.utexas.edu/projects/toolcraft",
+    "published": "2026-12-03T05:01:10Z",
+    "updated": "2026-12-03T05:01:10Z",
+    "primary_arxiv_category": "cs.RO",
+    "arxiv_categories": [
+      "cs.RO",
+      "cs.CV"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "robotics",
+      "manipulation",
+      "simulation"
+    ],
+    "classification_score": 4,
+    "classification_reasons": [
+      "Matched abstract keyword: robotics",
+      "Matched title keyword: manipulation",
+      "Matched abstract keyword: simulation"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04995",
+    "pdf_url": "https://arxiv.org/pdf/2612.04995",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04966",
+    "version": "v1",
+    "title": "Feature-Mesh: Semantic Mesh Reconstruction for Open-Vocabulary 3D Segmentation within One Minute",
+    "authors": [
+      "Zhen Ling",
+      "Runsong Zhu",
+      "Zhixin Duan",
+      "Qingzhou Mao"
+    ],
+    "abstract": "Open-vocabulary 3D segmentation is an important task for many downstream applications. However, existing methods typically rely on time-consuming optimization-based solutions, which severely limit their applicability. In this paper, we introduce Feature-Mesh, an efficient solution for accurate 3D segmentation by proposing a semantic mesh representation that encodes vertex-wise language features based on basic mesh properties. To reconstruct the semantic mesh, we first integrate 3D priors from a 3D foundation model into the classical Truncated Signed Distance Function (TSDF) framework to recover basic properties, including geometry and appearance. Subsequently, we develop an optimization-free lifting approach for reconstructing vertex-wise language features, which consists of three key designs: principal CLIP feature compression, multi-view mesh feature fusion, and mesh-based feature smoothing. Extensive experiments on two standard benchmarks demonstrate that our method achieves superior performance while significantly improving reconstruction efficiency by 50-290$\\times$ (i.e., $\\leq$ 1 minute on average). Beyond the open-vocabulary setting, the same representation naturally extends to 3D instance segmentation and 3D visual question answering with superior performance over baselines, confirming its generality.",
+    "published": "2026-12-03T04:33:50Z",
+    "updated": "2026-12-03T04:33:50Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "3D Reconstruction & Multi-view Geometry",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "mesh reconstruction"
+    ],
+    "classification_score": 4,
+    "classification_reasons": [
+      "Matched title phrase: mesh reconstruction"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04966",
+    "pdf_url": "https://arxiv.org/pdf/2612.04966",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04927",
+    "version": "v1",
+    "title": "Geometry-Aware Neural Rendering for High-Resolution Novel View Synthesis",
+    "authors": [
+      "Jialiang Wang",
+      "Runmin Zhang",
+      "Wuhao Tan",
+      "Zhu Yu",
+      "Qi Zhang",
+      "Ying Feng",
+      "Si-Yuan Cao",
+      "Huaqi Zhang",
+      "Hui-Liang Shen"
+    ],
+    "abstract": "High-resolution feed-forward 3D Gaussian Splatting (3DGS) remains constrained by costly geometric reconstruction and difficulty preserving fine appearance details. Rendering refiners can improve visual quality but may produce source-inconsistent details when cross-view correspondences are learned implicitly. We present GeoSharp, a geometry-aware neural rendering framework that uses reliable coarse geometry to guide high-resolution appearance reconstruction at both the primitive and image levels. Specifically, we construct point-wise neural Gaussian primitives on shared 3D points recovered from low-resolution geometry, encoding high-resolution source appearance in compact features for lightweight image-space decoding. A geometry-aware refinement network then uses Gaussian-derived correspondences and deformable source feature aggregation to recover source-consistent details in a single forward pass. Extensive experiments on three benchmarks demonstrate that GeoSharp achieves state-of-the-art performance in 2K novel view synthesis, while maintaining high rendering and refinement efficiency.",
+    "published": "2026-12-03T03:54:15Z",
+    "updated": "2026-12-03T03:54:15Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "geometric reconstruction",
+      "Gaussian Splatting",
+      "3D Gaussian Splatting",
+      "3DGS",
+      "neural rendering",
+      "novel view synthesis",
+      "view synthesis",
+      "rendering",
+      "splatting"
+    ],
+    "classification_score": 27,
+    "classification_reasons": [
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract phrase: 3D Gaussian Splatting",
+      "Matched abstract keyword: 3DGS",
+      "Matched title phrase: neural rendering",
+      "Matched abstract phrase: neural rendering",
+      "Matched title phrase: novel view synthesis",
+      "Matched abstract phrase: novel view synthesis",
+      "Matched title phrase: view synthesis",
+      "Matched abstract phrase: view synthesis",
+      "Matched title keyword: rendering",
+      "Matched abstract keyword: rendering",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04927",
+    "pdf_url": "https://arxiv.org/pdf/2612.04927",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04926",
+    "version": "v1",
+    "title": "GRIPWorld: Interaction-Aware Robot World Modeling with Single-Pass Geometric Guidance",
+    "authors": [
+      "Bin Han",
+      "Zhexin Zhang",
+      "Zhixin Wu",
+      "Yangyang Xu",
+      "Jun Yu"
+    ],
+    "abstract": "Action-conditioned world models offer a promising route to simulating robot interactions for policy evaluation and learning. However, RGB-centric prediction learns spatial structure implicitly, while explicit geometry generation introduces additional denoising, and scene-wide objectives do not explicitly prioritize manipulation-critical regions. To address these challenges, we propose GRIPWorld, an interaction-aware robot world model with single-pass geometric guidance. An action-conditioned depth-prediction branch learns future scene structure and provides intermediate features in a single forward pass per prediction window, guiding RGB denoising without sampling a complete future-depth sequence. Targeted interaction-region supervision further shapes these conditioning features to retain manipulation-relevant local information. Experiments demonstrate improved visual fidelity, spatial consistency, and local interaction quality in predicted robot videos. Real-world experiments further demonstrate the model's utility for policy evaluation and policy improvement through synthetic data augmentation.",
+    "published": "2026-12-03T03:53:40Z",
+    "updated": "2026-12-03T03:53:40Z",
+    "primary_arxiv_category": "cs.RO",
+    "arxiv_categories": [
+      "cs.RO",
+      "cs.CV"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "depth prediction",
+      "manipulation",
+      "world model",
+      "world modeling"
+    ],
+    "classification_score": 7,
+    "classification_reasons": [
+      "Matched abstract keyword: manipulation",
+      "Matched abstract phrase: world model",
+      "Matched title phrase: world modeling"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04926",
+    "pdf_url": "https://arxiv.org/pdf/2612.04926",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04915",
+    "version": "v1",
+    "title": "Wayfarer: Expanding Explorable 3D Worlds via Consistency-Driven Image Generation",
+    "authors": [
+      "Zhaorong Wang",
+      "Xingchao Yang"
+    ],
+    "abstract": "We present Wayfarer, a training-free method that builds and expands 3D Gaussian Splatting (3DGS) worlds from an image or text prompt, supporting all-direction viewing and exploration far from the starting position. Maintaining consistency over such expansion is challenging: video-based methods build 3D worlds from many frames, whose residual inconsistencies accumulate over long routes and blur the reconstruction, while a few wide-coverage panoramas from an image generator reconstruct sharply but can conflict when fused into a shared 3D world. Our key idea is to use the accumulated 3D world as both a condition for image generation and a reference for consistency verification. Given this condition, the image generator creates only unseen regions and missing detail, which avoids new inconsistency in observed content. A vision-language model (VLM) agent system further checks consistency in the generated panoramas and the updated 3D world. Its feedback guides repair and subsequent expansion, helping preserve previously observed content as the world grows. Experiments show that Wayfarer produces sharper and more complete worlds than existing methods over long routes. Wayfarer also supports user interaction, such as editing the world and guiding the direction of exploration.",
+    "published": "2026-12-03T03:37:11Z",
+    "updated": "2026-12-03T03:37:11Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV",
+      "cs.GR"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "Gaussian Splatting",
+      "3D Gaussian Splatting",
+      "3DGS",
+      "splatting"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Rescued from exclusion by geometry keywords: reconstruction, Gaussian Splatting",
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract phrase: 3D Gaussian Splatting",
+      "Matched abstract keyword: 3DGS",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04915",
+    "pdf_url": "https://arxiv.org/pdf/2612.04915",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04905",
+    "version": "v1",
+    "title": "GAMMA: A Feed-Forward 4D Gaussian Reconstruction Model for Novel View Synthesis of Monocular Videos",
+    "authors": [
+      "Weiqi Zhang",
+      "Junsheng Zhou",
+      "Xuancheng Zhang",
+      "Juntong Fang",
+      "Zequn Chen",
+      "Donglin Di",
+      "Yu-Shen Liu"
+    ],
+    "abstract": "We present GAMMA, a feed-forward model that reconstructs 4D Gaussian Splatting from monocular videos, enabling dynamic novel view synthesis in real-time. Most existing approaches for dynamic scene modeling require multi-view videos as input or costly per-scene optimization. In contrast, GAMMA learns a unified 4D scene representation from monocular videos and directly predicts 4D Gaussian primitives within seconds. The key insight of GAMMA lies in its unified Gaussian reconstruction model, which jointly estimates temporally consistent geometry, appearance, and motion from the input video. We train GAMMA on a mixture of synthetic and real-world videos, and it reconstructs an input clip in a single forward pass without per-scene optimization. The reconstructed GAMMA representation supports interactive scene exploration via real-time rendering across timesteps and local viewpoints. Extensive experiments demonstrate that GAMMA outperforms existing methods in both reconstruction fidelity and efficiency. Project Page: https://weiqi-zhang.github.io/GAMMA",
+    "published": "2026-12-03T03:26:14Z",
+    "updated": "2026-12-03T03:26:14Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Dynamic / 4D Reconstruction",
+    "secondary_categories": [
+      "Neural Scene Representations & Rendering"
+    ],
+    "matched_keywords": [
+      "4D Gaussian",
+      "Gaussian Splatting",
+      "novel view synthesis",
+      "view synthesis",
+      "scene representation",
+      "rendering",
+      "splatting"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title phrase: 4D Gaussian",
+      "Matched abstract phrase: 4D Gaussian",
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched title phrase: novel view synthesis",
+      "Matched abstract phrase: novel view synthesis",
+      "Matched title phrase: view synthesis",
+      "Matched abstract phrase: view synthesis",
+      "Matched abstract phrase: scene representation",
+      "Matched abstract keyword: rendering",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04905",
+    "pdf_url": "https://arxiv.org/pdf/2612.04905",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04834",
+    "version": "v1",
+    "title": "HiDi: Long-Horizon World Model Pretraining in High-Dimensional Semantic Space",
+    "authors": [
+      "Mirlan Karimov",
+      "Boyang Zheng",
+      "Julian Wiederer",
+      "Marc Pollefeys"
+    ],
+    "abstract": "Driving world models typically operate in highly compressed latent spaces learned with a reconstruction objective, trading away semantic structure for compactness. The high-dimensional features of frozen foundation encoders carry strong semantics, and representation autoencoders have shown that they can be generated directly for images. However, they are widely believed to be unsuited to long-horizon autoregressive generation, as rollouts degrade rapidly. In this work, we challenge this belief. We introduce HiDi, the first world model to generate long-horizon driving video autoregressively in the uncompressed 768-dimensional feature space of a frozen DINOv2-B encoder, with a single flow matching transformer and no feature compression. High dimensionality does not preclude long-horizon generation: short-chunk rollouts deteriorate in both 768- and 16-dimensional spaces. Predicting chunks of frames jointly lowers FVD at 16 s about eightfold over single-frame targets, and self-rollout fine-tuning reduces the remaining exposure bias. On four driving evaluation sets, HiDi is on par with the strongest prior model, Orbis 2, and surpasses it after self-rollout fine-tuning with a single predictor, 2.4x fewer parameters, about 40% less training data, and 2.1x faster generation. Its internal features retain the semantics of the encoder, reaching 61.6 mIoU on Cityscapes and 3.67 RMSE on KITTI depth, outperforming Orbis 2. Code and model weights will be released.",
+    "published": "2026-12-03T02:13:18Z",
+    "updated": "2026-12-03T02:13:18Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "world model"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title phrase: world model",
+      "Matched abstract phrase: world model"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04834",
+    "pdf_url": "https://arxiv.org/pdf/2612.04834",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04822",
+    "version": "v1",
+    "title": "UA-WMP: Uncertainty-Aware World Models toward Robust Perceptive Legged Locomotion over Challenging Terrains",
+    "authors": [
+      "Jimin Song",
+      "Yongsik Jin",
+      "Sang Jun Lee"
+    ],
+    "abstract": "Legged robots require accurate perception of both their internal states and surrounding environments to traverse challenging terrains. Recent end-to-end perceptive locomotion approaches leverage world models to encode high-dimensional visual observations into compact latent representations. However, these latent representations are incorporated into the policy input without an explicit estimate of perceptual reliability, which may degrade locomotion performance under ambiguous or temporally inconsistent depth observations. In this work, we propose Uncertainty-Aware World Model-based Perception (UA-WMP), which incorporates perceptual reliability into world-model representation and temporal aggregation. A spatial depth uncertainty representation and posterior--prior latent disagreement are incorporated into the policy features, while historical recurrent states are aggregated through confidence-dependent weighting to reduce the influence of unreliable temporal information. We further use the estimated uncertainty to compute a risk score, which is incorporated into a speed-dependent penalty during policy optimization. Simulation experiments with a quadrupedal robot show improved performance across diverse terrains, with particularly large reductions in velocity tracking error on the challenging Tilt and Crawl terrains. Evaluation in simulation environments reconstructed from real-world scenes using 3D Gaussian Splatting further shows higher average locomotion performance than the state-of-the-art baseline. Further analysis of the relationships among estimated uncertainty, depth prediction error, and velocity tracking error indicates that the uncertainty estimate reflects perceptual reliability relevant to locomotion performance.",
+    "published": "2026-12-03T02:00:51Z",
+    "updated": "2026-12-03T02:00:51Z",
+    "primary_arxiv_category": "cs.RO",
+    "arxiv_categories": [
+      "cs.RO"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [
+      "Embodied / Robotics / AR Applications"
+    ],
+    "matched_keywords": [
+      "depth prediction",
+      "Gaussian Splatting",
+      "3D Gaussian Splatting",
+      "splatting",
+      "simulation",
+      "world model"
+    ],
+    "classification_score": 5,
+    "classification_reasons": [
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract phrase: 3D Gaussian Splatting",
+      "Matched abstract keyword: splatting",
+      "Matched abstract keyword: simulation",
+      "Matched abstract phrase: world model"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04822",
+    "pdf_url": "https://arxiv.org/pdf/2612.04822",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04781",
+    "version": "v1",
+    "title": "AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations",
+    "authors": [
+      "Qingshan Li",
+      "Wenbo Li",
+      "King Man Tam",
+      "Bohao Zhang",
+      "Mingde Yao",
+      "Wenge Rong",
+      "Si Liu",
+      "Linjiang Huang"
+    ],
+    "abstract": "Space-time novel view synthesis (NVS) aims to render dynamic scenes at arbitrary viewpoints and timestamps. However, existing feed-forward dynamic NVS methods predominantly rely on explicit 4D representations and are often tailored to specific capture setups (e.g., monocular videos or synchronized rigs), whereas latent-based method remains largely confined to static scenes. In this paper, we propose \\textbf{AnySpaceTime}, a unified latent-based feed-forward framework jointly trained across diverse capture interfaces to synthesize novel views from arbitrary posed, timestamped observations. Our design stems from a key observation: under mixed-time inputs, a pretrained static NVS latent space preserves static scene structure and source-anchored dynamic states while exhibiting low-rank temporal variations. Retaining this pretrained backbone for strong 3D priors, we introduce a lightweight motion branch that factorizes target-time latent residuals into scene-shared motion bases and source-local coefficients, and render the updated latents from the target pose via a LoRA-adapted decoder. Trained solely with RGB supervision, AnySpaceTime requires no fixed camera layouts, synchronized or contiguous frames, or auxiliary annotations (e.g., depth, optical flow, or 3D motion). Across monocular, synchronous, and asynchronous multi-view benchmarks, a single unified model generalizes to unseen scenes and irregular observations, outperforming dynamic NVS baselines while preserving static NVS quality.",
+    "published": "2026-12-03T01:06:27Z",
+    "updated": "2026-12-03T01:06:27Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "novel view synthesis",
+      "view synthesis"
+    ],
+    "classification_score": 12,
+    "classification_reasons": [
+      "Matched title phrase: novel view synthesis",
+      "Matched abstract phrase: novel view synthesis",
+      "Matched title phrase: view synthesis",
+      "Matched abstract phrase: view synthesis"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04781",
+    "pdf_url": "https://arxiv.org/pdf/2612.04781",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04715",
+    "version": "v1",
+    "title": "4Sight: Feed-Forward 4D Reconstruction in the Dark",
+    "authors": [
+      "Ruirui Lin",
+      "Joanne Lin",
+      "David Bull",
+      "Nantheera Anantrasirichai"
+    ],
+    "abstract": "Feed-forward 4D reconstruction remains vulnerable to low light, particularly in 3D tracking. Although enhancement can improve visibility and depth estimation, it does not consistently restore accurate camera poses or 3D trajectories. We therefore introduce 4Sight, a parameter-efficient framework that adapts a pretrained 4D reconstruction model (4RC) to low-light videos while keeping its backbone and prediction heads frozen. With only 9.6M trainable parameters, 4Sight combines a Degradation-Conditioned Encoder (DCE), integrating low-rank updates with degradation-conditioned feature modulation, and Feature Refinement (FR) that refines the features read by the prediction heads. We further propose Clean-Twin Distillation, which transfers feature relations, camera geometry, and 3D motion from a frozen clean-video teacher, alongside ground-truth depth supervision. Across ten benchmarks, 4Sight reduces 4RC's tracking error by 28-45% and pose error by 29%. On real low-light data, it reduces pose error by 39%, while a two-stage enhancement-and-reconstruction pipeline worsens it.",
+    "published": "2026-12-02T22:52:27Z",
+    "updated": "2026-12-02T22:52:27Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Dynamic / 4D Reconstruction",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "4D reconstruction",
+      "depth estimation"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title phrase: 4D reconstruction",
+      "Matched abstract phrase: 4D reconstruction"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04715",
+    "pdf_url": "https://arxiv.org/pdf/2612.04715",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04706",
+    "version": "v1",
+    "title": "Memory Matters: A Diagnostic Memory Benchmark for Online 3D Reconstruction",
+    "authors": [
+      "Zhipeng Du",
+      "Jan Eric Lenssen",
+      "Hakan Bilen"
+    ],
+    "abstract": "Feed-forward online 3D reconstruction relies on memory to maintain scene information over long observation streams. However, existing benchmarks primarily measure reconstruction accuracy, offering limited insight into how memory retains history, adapts to scene changes, resists unreliable observations, and handles redundant inputs. We introduce Memo3R, a diagnostic benchmark evaluating four complementary memory capabilities: persistence, plasticity, robustness, and compactness. Through controlled protocols measuring within-method performance changes, we evaluate reconstruction methods with diverse memory mechanisms. Our results reveal trade-offs: explicit memories generally exhibit stronger long-term retention and corruption resistance, whereas compressed memories often adapt more readily to scene changes. Increasing memory capacity does not necessarily improve adaptation. Memo3R provides a reusable framework for diagnosing these trade-offs and guiding future memory design.",
+    "published": "2026-12-02T22:41:44Z",
+    "updated": "2026-12-02T22:41:44Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "3D Reconstruction & Multi-view Geometry",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "3D reconstruction"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title phrase: 3D reconstruction",
+      "Matched abstract phrase: 3D reconstruction"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04706",
+    "pdf_url": "https://arxiv.org/pdf/2612.04706",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04619",
+    "version": "v1",
+    "title": "Automated 3D Damage Mapping of Historical Covered Timber Bridges Using Multi-View UAV Imagery",
+    "authors": [
+      "Aser M. Eissa",
+      "Siqi Chen",
+      "Shufan Liu",
+      "Shanyue Guan"
+    ],
+    "abstract": "Historical covered timber bridges require periodic inspection to assess their condition and identify visible damage that may indicate maintenance needs. The conventional visual inspection is labor intensive, subjective and constrained by the limitation of translating image observations into accurate structural damage information (e.g. crack lengths, locations). This study proposes a novel methodology for detection, mapping and quantification of structural damages on covered timber bridges. The proposed methodology integrates unmanned aerial vehicle (UAV) image acquisition, semantic segmentation, photogrammetric 3D reconstruction, and component-level damage quantification. Three deep-learning-based semantic segmentation architectures, U-Net and DeepLabv3+ (convolutional neural networks) and SegFormer (a transformer-based network), were adopted and evaluated for pixel-level identification of multiple visible damage classes across different covered timber bridges. SegFormer was found to provide the optimal results in terms of mean intersection-over-union and Dice score equal to 0.693 and 0.819 correspondingly. Separately from the semantic-segmentation evaluation, a reference set of 45 visible defects was used to assess 3D damage localization, component assignment, and geometric quantification. The resulting mean absolute percentage error was 5.8% for measuring crack length and 7.1% for identifying affected surface area, while in total 95.6% of the evaluated defects were assigned to the correct bridge component. Through providing the damage type, spatial location, associated bridge component, crack length, affected surface area, and source-image confidence, the proposed framework supports objective and spatially organized inspection documentation.",
+    "published": "2026-12-02T20:52:26Z",
+    "updated": "2026-12-02T20:52:26Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "3D reconstruction",
+      "mapping",
+      "localization"
+    ],
+    "classification_score": 4,
+    "classification_reasons": [
+      "Rescued from exclusion by geometry keywords: 3D reconstruction, reconstruction, geometric, mapping, localization",
+      "Matched title keyword: mapping",
+      "Matched abstract keyword: mapping",
+      "Matched abstract keyword: localization"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04619",
+    "pdf_url": "https://arxiv.org/pdf/2612.04619",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
+    "arxiv_id": "2612.04602",
+    "version": "v1",
+    "title": "HOD: The Hyperspectral Object Dataset",
+    "authors": [
+      "Enis Baty",
+      "Christopher Thirgood",
+      "Simon Hadfield"
+    ],
+    "abstract": "RGB images compress wavelength-dependent appearance into three channels, obscuring material and physical-state details that hyperspectral imaging can reveal. We introduce HOD, the largest high-resolution multi-view hyperspectral dataset and the first such dataset with paired high-resolution multi-view RGB data. HOD comprises 54 scenes of everyday objects, including a four-stage ripening series. HOD's 4,428 viewpoints (54-108 per scene) each pair a raw 1280x1024 hyperspectral snapshot, processed by a released pipeline into 141 bands over 400-1100 nm, with a 33 MP lossless RAW RGB image. Calibrated poses are provided between modalities and viewpoints, along with instrument-level characterisation of spectral fidelity. We use this novel dataset to benchmark hyperspectral + RGB novel-view synthesis, joint reconstruction, and RGB-to-hyperspectral prediction on unseen objects. The pairing enables the first controlled study of RGB-hyperspectral complementarity. With a sparse-view Gaussian-splatting baseline, RGB supervision improves hyperspectral PSNR by up to 4.2 dB and adding hyperspectral views to sparse RGB images improves RGB PSNR by up to 5.8 dB, relative to the single-modality baselines.",
+    "published": "2026-12-02T20:30:21Z",
+    "updated": "2026-12-02T20:30:21Z",
+    "primary_arxiv_category": "cs.CV",
+    "arxiv_categories": [
+      "cs.CV"
+    ],
+    "primary_category": "Neural Scene Representations & Rendering",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "Gaussian Splatting",
+      "novel view synthesis",
+      "view synthesis",
+      "splatting"
+    ],
+    "classification_score": 7,
+    "classification_reasons": [
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract phrase: novel view synthesis",
+      "Matched abstract phrase: view synthesis",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04602",
+    "pdf_url": "https://arxiv.org/pdf/2612.04602",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
+  },
+  {
     "arxiv_id": "2612.04356",
     "version": "v1",
     "title": "LoP3R: Long Sequence Panoramic 3D Reconstruction",
@@ -33,7 +1221,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.04356",
     "pdf_url": "https://arxiv.org/pdf/2612.04356",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.04330",
@@ -72,11 +1260,11 @@
     "abstract_url": "https://arxiv.org/abs/2612.04330",
     "pdf_url": "https://arxiv.org/pdf/2612.04330",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.04261",
-    "version": "v1",
+    "version": "v2",
     "title": "OrthoSLAM: Aerial Localization and Mapping without a Surface Model",
     "authors": [
       "Oussema Dhaouadi",
@@ -85,9 +1273,9 @@
       "Markus Gross",
       "Daniel Cremers"
     ],
-    "abstract": "Accurate six-degree-of-freedom localization is essential for unmanned aerial vehicle navigation when satellite positioning is unreliable. Prior work has addressed this problem by matching live images against geographically referenced orthophotos. Co-registered digital surface models (DSMs) provide height-aligned 3D anchor positions that enable perspective-n-point camera localization. Misaligned, coarse, inaccurate, or out-of-date DSM data can corrupt this camera localization. We propose OrthoBA, a sliding-window bundle adjustment estimator that jointly estimates georeferenced camera poses and landmark heights without a DSM. We examine weak tilt constraints on flat ground and show how inertial and relative altitude measurements can constrain both orientation and vertical drift. We then build OrthoSLAM on top of this back end and sensor constraints to enable online localization and sparse mapping, using the orthophoto as the sole reference map. With an approximate initial pose, the system achieves near-meter horizontal accuracy and higher joint pose recall than all baselines without a DSM input across 10 synthetic and 26 real flights. With OrthoSLAM, we extend aerial localization and sparse mapping to areas without a high-resolution surface model.",
+    "abstract": "Accurate six-degree-of-freedom localization is essential for unmanned aerial vehicle navigation when satellite positioning is unreliable. Prior work has addressed this problem by matching live images against geographically referenced orthophotos. Co-registered digital surface models (DSMs) provide height-aligned 3D anchor positions that enable perspective-n-point camera localization. Misaligned, coarse, inaccurate, or out-of-date DSM data can corrupt this camera localization. We propose OrthoBA, a sliding-window bundle adjustment estimator that jointly estimates georeferenced camera poses and landmark heights without a DSM. We examine weak tilt constraints on flat ground and show how inertial and relative altitude measurements can constrain both orientation and vertical drift. We then build OrthoSLAM on top of this back end and sensor constraints to enable online localization and sparse mapping, using the orthophoto as the sole reference map. With an approximate initial pose, the system achieves near-meter horizontal accuracy and higher joint pose recall than all baselines without a DSM input across 10 synthetic and 26 real flights. With OrthoSLAM, we extend aerial localization and sparse mapping to areas without a high-resolution surface model. Code: https://github.com/tum-vision/OrthoSLAM",
     "published": "2026-12-02T18:02:56Z",
-    "updated": "2026-12-02T18:02:56Z",
+    "updated": "2026-12-03T18:25:49Z",
     "primary_arxiv_category": "cs.CV",
     "arxiv_categories": [
       "cs.CV"
@@ -109,7 +1297,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.04261",
     "pdf_url": "https://arxiv.org/pdf/2612.04261",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.04142",
@@ -145,7 +1333,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.04142",
     "pdf_url": "https://arxiv.org/pdf/2612.04142",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.04116",
@@ -310,6 +1498,57 @@
     "pdf_url": "https://arxiv.org/pdf/2612.03965",
     "first_seen": "2026-12-03T10:51:31-05:00",
     "last_seen": "2026-12-03T10:51:31-05:00"
+  },
+  {
+    "arxiv_id": "2612.04449",
+    "version": "v1",
+    "title": "D-FCGS++: Enhanced Feedforward Compression of Dynamic Gaussian Splatting for Streamable Free-Viewpoint Videos",
+    "authors": [
+      "Zhengxue Cheng",
+      "Tingxi Chen",
+      "Wenkang Zhang",
+      "Li Song",
+      "Wenjun Zhang"
+    ],
+    "abstract": "Dynamic 3D Gaussian Splatting (3DGS) has emerged as a powerful representation for high-fidelity free-viewpoint video (FVV). However, existing compression approaches tightly couple scene reconstruction with compression, demanding time-consuming, per-scene optimization that precludes zero-shot generalization and hinders scalable streaming. To overcome this limitation, we propose \\textbf{D-FCGS++}, a novel feedforward compression framework that enables optimization-free, inter-frame coding for {Gaussian sequences with consistent point counts and point indices.}. Our pipeline systematically organizes dynamic sequences into a Group-of-Frames (GoF) structure and designs dedicated compression tools for the first frame ($I_0$), key frames ($I_{key}$), and predictive frames ($P$). To strictly preserve temporal point indexing, we explicitly decouple geometry from appearance during compression. Specifically, spatial position motions are losslessly encoded without neural processing, while dense attribute motions for $P$-frames are predictively compressed using a highly efficient neural autoencoder. Additionally, to gracefully handle emerging complex motions, we introduce an independent residual branch that isolates and merges unaligned new Gaussians just prior to rendering, boosting visual details at negligible cost. Extensive experiments across diverse datasets demonstrate that D-FCGS++ achieves a state-of-the-art rate-distortion trade-off. Notably, it delivers a significant $17\\times$ reduction in overall storage on N3V dataset, without per-scene optimization compared to existing method 3DGStream, with isolated $P$-frame compression ratios exceeding $60\\times$, all while maintaining comparable high-fidelity rendering. This highly efficient, scene-agnostic paradigm paves the way for practical, real-time streaming of immersive 4D scenes.",
+    "published": "2026-12-02T14:32:16Z",
+    "updated": "2026-12-02T14:32:16Z",
+    "primary_arxiv_category": "eess.IV",
+    "arxiv_categories": [
+      "eess.IV",
+      "cs.CV",
+      "cs.MM"
+    ],
+    "primary_category": "Dynamic / 4D Reconstruction",
+    "secondary_categories": [
+      "Neural Scene Representations & Rendering"
+    ],
+    "matched_keywords": [
+      "dynamic 3D",
+      "dynamic Gaussian",
+      "scene reconstruction",
+      "Gaussian Splatting",
+      "3D Gaussian Splatting",
+      "3DGS",
+      "rendering",
+      "splatting"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched abstract phrase: dynamic 3D",
+      "Matched title phrase: dynamic Gaussian",
+      "Matched title phrase: Gaussian Splatting",
+      "Matched abstract phrase: Gaussian Splatting",
+      "Matched abstract phrase: 3D Gaussian Splatting",
+      "Matched abstract keyword: 3DGS",
+      "Matched abstract keyword: rendering",
+      "Matched title keyword: splatting",
+      "Matched abstract keyword: splatting"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.04449",
+    "pdf_url": "https://arxiv.org/pdf/2612.04449",
+    "first_seen": "2026-12-04T16:29:17-05:00",
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03910",
@@ -535,7 +1774,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03749",
     "pdf_url": "https://arxiv.org/pdf/2612.03749",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03734",
@@ -653,7 +1892,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03699",
     "pdf_url": "https://arxiv.org/pdf/2612.03699",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03667",
@@ -688,7 +1927,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03667",
     "pdf_url": "https://arxiv.org/pdf/2612.03667",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03578",
@@ -728,7 +1967,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03578",
     "pdf_url": "https://arxiv.org/pdf/2612.03578",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03496",
@@ -892,7 +2131,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03322",
     "pdf_url": "https://arxiv.org/pdf/2612.03322",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03233",
@@ -1068,7 +2307,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03165",
     "pdf_url": "https://arxiv.org/pdf/2612.03165",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03164",
@@ -1381,7 +2620,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03074",
     "pdf_url": "https://arxiv.org/pdf/2612.03074",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03061",
@@ -1456,7 +2695,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03058",
     "pdf_url": "https://arxiv.org/pdf/2612.03058",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.03019",
@@ -1500,7 +2739,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.03019",
     "pdf_url": "https://arxiv.org/pdf/2612.03019",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.02981",
@@ -1536,7 +2775,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.02981",
     "pdf_url": "https://arxiv.org/pdf/2612.02981",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.02961",
@@ -1727,7 +2966,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.02831",
     "pdf_url": "https://arxiv.org/pdf/2612.02831",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.02807",
@@ -1776,7 +3015,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.02807",
     "pdf_url": "https://arxiv.org/pdf/2612.02807",
     "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
+    "last_seen": "2026-12-04T16:29:17-05:00"
   },
   {
     "arxiv_id": "2612.02742",
