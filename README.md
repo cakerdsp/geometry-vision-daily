@@ -11,13 +11,13 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 
 ### 数据概况
 
-- 当前滚动窗口论文数：122
+- 当前滚动窗口论文数：106
 - 分类分布：
-  - Neural Scene Representations & Rendering: 41
-  - Embodied / Robotics / AR Applications: 33
-  - 3D Reconstruction & Multi-view Geometry: 25
-  - Geometry Foundation Models: 14
-  - Dynamic / 4D Reconstruction: 9
+  - Neural Scene Representations & Rendering: 36
+  - Embodied / Robotics / AR Applications: 28
+  - 3D Reconstruction & Multi-view Geometry: 22
+  - Geometry Foundation Models: 13
+  - Dynamic / 4D Reconstruction: 7
 - 当前兴趣方向：未指定
 - 当前显式任务：未指定
 
@@ -25,47 +25,44 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 
 #### 今日主要趋势
 
-1. **从“重建得好”转向“在不确定与退化下可靠地重建/规划”**。多篇论文不再单纯追求拟合质量或渲染保真度，而是显式建模“证据是否可靠”“预测是否完美”。CR-GS SLAM 用 cluster-robust sandwich 估计器修正 Hessian 信息，指出 Hessian 反映约束强度而非可靠性；EGSplat 把稀疏视角 3DGS 的不稳定归为“证据分配”，用 Angular Support Score 调节优化与致密化；GaussPilot 明确主张规划器应容忍不完美未来预测；MinSu-WAM 进一步论证观测重建会放大动作流匹配方差。这条线索横跨 SLAM、稀疏视角 3DGS 与自动驾驶世界模型。
+1. **3DGS 从“重建质量竞争”转向“不确定性感知的优化控制”。** 今日多篇 3DGS 论文不再单纯追求拟合精度，而是把优化过程本身当作需要调节的对象。EGSplat 把稀疏视角下的不稳定归因于“证据分配”，用 Angular Support Score 对不同支撑度的图元施加差异化更新与致密化；CoReSplat 在固定查询预算下用角度覆盖采样和几何注意力改善查询分配；MDGS 用运动字典和可学习时间节点重分配动态建模容量；ML-2DGS 则直接把 2D Gaussian 拟合的迭代过程替换为学习到的短程梯度动力学。共同信号是：3DGS 的瓶颈正在从表示能力转向“在有限观测/预算/时间下如何分配建模资源”。
 
-2. **“先结构规划/脚手架，再几何细化”成为前馈与生成式重建的通用套路**。CoReSplat 先构建深度导出的角度覆盖脚手架再细化 Gaussian；EGSplat 以稀疏视角几何脚手架为基准做稳定化；PlanSimArt 先用多模态 LLM 产出显式结构规划（部件语义、3D 布局、关节参数），再解码几何；RealRecon 用“教师补全 + 学生重建”的分阶段流程让真实数据可训练。共同点是：把难以直接回归的整体几何，拆成“粗结构/规划 + 细几何”两级，并让第二级受第一级约束。
+2. **退化、稀疏与动态场景的统一处理思路是“引入外部结构先验 + 可靠性度量”。** CR-GS SLAM 用 cluster-robust sandwich 估计器修正 Hessian 信息，指出约束强度不等于约束可靠性；EGSplat 用几何脚手架提供位置稳定化；CoReSplat 用深度导出脚手架；MDGS 用共享 Bézier 运动基元字典和伪视角增强。这些方法都在标准 3DGS 的光度拟合之外增加了一个结构化、可度量可靠性的中间层，说明“纯光度 + 致密化”范式在困难场景下已接近极限。
 
-3. **真实数据与自监督成为生成式 3D 建模的关键瓶颈突破口**。RealRecon 直面“真实采集不完整、无法直接做去噪训练目标”的问题，用合成教师补全真实扫描；MDGS 用自监督运动字典替代昂贵的人工 3D 标注（bbox、轨迹）；Feature-Mesh 用 3D 基础模型先验 + 无需优化的特征 lifting，把开放词汇分割的重建时间压到一分钟内。方向信号是：方法与数据监督的“可获得性”正在被重新设计，而非仅靠更大合成数据。
+3. **前馈式重建与 SLAM 正在补齐“全局一致性”和“在线性”两块短板。** SLAM3R-V2 用 G2C 模块在纯前馈框架内加入重访漂移校正，并对 I2P/L2W 做在线化升级；CoReSplat 属于基于查询的前馈 3DGS 重建；RealRecon 用教师-学生流程让场景级生成式重建接触真实数据。方向是明显的：前馈模型的局部重建能力已较强，当前研究重心转向全局闭环、真实数据分布和在线部署。
 
-4. **4D 动态建模从“逐帧预测”转向“场式/基元式连续表示”**。StreamOcc 用结构化 4D Gaussian 基元直接建模预测区间，支持多时间戳并行采样、避免自回归累积误差；MDGS 用共享分段三次 Bézier 运动基元字典 + 稀疏路由表示物体运动，并用可学习时间节点重参数化分配时间建模能力；UniCORN 则把 4D 占用预测与 4D 场景推理统一进一个 VLM。三者分别在表示、运动参数化、感知-推理一体化上推进“4D 连续性”。
+4. **“重建是否为最优中间目标”开始被正面质疑，世界模型与规划出现去重建化倾向。** MinSu-WAM 直接论证观测重建会放大动作流匹配方差，提出用动作敏感双模拟度量收缩替代生成式重建；GaussPilot 明确表示不要求显式场景重建，只查询不完美的高斯未来预测；StreamOcc 用结构化 4D Gaussian 直接建模预测区间而非逐帧自回归。与此同时，UniCORN 走的是相反路线——把 4D 占用预测与 VLM 推理统一到共享潜空间。两条路线并存，说明“几何中间表示在端到端驾驶中应扮演什么角色”仍是开放问题。
 
-5. **感知与推理/规划的边界在融合，且强调“语义-几何证据交换”**。TinkerCube 用 Mixture-of-Transformer-Experts 骨干把空间理解、目标视角几何预测与可控生成放进共享上下文；UniCORN 把 4D 几何表示与文本语义对齐到共享潜空间；KeyLoc 反过来质疑 Gaussian 作为地标的合理性，直接用关键点做重定位，说明“表示选择”本身仍是活跃问题。
+5. **空间智能与多模态模型的结合从“拼接”走向“共享上下文与角色分工”。** TinkerCube 用 MoT 骨干加多视角几何通路和角色特定接口，把空间推理、目标视角几何预测与可控生成放进共享上下文；PlanSimArt 用 MLLM 先生成显式结构规划再解码几何，并用结构上下文损坏防止几何解码器绕过视觉证据；UniCORN 用语义引导交互模块对齐 4D 几何与文本语义；KeyLoc 则反向指出 Gaussian 地标本身的三类缺陷，改用关键点地标。整体上，几何与语义的耦合方式正在从“后融合”转向“按角色分配表征与监督”。
+
 
 #### 技术路线观察
 
-- **几何基础模型**：TinkerCube 是唯一明确以 Geometry Foundation Model 为主分类的论文，路线是把多视角几何通路嵌入多模态专家骨干，让几何证据服务语言推理、语言指令驱动几何预测。Feature-Mesh 则把 3D 基础模型先验注入 TSDF 传统管线，走“基础模型补属性、经典框架保效率”的混合路线。RealRecon 的教师-学生可视为用生成式先验补全真实几何。整体上，几何基础模型正从“输出几何”转向“作为可查询的几何证据源”。
+- **几何基础模型方向**：TinkerCube 是今天唯一明确以 Geometry Foundation Models 为主分类的论文，其路线是把多视角几何预测作为语言专家的显式空间证据，并让语言指令反向条件化目标相机、深度和点图。这代表一种“几何作为可查询服务”的基础模型形态，而非单一重建网络。RealRecon 虽属重建分类，但其用合成数据教师补全真实扫描、再训练学生模型的思路，实质是在解决几何基础模型缺乏真实监督的问题，可视为数据侧的基础设施工作。
 
-- **3D/4D 重建**：SLAM3R-V2 延续纯前馈稠密 SLAM 路线，核心增量是 Global-to-Closure 模块做回环漂移纠正，把局部重建与全局细化耦合在统一 Transformer 骨干上；RealRecon 走场景级生成式重建 + 真实数据训练；Feature-Mesh 走语义网格表示 + 免优化特征 lifting。4D 方向（StreamOcc、MDGS、UniCORN）的共同倾向是放弃离散帧自回归，改用连续场/基元表示，并让时间戳可独立采样。
+- **3D/4D 重建方向**：分化明显。SLAM3R-V2 和 RealRecon 关注全局一致性与真实数据训练；Feature-Mesh 走效率路线，用 TSDF + 3D 基础模型先验 + 免优化顶点特征 lifting，把开放词汇 3D 分割压到一分钟内；StreamOcc 把 4D Gaussian 用作预测场而非重建场。重建的评价标准正在从“像不像”扩展到“能否支撑下游决策、能否在时间预算内完成”。
 
-- **神经场景表示**：3DGS 相关论文呈现明显“分工细化”——CR-GS SLAM 管跟踪鲁棒性，CoReSplat 管查询预算下的覆盖与多视图证据聚合，EGSplat 管稀疏视角证据分配，KeyLoc 甚至主张重定位不应以 Gaussian 为地标。2D 方向 ML-2DGS 把“实时”从渲染扩展到拟合阶段，用学习优化器替代长程优化。ArtField 则在 INR 路线上用单一规范场 + 语义责任头处理铰接物体，避免 per-part 网络碎片化。总体看，表示本身的创新在放缓，围绕表示的优化/监督/证据分配在加速。
+- **神经场景表示方向**：3DGS 论文占据绝对多数，但技术侧重点差异很大。KeyLoc 对 Gaussian 地标提出放置、描述子、覆盖三点质疑，属于对 3DGS 作为重定位地图的反思；ArtField 用单一规范神经场加语义责任头处理铰接物体，避免每部件独立网络造成的关节伪影；Diffusion-Based View Synthesis Revisited 则主张冻结视频扩散骨干、只训练缺失的相机控制，与 3DGS 路线形成“显式表示 vs 生成先验”的对照。两条路线的竞争焦点是相机控制精度与多视角一致性，而非渲染速度。
 
-- **机器人/AR 应用**：自动驾驶侧分化明显——UniCORN 走统一 VLM 的感知-推理一体，StreamOcc 与 GaussPilot 走 4D Gaussian 场用于占据预测与规划，MinSu-WAM 从理论上论证“重建有害”并转向动作敏感双模拟度量，Disentangling 一文则做基准审计、区分几何遮挡/遮挡区占用风险/预测不确定性。机器人操作侧 ToolCraft 把工具使用建模为可复用运动基元（where/how 分解）并配套仿真基准。FIRA 自动驾驶框架则是经典视觉 + YOLOv8n + 有限状态机的轻量工程路线，与上述学习型路线形成对照。
+- **机器人/AR 应用方向**：端到端驾驶论文密集，且出现明显的方法论分歧。UniCORN 与 MinSu-WAM/GaussPilot/StreamOcc 分别代表“统一多模态推理”和“去重建、面向控制的最小充分表示”两条路线。ToolCraft 把工具使用分解为“在哪里作用”和“如何交互”的可复用运动基元，属于技能表示层面的结构化；FIRA Urban Challenge 论文则是轻量经典视觉 + YOLOv8n 的工程集成，与前述学习型路线形成资源约束下的对照。Disentangling 3D Gestalt 论文指出当前 VLM 基准把缺失表面返回等同于空空间、混淆遮挡与不确定性，这一诊断性工作对上述所有驾驶 VLM 的评价有效性构成前提性质疑。
+
 
 #### 值得优先阅读的论文
 
-1. **MinSu-WAM（Why Reconstruction Hurts Driving）**：少见的带定理的“反重建”论证（Theorem 1 称观测重建引入外生互信息、放大 CFM 动作速度方差），对理解世界-动作模型的目标函数设计有直接启发，且与 GaussPilot 的“不完美预测足够”形成互补。
+1. **MinSu-WAM（2612.05187）**：今天最具方法论冲击力的一篇。它不只提出一个模型，而是给出“观测重建为何损害驾驶”的定理式论证，并配套 ASBM 收缩与信息瓶颈设计。若其理论成立，会直接影响世界-动作模型的设计范式。优先读以判断其假设与证明边界。
 
-2. **EGSplat**：把稀疏视角 3DGS 失败模式重新表述为“证据分配”，Angular Support Score 同时驱动几何更新、尺度/旋转门控与致密化，是今日 3DGS 论文中问题抽象最清晰的一篇，方法可迁移到其他稀疏监督场景。
+2. **CR-GS SLAM（2612.06255）**：把鲁棒统计中的 cluster-robust sandwich 估计器引入多约束位姿融合，针对的是 3DGS SLAM 在退化场景下的核心弱点。其“Hessian 强度不等于可靠性”的观察具有跨任务迁移价值，值得优先看其信息矩阵修正的具体形式与实验退化设置。
 
-3. **StreamOcc**：用结构化 4D Gaussian 基元直接建模预测区间、支持多时间戳并行采样，是对“自回归逐帧预测累积误差”的直接替代方案，对 4D 占据预测方向有标杆意义。
+3. **EGSplat（2612.05541）与 CoReSplat（2612.05662）对照阅读**：两篇都把稀疏/固定预算下的 3DGS 优化重构为“证据/覆盖分配”问题，但前者作用于优化与致密化规则，后者作用于查询初始化与几何注意力。对照可看清“脚手架 + 支撑度”这一技术族的不同切入点，判断哪条更易与前馈管线结合。
 
-4. **TinkerCube**：唯一主分类为 Geometry Foundation Model 的论文，三阶段训练把空间理解、目标几何预测与渲染引导生成串起来，适合判断“几何基础模型 + 多模态专家”这条路线是否成立。
+4. **SLAM3R-V2（2612.05911）**：前馈稠密 SLAM 补全局闭环的代表作，G2C 模块的分层细化机制是当前前馈 SLAM 走向长轨迹可用的关键设计。适合关注在线部署与全局一致性的读者优先阅读。
 
-5. **RealRecon**：教师-学生框架解决“真实扫描不完整、不能直接做去噪目标”的问题，是真实数据训练生成式 3D 重建的可复用范式；若关注数据瓶颈而非架构创新，应优先读。
+5. **KeyLoc（2612.05821）**：篇幅上是一篇重定位论文，但其对 Gaussian 地标三类缺陷的剖析对任何用 3DGS 做地图表示的工作都有警示意义，且 coarse-only 框架挑战了 coarse-to-fine 的默认管线。优先读以评估“Gaussian 是否适合当地标”这一基础问题。
+
 
 #### 可能的研究机会
 
-- **可靠性/证据估计与表示的联合设计**：CR-GS SLAM 的 cluster-robust 信息修正、EGSplat 的 Angular Support Score、GaussPilot 的预测误差鲁棒性，三者都在估计“某条约束/某个图元有多可信”。可探索统一的“证据可靠性”度量，跨 SLAM、稀疏视角 3DGS 与规划复用。
-
-- **脚手架/规划的质量评估与自适应**：CoReSplat、EGSplat、PlanSimArt 都依赖一个粗结构（脚手架或结构规划），但摘要均未说明脚手架本身出错时如何检测与修复。可跟进“脚手架不确定性传播”与“两级之间的闭环纠错”。
-
-- **真实数据 + 生成式先验的可扩展训练**：RealRecon 的教师-学生、MDGS 的自监督运动字典，都是绕开人工标注的路径。可组合方向：用生成式补全替代仿真教师，或用运动基元字典作为真实数据的结构化监督信号。
-
-- **连续 4D 表示与规划/
+- **可靠性度量与前馈重建的结合**：CR-GS SLAM 的 cluster-robust 信息修正、EGSplat 的 Angular Support Score、CoReSplat 的角度覆盖采样，本质上都在估计“每个 primitive 或每个约束方向的可信度”。目前这些度量各自服务于优化、致密化或查询
 
 ### interests.md 指令分析
 
@@ -2294,57 +2291,6 @@ Robotic Simultaneous Localization and Mapping (SLAM) in visually degraded enviro
 <summary>Abstract</summary>
 
 Accurately reconstructing a vessel from sparse annotations is an ill-posed problem and often fails to model thin, highly-branched anatomies due to discrete resolutions, and results in disconnected vessel segments, and merging of nearby vessels. Neural signed distance functions (SDFs) offers to represent vascular geometry as continuous surface independent of the grid resolution, and uses various first- and second-order regularizing terms such as eikonal, curvatures, and Hessians to enforce smoothness, connectivity, and tubularity on the learned SDF. However, they do not resolve inter-slice ambiguity for vessels: mean curvature shrinks thin tubes, singular-Hessian penalties vanish on exact SDFs, and zero Gaussian curvature leads to planar sheets. To address these challenges, we introduce $HTP$, a scale-invariant Hessian prior that biases neural SDFs toward tubular geometry without penalizing small-vessels. Specifically, we formulate tubular energy as a ratio of Gaussian and squared mean curvature of the vessel surface, and spatially modulate it within unobserved regions to promote tubularity while preventing flat sheets and floaters or islands. We evaluate $HTP$ for sparse reconstruction across diverse anatomies spanning cerebral vessels, airways, and brain aneurysms. Our method consistently outperforms existing regularizers on Dice, and clDice, while remaining within 0.5\% Dice of dense reconstruction. Moreover, we demonstrate the utility of our sparsely reconstructed vessels by using it to train a latent diffusion model conditioned on vessel-attributes, such as radius, and length, enabling realistic, and controllable synthesis of 3D vasculatures. The code is available at: https://github.com/sinAshish/Hessian_Vessel_Priors.
-
-</details>
-
-#### 2026-11-28 - Bootstrap Once, Then Update Conservatively: Simplifying State-based Online 3D Reconstruction
-
-**Authors:** Lei Zhou, Haoyu Wu, Akshat Dave, Dimitris Samaras
-**Links:** [abs](https://arxiv.org/abs/2611.39108) - [pdf](https://arxiv.org/pdf/2611.39108)
-**Primary category:** 3D Reconstruction & Multi-view Geometry
-**Secondary categories:** None
-**Matched keywords:** 3D reconstruction
-
-<details>
-<summary>AI 简析</summary>
-
-### Metadata
-- 标题：Bootstrap Once, Then Update Conservatively: Simplifying State-based Online 3D Reconstruction
-- 作者：Lei Zhou, Haoyu Wu, Akshat Dave, Dimitris Samaras
-- 出版日期：2026-11-28T21:23:03Z
-- 分类：3D Reconstruction & Multi-view Geometry
-- 链接：https://arxiv.org/abs/2611.39108
-
-### 一句话总结
-论文提出 BootCon：先以全权重完成首次更新，以初始化场景条件记忆，再对后续每次更新使用固定的小权重；它表明无需自适应调制，也能有效进行基于状态的在线三维重建。
-
-### 研究问题
-论文关注基于状态的在线三维重建中“更新权重如何设定”的问题。已有方法在测试时将更新权重自适应地调整为与当前观察和状态相关，但同时做了两件事：降低平均更新权重，并让该权重随帧或记忆组件变化。论文追问：这种自适应调制到底带来了多少帮助。
-
-### 核心思路/方法
-BootCon 采用两步策略：第一次更新使用完整权重，用于初始化场景条件记忆；之后每次更新使用一个小的、恒定的权重。论文发现，将该恒定权重校准为各先前自适应方法更新权重的均值时，效果几乎可以匹配这些方法的改进。进一步地，论文提出一个简单启发式，直接将更新权重设为“训练上下文长度与推理上下文长度之比”。在此设置下，BootCon 在各项任务的主指标上均优于自适应方法。
-
-### 主要贡献
-- 提出 BootCon，将在线三维重建中的状态更新简化为“首次全量更新 + 后续固定小权重更新”。
-- 通过将恒定权重校准到先前自适应方法的平均更新权重，表明自适应调制带来的主要收益可能来自平均更新权重的降低，而非逐帧或逐组件的自适应变化。
-- 提出一个简单启发式，即用训练上下文长度与推理上下文长度之比来直接设定更新权重。
-- 摘要声称，在该设置下 BootCon 在所有任务的主指标上均优于自适应方法，且不依赖自适应调制。
-
-### 局限性
-- 摘要未提供足够信息来说明实验数据集、评价指标的具体定义和对比方法细节。
-- 摘要未提供足够信息来说明该启发式在不同上下文长度比例下的稳健性。
-- 摘要未提供足够信息来说明“所有任务”的具体范围及统计显著性。
-- 摘要未提供足够信息来说明方法对首次更新质量、记忆容量或领域偏移的敏感性。
-
-### 阅读优先级
-中。理由：论文针对在线三维重建中的状态更新权重提出简化方案，并给出“无需自适应调制”的实证结论；如果读者关注基于状态或记忆的在线三维重建、测试时更新策略以及方法简化，该文具有参考价值。但摘要未展开实验设置与细节，需阅读全文后才能判断其泛化性与实际收益。
-
-</details>
-
-<details>
-<summary>Abstract</summary>
-
-State-based Online 3D reconstruction maintains a persistent memory that integrates multi-view information from past observations to support predictions for the current frame. Vanilla pretrained backbones apply their predicted state updates using a full weight. Recent methods improve performance by adapting the update weight to the current observation and state at test time. However, they make two changes at once: they reduce the average update weight and vary that weight across frames or memory components. Thus, we ask: how much does this adaptive modulation help? To answer this question, we introduce Bootstrap Once, Then Update Conservatively (BootCon). BootCon commits the first update in full to initialize a scene-conditioned memory, then applies a small, constant weight to every subsequent update. We find that calibrating this constant weight to the mean of each prior adaptive method's update weight, almost matches its improvement. We then propose a simple heuristic that directly sets the update weight to the ratio of the training context length to the inference context length. In this setting, BootCon outperforms the adaptive methods on all tasks per primary metrics, establishing it as an effective practical approach for online 3D reconstruction, without any adaptive modulation.
 
 </details>
 
