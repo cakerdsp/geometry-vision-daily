@@ -11,12 +11,12 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 
 ### 数据概况
 
-- 当前滚动窗口论文数：101
+- 当前滚动窗口论文数：94
 - 分类分布：
-  - Neural Scene Representations & Rendering: 33
-  - Embodied / Robotics / AR Applications: 28
-  - 3D Reconstruction & Multi-view Geometry: 21
-  - Geometry Foundation Models: 12
+  - Neural Scene Representations & Rendering: 31
+  - Embodied / Robotics / AR Applications: 25
+  - 3D Reconstruction & Multi-view Geometry: 20
+  - Geometry Foundation Models: 11
   - Dynamic / 4D Reconstruction: 7
 - 当前兴趣方向：未指定
 - 当前显式任务：未指定
@@ -25,39 +25,47 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 
 #### 今日主要趋势
 
-1. **“证据/可靠性”取代“约束强度”成为优化建模的核心关切。** 今天多篇工作不再简单追求更强的几何约束或更高的拟合精度，而是追问“每条监督信号到底值不值得信”。CR-GS SLAM 用 cluster-robust sandwich 估计器修正信息矩阵，指出 Hessian 只反映约束强度而非可靠性；EGSplat 把稀疏视角 3DGS 的失败模式明确重述为“证据分配”问题，用 Angular Support Score 差异化更新与致密化规则；CoReSplat 用角度覆盖采样在固定查询预算下改善图像空间覆盖。三者共同反映：稀疏/退化/大视角变化场景下的核心矛盾已从“加先验”转向“按证据强弱做非均匀分配”。
+1. **前馈化和实时化正在重塑三维视觉流程**：多个工作不再满足于“重建质量”，而是把“构建表示”本身作为优化对象。ML-2DGS 把 2D Gaussian 拟合从长程优化压缩为少量学习化 rollout，实现 512×512 下 71.72 FPS；SLAM3R-V2 在纯前馈单目稠密 SLAM 上补入 Global-to-Closure 模块以抑制长轨迹漂移；CoReSplat 与 EGSplat 则在前馈查询预算或稀疏视角条件下讨论“证据如何分配”。这反映出神经渲染与 SLAM 正在从“离线高质量”转向“在线可部署”。
 
-2. **前馈化与实时化继续侵蚀传统逐场景优化。** SLAM3R-V2 以纯前馈方式实现全局一致稠密 SLAM，引入 G2C 模块在重访时纠正漂移；ML-2DGS 用 learned optimizer 以两次 rollout 替代长程优化，512×512 下 30k Gaussians 达 13.94 ms；Feature-Mesh 以无需优化的 lifting 流程在“一分钟内”完成开放词汇 3D 语义网格重建，效率提升 50–290 倍。这条线表明：显式表示（Gaussian、mesh、TSDF）正被重新组织和加速，而非被纯隐式方法取代。
+2. **“证据/信息可靠性”取代“约束强度”成为几何优化的关键判据**：CR-GS SLAM 明确指出 Hessian 反映约束强度而非可靠性，并用 cluster-robust sandwich 估计器按图像分块修正信息矩阵；EGSplat 把稀疏视角 3DGS 的失败归因于“证据分配”，用 Angular Support Score 平衡光度更新与脚手架稳定；KeyLoc 则指出 Gaussian 地标在放置、描述子、覆盖三方面存在系统偏差，主张回到关键点地标。这类工作共同显示：几何优化的问题正从“加约束”转向“判断哪些约束可信”。
 
-3. **冻结大模型主干 + 轻量补齐缺失能力的范式在多个任务上复现。** Diffusion-Based View Synthesis Revisited 提出“保留冻结视频主干已做好的部分、只训练其缺失的相机控制”，并通过探针分析定位缺陷；KeyLoc 反向操作，放弃 Gaussian 地标而直接以关键点建地标，实质是拆除不必要的中介表示；TinkerCube 用 MoT-Experts 骨干加多视角几何通路，把空间理解、几何预测与可控生成放进共享上下文。共同套路是：先诊断冻结能力的边界，再只训练边界外的部分。
+3. **动态/4D 场景建模从“逐帧预测”转向“直接场建模 + 可控采样”**：StreamOcc 用结构化 4D Gaussian 直接表示预测区间，支持多时间戳并行采样，避免自回归累积误差；MDGS 用共享 Bézier 运动字典加稀疏路由替代昂贵 3D 标注，并以可学习时间节点重参数化把容量分配给高动态区间；GaussPilot 与 MinSu-WAM 则进一步质疑“精确重建/完美预测”的必要性——前者主张规划只需利用不完美未来预测，后者从理论上论证观测重建会放大动作流匹配方差。这是一条从“重建优先”向“任务充分性优先”迁移的路线。
 
-4. **真实世界数据与“不完美预测”的可用性成为训练与规划的共同主题。** RealRecon 用合成数据教师补全真实扫描、再让学生模型在补全场景上学习，绕开真实数据不完整无法直接做去噪目标的问题；GaussPilot 明确主张“完美未来预测既不现实也不必要”，转而训练对预测误差鲁棒的规划器；MinSu-WAM 更进一步，从理论上论证观测重建会引入外生互信息、放大动作流匹配方差，主张无解码器的最小充分世界-动作模型。这一组工作把“数据/预测不完美”从工程妥协上升为建模原则。
+4. **空间智能开始走向“推理—重建—渲染”一体化，并与语言模型深度耦合**：TinkerCube 用 MoT 骨干统一空间理解、目标视角几何预测与可控生成；UniCORN 把 4D 占据预测与 VLM 推理对齐到共享潜空间，并配套 DriveReason-4D 基准；Disentangling 3D Gestalt 工作则系统区分几何遮挡、遮挡区占用风险与预测不确定性。与此同时，PlanSimArt 用多模态 LLM 先做结构规划再解码几何，ESM-VLA 用事件关联空间记忆把“过去某次交互前的状态”转为可执行目标。语义与几何的双向供给已成为显式设计目标。
 
-5. **4D 占据与动态建模从“逐帧推演”转向“场表示 + 并行采样”。** StreamOcc 用结构化 4D Gaussian 基元直接建模预测区间，支持多时间戳独立并行采样，避免自回归累积误差；MDGS 用共享 Bézier 运动基元字典加路由网络做自监督运动分解，并引入可学习时间节点重参数化把建模能力分配给困难时间区间；UniCORN 则把 4D 占据预测与 VLM 推理统一到单一模型，并配套 DriveReason-4D 基准。趋势是从离散帧预测转向连续时空场，同时把语言推理接入几何预测。
+5. **真实数据训练与仿真可用资产成为生成式重建的落地瓶颈**：RealRecon 直面“真实扫描不完整、无法直接作为去噪训练目标”的问题，用合成教师补全真实扫描、再蒸馏给学生；PlanSimArt 则从单张部分视角生成可直接导出 URDF/MJCF 的铰接资产。两者分别从“数据侧”和“资产侧”回应同一个问题：生成式三维模型要进入机器人与仿真闭环，必须解决真实性与可仿真性。
 
 #### 技术路线观察
 
-- **几何基础模型**：TinkerCube 是唯一明确以 Geometry Foundation Models 为主分类的论文，走 MoT-Experts 多模态共享上下文路线，把几何作为语言专家可调用的显式证据。Feature-Mesh 则体现另一条更“工程化”的路线：不训练大几何模型，而是把 3D 基础模型先验注入 TSDF 经典框架，换取速度与可部署性。两条路线分别代表“统一大模型”与“基础模型作插件”。
+- **几何基础模型**：TinkerCube 代表“统一骨干 + 角色特定接口”的路线，试图在共享上下文中对齐 2D 外观、相机状态与跨视角结构；PlanSimArt 代表“LLM 做结构规划、解码器做几何”的解耦路线。两者都放弃端到端黑箱，转向显式中间表示（空间 token、结构计划）作为语义与几何的交换媒介。
 
-- **3D/4D 重建**：SLAM3R-V2 与 RealRecon 分别对应重建的两个痛点——前者解决前馈 SLAM 的全局一致性（G2C 回环细化），后者解决真实数据监督缺失（教师补全 + 学生重建）。二者都说明：纯前馈精度已足够好，瓶颈转移到全局一致性与训练数据来源。4D 方向上，StreamOcc 与 MDGS 共享“参数化运动/场基元 + 稀疏路由”的思路，区别在于前者服务占据预测、后者服务动态渲染。
+- **3D/4D 重建**：RealRecon 关注训练数据来源的真实性，SLAM3R-V2 关注长轨迹全局一致性，UniCORN/StreamOcc/MDGS 关注动态场景的时空表示。可以看到两条并行路线：一条是“前馈 + 回环/全局细化”（SLAM3R-V2），另一条是“直接 4D 场参数化”（StreamOcc、MDGS）。后者在输出时间戳灵活性上更有优势，但语义监督与计算成本仍需全文验证。
 
-- **神经场景表示**：今日最密集的类别，且内部明显分层。3DGS 相关（CR-GS SLAM、KeyLoc、CoReSplat、EGSplat、MDGS、StreamOcc）集中在跟踪鲁棒性、重定位、稀疏视角证据分配与动态扩展；2DGS（ML-2DGS）把 Gaussian 表示从三维场景拉回二维图像拟合，用学习优化器换实时性，是较少见的“降维”路线；INR 方向仅 ArtField 一篇，用单一规范场 + 语义责任头解决铰接物体表示碎片化问题，与 Gaussian 主流形成对照。值得注意：KeyLoc 明确质疑 Gaussian 中心作为地标的合理性（位置偏移、描述子判别性、覆盖不足），是今天对 Gaussian 表示本身最直接的反思。
+- **神经场景表示**：今日最集中的技术侧重点是 3DGS 的“条件自适应”。CoReSplat 调查询分配，EGSplat 调图元更新与致密化规则，MDGS 调运动基元路由，ML-2DGS 调优化轨迹，KeyLoc 则直接质疑 Gaussian 作为地标的合理性。整体趋势是从“统一规则”走向“按图元/按查询/按证据自适应”，但各方法的评价口径（PSNR、跟踪精度、AUROC、FPS）差异较大，横向可比性有限。
 
-- **机器人/AR 应用**：分化为三类。一是驾驶（UniCORN、StreamOcc、GaussPilot、MinSu-WAM、Disentangling 3D Gestalt），共同点是拥抱预测不完美、强调鲁棒性而非精度上限；二是操作与工具使用（ToolCraft），走运动基元分解 + 技能空间 + 由粗到细探索；三是轻量嵌入式系统（FIRA Urban Challenge 的混合视觉框架），坚持经典 CV + YOLOv8n + FSM，仅用机载 CPU，代表资源受限场景下“不追新表示”的实用主义路线。PlanSimArt 处于交叉位置，用 MLLM 做结构规划再解码几何，产出仿真可用铰接资产，把感知与仿真资产生产连起来。
-
-- **横向技术手法**：出现频率较高的具体工具包括——sandwich 估计器/信息矩阵修正（CR-GS SLAM）、角度覆盖与 Scene-Ray RoPE（CoReSplat）、Angular Support Score（EGSplat）、Bézier 运动字典 + 路由（MDGS）、4D Gaussian 基元场（StreamOcc）、双模拟度量 + 信息瓶颈（MinSu-WAM）。这些手法的共同取向是：用结构化、可解释的中间量（覆盖度、支撑度、运动基元、度量收缩）替代端到端黑箱，便于诊断与理论分析。
+- **机器人/AR 应用**：ESM-VLA 把历史状态 grounding 作为核心问题，用事件关联记忆 + 约束查询解析 + 几何编译器构成分层 VLA；Room-Mapping Robot 在低成本平台上比较 frontier、PPO 与 LLM agent 三种探索策略，报告 RL 在仿真与真实房间中快于 frontier、在真实房间中快于 LLM；FIRA 工作则展示经典视觉 + YOLOv8n + 有限状态机的轻量混合路线在嵌入式 CPU 上仍具竞争力。应用侧呈现出“学习方法与经典方法并存、按算力与任务约束选型”的务实倾向。
 
 #### 值得优先阅读的论文
 
-1. **MinSu-WAM（2612.05187）**：今天唯一给出定理级论证的论文（观测重建放大 CFM 动作速度方差），把“重建是否必要”从经验判断变成可检验命题，对世界-动作模型与驾驶规划都有方法论价值，且与 GaussPilot 形成“理论 vs 实践”的互补阅读。
+1. **Why Reconstruction Hurts Driving (MinSu-WAM)**：唯一给出理论论证（Theorem 1/2）的工作，直接挑战“世界模型必须重建观测”的默认假设，对世界-动作模型与端到端驾驶都有方法论影响，值得优先读全文验证证明条件与实验设置。
 
-2. **CR-GS SLAM（2612.06255）**：对 Hessian 可靠性的批评具有跨任务迁移性——任何用 Hessian/信息矩阵做不确定性加权的系统（SLAM、BA、传感器融合）都可能受益，且 cluster-robust 估计器在视觉中的引入较新，值得看全文中的分块设计与 innovation 检验细节。
+2. **RealRecon**：触及生成式三维重建的核心瓶颈——真实数据无法直接作为去噪目标。其“合成教师补全真实扫描、学生蒸馏”的流程具有较强的可迁移性，适合关注数据闭环的研究者。
 
-3. **Diffusion-Based View Synthesis Revisited（2612.06207）**：探针分析 + “只训练缺失部分”的范式在视频扩散 NVS 上落地，且声称统一稀疏视角与连续轨迹两类任务。其条件路由架构与相机控制保真度分析对后续所有基于冻结视频主干的 3D 任务都有参考价值。
+3. **CR-GS SLAM**：把鲁棒统计中的 cluster-robust sandwich 估计器引入 GS-SLAM 信息融合，问题诊断（Hessian 过度自信）清晰，方法动机与实现路径对应明确，是退化场景跟踪的代表性新路线。
 
-4. **EGSplat（2612.05541）与 CoReSplat（2612.05662）对照读**：两篇同日均处理稀疏/固定预算下的证据分配，但切入角度不同（优化规则自适应 vs 采样与注意力几何编码）。对照阅读可快速把握“证据分配”这一今天最集中的技术母题的不同实现层级。
+4. **TinkerCube**：在“推理—重建—渲染”一体化上设计最完整的一篇，三阶段训练与角色特定接口对空间智能系统设计有参考价值，且与 UniCORN 形成“通用空间智能 vs 驾驶专用”的对照。
 
-5. **StreamOcc（2612.052
+5. **ESM-VLA**：把“指代过去某一状态”这一被忽视的指令类型形式化为事件关联记忆 + 查询解析 + 几何编译，任务定义清晰、消融对比具体（40/40 对 16/40），对具身指令 grounding 方向有直接启发。
+
+#### 可能的研究机会
+
+- **“任务充分性”准则的系统化**：MinSu-WAM、GaussPilot 都在论证“不必精确重建”，但目前各自针对驾驶任务。可将“动作敏感双模拟度量”“潜空间模拟器代理”推广到操作、导航等任务，形成跨任务的最小充分表示评价框架。
+
+- **证据可靠性估计与不确定性传播的统一**：CR-GS SLAM 的分块鲁棒信息、EGSplat 的角度支撑分、Disentangling 工作的双头不确定性，本质上都在估计“这条约束/这个图元/这个预测有多可信”。可尝试统一的证据可靠性度量，并接入 VLA 的下游决策。
+
+- **真实数据与仿真资产的双向闭环**：RealRecon 解决“真实数据如何用于训练”，PlanSimArt 解决“如何生成可仿真资产”。二者可组合为“真实采集→补全→铰接化→仿真训练→真实部署”的闭环，尤其适合操作任务。
+
+- **事件/历史状态作为一等公民的场景表示**：ESM-VLA 的事件关联空间记忆目前服务于单臂仿真操作，但其“持久轨迹 + 空间版本 + 绑定保持”的结构可扩展到 4D 重建（如 StreamOcc 的场表示）与 SLAM 地图（记录交互前后版本），形成“可回溯场景记忆
 
 ### interests.md 指令分析
 
@@ -3802,6 +3810,47 @@ Visual localization should estimate both camera pose and its uncertainty to enab
 **Matched keywords:** manipulation, simulation
 
 <details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：ESM-VLA: Event-Linked Spatial Memory for Hierarchical Robot Manipulation in Simulation
+- 作者：Huan Liu, Yuxiao Li, Xueer Wang
+- 出版日期：2026-12-05T07:27:56Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：https://arxiv.org/abs/2612.08651
+
+### 一句话总结
+提出 ESM-VLA 分层视觉-语言-动作框架，用事件关联的空间记忆把“过去某次交互前后的物体状态”转化为可执行的操作目标，并在仿真中验证事件关联索引与绑定保持对目标落地的作用。
+
+### 研究问题
+机器人需要处理类似“把物体放回它第二次移动之前的位置”这类指令：必须识别特定的历史状态，并将其作为可执行目标。摘要指出，核心问题是显式历史目标 grounding，即在事件序列中定位指定空间版本并稳定保持其解释。
+
+### 核心思路/方法
+- 框架为分层视觉-语言-动作（VLA），将 event-linked spatial memory 与操作连接。
+- 记忆将持久物体轨迹与观察到的交互前后空间版本关联。
+- 通过 constrained query resolver 选择指定版本。
+- 通过 subtask binding 在新事件到达时保持该解释。
+- 通过 geometric compiler 将引用转换为绝对或平移相对的动作条件。
+- 在 object-identity-assisted single-arm simulation 中评估，区分脚本化执行与探索性学习策略研究。
+
+### 主要贡献
+- 提出事件关联空间记忆机制，用于历史目标定位。
+- 在事件特定恢复任务中，event-linked 变体达到 40/40 平面端点合规，而未索引快照变体为 16/40。
+- 在扰动产生新的匹配事件后，retained binding 达到 10/12 合规端点，而同一解析查询重新解析为 0/12。
+- 摘要结论支持在所测试仿真设置中进行显式历史目标 grounding。
+
+### 局限性
+- 评估限于 object-identity-assisted single-arm simulation；摘要未提供更多真实机器人或复杂场景信息。
+- 可靠的学习执行仍是开放组件；探索性学习策略研究的具体细节摘要未提供足够信息。
+- 摘要未提供基线细节、统计显著性、训练配置、泛化测试范围等信息。
+- 摘要未提供几何编译器的具体形式、记忆容量与事件表示细节。
+
+### 阅读优先级
+中。理由：该工作针对“历史事件指代”这一具体机器人操作问题，给出了明确的事件关联记忆与绑定机制，并报告了有区分度的仿真结果；但摘要显示评估仍局限于特定仿真设定，可靠学习执行尚未解决，适合关注 VLA、空间记忆与指令 grounding 的读者按需精读。
+
+</details>
+
+<details>
 <summary>Abstract</summary>
 
 Instructions such as "return the object to where it was before its second move" require a robot to identify a particular past state and make it an executable target. We present ESM-VLA, a hierarchical vision-language-action framework that connects event-linked spatial memory to manipulation. Its memory associates persistent object tracks with spatial versions before and after observed interactions. A constrained query resolver selects the designated version, a subtask binding preserves its interpretation as new events arrive, and a geometric compiler converts the reference into absolute or translation-relative action conditions. We evaluate this mechanism in object-identity-assisted single-arm simulation, separating scripted execution from an exploratory learned-policy study. On event-specific restoration, the event-linked variant achieves planar endpoint compliance in 40/40 trials, compared with 16/40 for an unindexed-snapshot variant. After a perturbation creates a new matching event, retained binding achieves 10/12 compliant endpoints, compared with 0/12 for re-resolution of the same parsed query. These results support explicit historical target grounding within the tested simulation setting; reliable learned execution remains an open component.
@@ -3815,6 +3864,49 @@ Instructions such as "return the object to where it was before its second move" 
 **Primary category:** Embodied / Robotics / AR Applications
 **Secondary categories:** None
 **Matched keywords:** mapping, simulation
+
+<details>
+<summary>AI 简析</summary>
+
+### Metadata
+- 标题：Room-Mapping Robot: Comparing Frontier, RL and LLM Exploration
+- 作者：Yan-Ru Ju
+- 出版日期：2026-12-05T05:11:07Z
+- 分类：Embodied / Robotics / AR Applications
+- 链接：摘要页 https://arxiv.org/abs/2612.08579 ；PDF https://arxiv.org/pdf/2612.08579 ；代码 https://github.com/SodiumJu/room-mapping-robot
+
+### 一句话总结
+作者构建了一台用 2D LiDAR 自主探索房间、建图并测量 VOC 空气质量的低成本机器人小车，并在该系统上比较了 frontier 基线、基于 PPO 在自建模拟器中训练的 RL 规划器以及 LLM agent 三种探索决策方式。
+
+### 研究问题
+如何在低成本机器人平台上实现房间自主探索与建图，并顺带采集地图各点的空气质量（VOC）数据；同时，在“下一步去哪里探索”这一决策环节上，frontier 基线、RL 规划器与 LLM agent 三种方案谁探索得更快。摘要仅给出速度维度的比较结论，其他维度的评价问题摘要未提供足够信息。
+
+### 核心思路/方法
+- 硬件与任务：低成本机器人小车，用 2D LiDAR 进行房间自主探索与建图，并在地图各处测量 VOC 空气质量。
+- 三种探索决策方案：
+  1. frontier 基线；
+  2. 强化学习规划器，使用 PPO 在作者自建的模拟器中训练；
+  3. 大语言模型（LLM）agent。
+- 对比设置：在仿真与真实房间中比较探索速度。
+
+### 主要贡献
+- 搭建了一个集自主探索、2D LiDAR 建图与 VOC 空气质量采样于一体的低成本机器人系统。
+- 在同一系统上对 frontier、RL（PPO，自建模拟器训练）与 LLM agent 三类探索策略进行对比。
+- 报告的主要结果：RL 规划器在仿真和真实房间中均比 frontier 基线探索更快，在真实房间中也比 LLM agent 更快。
+- 公开代码（GitHub 链接见摘要）。
+
+### 局限性
+- 摘要未提供足够信息说明实验规模、房间数量、重复次数与统计显著性。
+- 摘要未提供足够信息说明除“探索速度”外的评价指标（如建图完整度、地图精度、VOC 测量覆盖度与准确性、能耗、安全性）。
+- 摘要未提供足够信息说明 LLM agent 的具体设计、所用模型与提示方式，也未说明 RL 规划器的状态/动作空间与训练规模。
+- 摘要未提供足够信息说明仿真与真实环境之间的差距（sim-to-real）处理方式及失败案例分析。
+- 摘要未提供足够信息说明硬件成本、计算平台与实时性约束。
+- “RL 快于 LLM agent”的结论仅在真实房间中报告，仿真中二者的对比结果摘要未提供足够信息。
+
+### 阅读优先级
+中。理由：该工作将具身探索策略对比（frontier / RL / LLM）与空气质量采样结合在一个低成本真实机器人系统上，并公开代码，对关注机器人探索与 LLM 作为决策 agent 的读者有参考价值；但摘要仅给出探索速度这一维度的结论，缺少实验规模、评价维度与 LLM agent 设计细节，需阅读全文才能判断结论的稳健性与可复现性。
+
+</details>
 
 <details>
 <summary>Abstract</summary>

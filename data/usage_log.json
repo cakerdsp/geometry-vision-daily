@@ -23956,5 +23956,38 @@
     "total_tokens": 14873,
     "estimated_cost_usd": 0.00233422,
     "estimated_cost_cny": 0.016806
+  },
+  {
+    "timestamp": "2026-12-08T03:23:42Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.08651",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 505,
+    "completion_tokens": 589,
+    "total_tokens": 1094,
+    "estimated_cost_usd": 0.00023562,
+    "estimated_cost_cny": 0.001696
+  },
+  {
+    "timestamp": "2026-12-08T03:23:47Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.08579",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 414,
+    "completion_tokens": 738,
+    "total_tokens": 1152,
+    "estimated_cost_usd": 0.0002646,
+    "estimated_cost_cny": 0.001905
+  },
+  {
+    "timestamp": "2026-12-08T03:24:00Z",
+    "task": "daily_trend_report",
+    "arxiv_id": null,
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 13024,
+    "completion_tokens": 1800,
+    "total_tokens": 14824,
+    "estimated_cost_usd": 0.00232736,
+    "estimated_cost_cny": 0.016757
   }
 ]
