@@ -1,5 +1,71 @@
 [
   {
+    "arxiv_id": "2612.08651",
+    "version": "v1",
+    "title": "ESM-VLA: Event-Linked Spatial Memory for Hierarchical Robot Manipulation in Simulation",
+    "authors": [
+      "Huan Liu",
+      "Yuxiao Li",
+      "Xueer Wang"
+    ],
+    "abstract": "Instructions such as \"return the object to where it was before its second move\" require a robot to identify a particular past state and make it an executable target. We present ESM-VLA, a hierarchical vision-language-action framework that connects event-linked spatial memory to manipulation. Its memory associates persistent object tracks with spatial versions before and after observed interactions. A constrained query resolver selects the designated version, a subtask binding preserves its interpretation as new events arrive, and a geometric compiler converts the reference into absolute or translation-relative action conditions. We evaluate this mechanism in object-identity-assisted single-arm simulation, separating scripted execution from an exploratory learned-policy study. On event-specific restoration, the event-linked variant achieves planar endpoint compliance in 40/40 trials, compared with 16/40 for an unindexed-snapshot variant. After a perturbation creates a new matching event, retained binding achieves 10/12 compliant endpoints, compared with 0/12 for re-resolution of the same parsed query. These results support explicit historical target grounding within the tested simulation setting; reliable learned execution remains an open component.",
+    "published": "2026-12-05T07:27:56Z",
+    "updated": "2026-12-05T07:27:56Z",
+    "primary_arxiv_category": "cs.RO",
+    "arxiv_categories": [
+      "cs.RO"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "manipulation",
+      "simulation"
+    ],
+    "classification_score": 6,
+    "classification_reasons": [
+      "Matched title keyword: manipulation",
+      "Matched abstract keyword: manipulation",
+      "Matched title keyword: simulation",
+      "Matched abstract keyword: simulation"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.08651",
+    "pdf_url": "https://arxiv.org/pdf/2612.08651",
+    "first_seen": "2026-12-07T21:58:38-05:00",
+    "last_seen": "2026-12-07T21:58:38-05:00"
+  },
+  {
+    "arxiv_id": "2612.08579",
+    "version": "v1",
+    "title": "Room-Mapping Robot: Comparing Frontier, RL and LLM Exploration",
+    "authors": [
+      "Yan-Ru Ju"
+    ],
+    "abstract": "I build a low-cost robot car that explores a room by itself, maps it with a 2D LiDAR, and measures the air quality (volatile organic compounds, VOC) at points across the map. On this system, I compare three ways of choosing where to explore: a frontier baseline, a reinforcement learning (RL) planner trained with Proximal Policy Optimization (PPO) in my own simulator, and a large language model (LLM) agent. The RL planner explores faster than the frontier baseline both in simulation and in a real room, and also faster than the LLM agent in the real room. Code is available at https://github.com/SodiumJu/room-mapping-robot.",
+    "published": "2026-12-05T05:11:07Z",
+    "updated": "2026-12-05T05:11:07Z",
+    "primary_arxiv_category": "cs.RO",
+    "arxiv_categories": [
+      "cs.RO"
+    ],
+    "primary_category": "Embodied / Robotics / AR Applications",
+    "secondary_categories": [],
+    "matched_keywords": [
+      "mapping",
+      "simulation"
+    ],
+    "classification_score": 4,
+    "classification_reasons": [
+      "Rescued from exclusion by geometry keywords: mapping",
+      "Matched title keyword: mapping",
+      "Matched abstract keyword: mapping",
+      "Matched abstract keyword: simulation"
+    ],
+    "abstract_url": "https://arxiv.org/abs/2612.08579",
+    "pdf_url": "https://arxiv.org/pdf/2612.08579",
+    "first_seen": "2026-12-07T21:58:38-05:00",
+    "last_seen": "2026-12-07T21:58:38-05:00"
+  },
+  {
     "arxiv_id": "2612.06255",
     "version": "v1",
     "title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
@@ -3661,371 +3727,6 @@
     ],
     "abstract_url": "https://arxiv.org/abs/2612.01057",
     "pdf_url": "https://arxiv.org/pdf/2612.01057",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2612.00730",
-    "version": "v1",
-    "title": "Metric Depth Extrapolation Beyond Sensing Range via Boundary-Referenced Geometric Transport",
-    "authors": [
-      "Mia Zhang"
-    ],
-    "abstract": "Mobile active depth sensors return no measurements beyond a maximum range of about 5 m. Unlike sparse depth completion, where observations are spread over the scene, range truncation confines all measurements to the near field and leaves contiguous far-field surfaces unobserved, constrained only by $z \\geq R$. On this task, eight of nine representative completion and prior-alignment baselines systematically underestimate far-field depth. We formulate range-limited depth recovery in boundary-referenced coordinates whose origin is the sensing cutoff for both metric depth and monocular structure. Global scale is calibrated without regressing near-field depth: the share of sensor cells that return a measurement fixes the quantile of monocular structure that sits at the boundary. A spatially aligned transformer then transports near-field ratios and planes beyond the range in inverse depth. Because coordinates and operators are invariant to joint scaling of scene and range, the model is trained on small rooms only. On seven multi-room buildings at a 5 m cutoff and four sensor resolutions, it reaches 0.062 out-of-range AbsRel at 640x480, 47.2% below the strongest baseline (0.118), with a pooled signed relative error of +0.011, and is the most accurate method at every resolution.",
-    "published": "2026-12-01T02:09:43Z",
-    "updated": "2026-12-01T02:09:43Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV",
-      "cs.RO"
-    ],
-    "primary_category": "Geometry Foundation Models",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "metric depth"
-    ],
-    "classification_score": 6,
-    "classification_reasons": [
-      "Matched title phrase: metric depth",
-      "Matched abstract phrase: metric depth"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.00730",
-    "pdf_url": "https://arxiv.org/pdf/2612.00730",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2612.00468",
-    "version": "v1",
-    "title": "$HTP$: Hessian Tube Priors on Neural SDFs for Sparse Vessel Reconstruction",
-    "authors": [
-      "Ashish Sinha",
-      "Ghassan Hamarneh"
-    ],
-    "abstract": "Accurately reconstructing a vessel from sparse annotations is an ill-posed problem and often fails to model thin, highly-branched anatomies due to discrete resolutions, and results in disconnected vessel segments, and merging of nearby vessels. Neural signed distance functions (SDFs) offers to represent vascular geometry as continuous surface independent of the grid resolution, and uses various first- and second-order regularizing terms such as eikonal, curvatures, and Hessians to enforce smoothness, connectivity, and tubularity on the learned SDF. However, they do not resolve inter-slice ambiguity for vessels: mean curvature shrinks thin tubes, singular-Hessian penalties vanish on exact SDFs, and zero Gaussian curvature leads to planar sheets. To address these challenges, we introduce $HTP$, a scale-invariant Hessian prior that biases neural SDFs toward tubular geometry without penalizing small-vessels. Specifically, we formulate tubular energy as a ratio of Gaussian and squared mean curvature of the vessel surface, and spatially modulate it within unobserved regions to promote tubularity while preventing flat sheets and floaters or islands. We evaluate $HTP$ for sparse reconstruction across diverse anatomies spanning cerebral vessels, airways, and brain aneurysms. Our method consistently outperforms existing regularizers on Dice, and clDice, while remaining within 0.5\\% Dice of dense reconstruction. Moreover, we demonstrate the utility of our sparsely reconstructed vessels by using it to train a latent diffusion model conditioned on vessel-attributes, such as radius, and length, enabling realistic, and controllable synthesis of 3D vasculatures. The code is available at: https://github.com/sinAshish/Hessian_Vessel_Priors.",
-    "published": "2026-11-30T22:26:46Z",
-    "updated": "2026-11-30T22:26:46Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV",
-      "cs.GR"
-    ],
-    "primary_category": "3D Reconstruction & Multi-view Geometry",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "dense reconstruction",
-      "sparse reconstruction"
-    ],
-    "classification_score": 4,
-    "classification_reasons": [
-      "Rescued from exclusion by geometry keywords: reconstruction, geometry",
-      "Matched abstract phrase: dense reconstruction",
-      "Matched abstract phrase: sparse reconstruction"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.00468",
-    "pdf_url": "https://arxiv.org/pdf/2612.00468",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2611.41903",
-    "version": "v1",
-    "title": "LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control",
-    "authors": [
-      "Shu Han",
-      "Bohan Li",
-      "Shuaiwei Wang",
-      "Gen Li",
-      "Hangyu Li",
-      "Yu Dong",
-      "Ji Wu",
-      "Hao Zhao",
-      "Xiaopeng Li"
-    ],
-    "abstract": "Anticipating how actions and cameras reshape the observed world is central to embodied intelligence. Joint embodied 4D world models achieve this by predicting future appearance and 3D geometry, serving as learned simulators for policy training and data generation. Video diffusion Transformers have become the mainstream backbone for such models, but face two challenges in robotics. First, joint appearance-geometry generation increases both parameters and latency with depth, making deployment on robots costly. Second, generalized camera-action control remains challenging, as actions and cameras are heterogeneous modalities lacking unified alignment. We present LoopCA, a looped dual-stream diffusion Transformer for efficient and accurate 4D world modeling under generalized camera-action control. LoopCA jointly generates RGB videos and pointmaps through dual streams that share a backbone, using stop-gradient laterals to pass RGB context to geometry. A looped core with logical-depth-specific conditioning and multi-exit supervision reduces backbone parameters and enables adjustable inference depth for lower latency. We render camera parameters and robot motion onto a shared pixel grid as per-pixel Plücker ray fields and Rendering-Aligned Action Fields (RAAFs), aligning camera and action conditions. On a camera-diverse RoboTwin benchmark, LoopCA achieves 27.91 dB PSNR and 3.67 cm 3D point error while reducing parameters by 35.7% relative to the non-looped baseline. Furthermore, two-loop inference reduces latency by 25.7% with only a 0.15 dB PSNR drop, and augmenting policies with LoopCA-generated views raises manipulation success by 61.8 percentage points. These results establish LoopCA as an efficient, accurate, and controllable 4D world model for robotics.",
-    "published": "2026-11-30T18:59:29Z",
-    "updated": "2026-11-30T18:59:29Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV",
-      "cs.RO"
-    ],
-    "primary_category": "Embodied / Robotics / AR Applications",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "rendering",
-      "robotics",
-      "manipulation",
-      "world model",
-      "world modeling"
-    ],
-    "classification_score": 10,
-    "classification_reasons": [
-      "Matched abstract keyword: robotics",
-      "Matched abstract keyword: manipulation",
-      "Matched abstract phrase: world model",
-      "Matched title phrase: world modeling",
-      "Matched abstract phrase: world modeling"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2611.41903",
-    "pdf_url": "https://arxiv.org/pdf/2611.41903",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2611.41893",
-    "version": "v1",
-    "title": "FlowSplat: Global Gaussian Allocation for Sparse-View Reconstruction Using Normalizing Flows",
-    "authors": [
-      "Guy Levy",
-      "Dana Cohen-Bar",
-      "Dor Verbin",
-      "Or Patashnik",
-      "Daniel Cohen-Or"
-    ],
-    "abstract": "Gaussian Splatting has become a widely adopted 3D scene representation, combining high visual fidelity with fast rendering. Although the local appearance of primitives is relatively straightforward to optimize, allocating a finite set of primitives across an entire scene is a challenging global optimization problem. Per-scene optimization techniques typically address this through heuristics for initialization, densification, and pruning. In feed-forward reconstruction, where these heuristics are difficult to apply, primitive allocation often relies on pixel-aligned prediction or decoders with learned queries that have fixed budgets. We introduce FlowSplat, a feed-forward scene reconstruction model that learns to predict a global primitive allocation by modeling a scene-conditioned continuous distribution over 3D space. We represent this distribution using normalizing flows, trained end-to-end from rendering losses without direct 3D supervision. By sampling primitive positions from a continuous distribution, FlowSplat decouples the primitive count from the model architecture, allowing a single model to operate across a wide range of inference-time sampling budgets. FlowSplat achieves state-of-the-art reconstruction quality with fewer primitives than prior methods, and further improves with larger primitive counts at inference time, without additional training.",
-    "published": "2026-11-30T18:55:21Z",
-    "updated": "2026-11-30T18:55:21Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV",
-      "cs.GR",
-      "cs.LG"
-    ],
-    "primary_category": "Neural Scene Representations & Rendering",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "feed-forward reconstruction",
-      "scene reconstruction",
-      "Gaussian Splatting",
-      "scene representation",
-      "rendering",
-      "splatting"
-    ],
-    "classification_score": 6,
-    "classification_reasons": [
-      "Matched abstract phrase: Gaussian Splatting",
-      "Matched abstract phrase: scene representation",
-      "Matched abstract keyword: rendering",
-      "Matched abstract keyword: splatting"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2611.41893",
-    "pdf_url": "https://arxiv.org/pdf/2611.41893",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2611.41797",
-    "version": "v1",
-    "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
-    "authors": [
-      "Siyuan Hu",
-      "Haiwen Diao",
-      "Kairui Hu",
-      "Weichen Fan",
-      "Ziwei Liu"
-    ],
-    "abstract": "Everyday world knowledge, coding, 2D grounding, and mathematics already give vision-language models (VLMs) the capabilities to model 3D physical scenes in code and infer 3D geometry from RGB images. We introduce RoMA, showing that VLMs can turn these native capabilities into both an agentic world model and an end-to-end robot policy. (i) VLM as agentic world model: a VLM coding agent synthesizes 5,000 executable simulation environments, each with an automatically verified success check, enabling RoMA-27B to train with zero external robot data or human demonstrations. (ii) VLM as robot policy: post-training Qwen3.8-27B inside these environments activates closed-loop physical reasoning, combining native 2D grounding, calibrated math over numerical camera and robot inputs, and iterative feedback to plan primitive actions without external perception tools while preserving multimodal and mathematical reasoning on seven benchmarks. (iii) Zero-shot transfer: RoMA-27B transfers directly to unseen simulators, hardware setups, and the real world. Scaling the pool from 100 to 5,000 environments lifts LIBERO-Pro success from 11.07% to 56.07%, with Spatial reaching 70.8% and surpassing policies trained directly with RL on LIBERO. On RoboLab-120, RoMA-27B achieves the highest overall success at 39.3% and a 53.0 Score, outperforming both DROID-trained policies and Isaac Sim RL models. In the real world, it achieves 76.7% success across 30 trials on high-precision tasks including tight-clearance insertion, upright stacking, and multi-stage manipulation. These results show that VLMs can both model physical worlds and act zero-shot via environment scaling, offering a direct path toward universal robot policies.",
-    "published": "2026-11-30T18:21:28Z",
-    "updated": "2026-11-30T18:21:28Z",
-    "primary_arxiv_category": "cs.RO",
-    "arxiv_categories": [
-      "cs.RO",
-      "cs.CV"
-    ],
-    "primary_category": "Embodied / Robotics / AR Applications",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "manipulation",
-      "simulation",
-      "world model"
-    ],
-    "classification_score": 4,
-    "classification_reasons": [
-      "Rescued from exclusion by geometry keywords: geometry",
-      "Matched abstract keyword: manipulation",
-      "Matched abstract keyword: simulation",
-      "Matched abstract phrase: world model"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2611.41797",
-    "pdf_url": "https://arxiv.org/pdf/2611.41797",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2611.41771",
-    "version": "v1",
-    "title": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
-    "authors": [
-      "Matthias Heyrman",
-      "Marco Hutter"
-    ],
-    "abstract": "Model-free reinforcement learning for perceptive legged locomotion queries the simulator up to billions of times to calculate state transitions at every time step. A world model is a learned, differentiable transition function that requires fewer simulator steps to learn, and model-based reinforcement learning uses it to reduce collection time. Typically, such a model would also have to predict the environment that the robot walks on and the resulting perceptive inputs for the policy. However, the terrain is generated before training and is therefore already known in simulation. We present terrain-grounded imagination (TGI), in which the world model only learns how the robot responds to a pre-generated terrain, and rewards, terminations, and robot perception are computed from differentiable queries of the terrain geometry. New terrain or perception changes the query rather than what the world model learns. Policies are trained on 3D terrains that require contact-rich locomotion for climbing, and we demonstrate using 3D perception to pass under overhangs. A world model that predicts the contact force on every body of the robot also makes rewards on contact forces available in imagination, and cutting the gradient at terrain edges reduces falls. Compared to training in simulation with proximal policy optimization (PPO), TGI policies match or exceed its success rate, with more falls for the humanoid. Training for the same number of iterations takes 6.1x less time for humanoid locomotion on 2.5D terrain and 4.9x less time for contact-rich quadruped locomotion, for which PPO uses default settings.",
-    "published": "2026-11-30T18:09:18Z",
-    "updated": "2026-11-30T18:09:18Z",
-    "primary_arxiv_category": "cs.RO",
-    "arxiv_categories": [
-      "cs.RO",
-      "cs.LG"
-    ],
-    "primary_category": "Embodied / Robotics / AR Applications",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "robot perception",
-      "simulation",
-      "world model"
-    ],
-    "classification_score": 9,
-    "classification_reasons": [
-      "Matched abstract phrase: robot perception",
-      "Matched abstract keyword: simulation",
-      "Matched title phrase: world model",
-      "Matched abstract phrase: world model"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2611.41771",
-    "pdf_url": "https://arxiv.org/pdf/2611.41771",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2611.41729",
-    "version": "v2",
-    "title": "Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering",
-    "authors": [
-      "Hongjin Chen",
-      "Liangwei Qin",
-      "Shaojie Ren",
-      "Weicheng Feng",
-      "Jingwen Sun",
-      "Zezhi Liu",
-      "Liang Xu",
-      "Tonghua Su",
-      "Chen Gao",
-      "Yong Li",
-      "Zhibo Chen"
-    ],
-    "abstract": "Embodied navigation requires spatial reasoning to reach semantic goals, motivating world models that simulate future observations for planning. Yet current video world models often couple spatial state with visual appearance in pixel or latent rollouts, where mode collapse and limited cross-domain generalization remain persistent challenges. We introduce Navigation Code World Model (NavCWM), a training-free framework that decouples semantic path planning from visual rendering through executable 3D scene code. Given historical egocentric observations and a language instruction, its code front end synthesizes and visually refines a scene program against observed views before planning a collision-free path toward the instructed target. This code front end drives two interchangeable back ends: frozen video generators guided by structural proxies and 3D Gaussian Splatting for direct novel-view synthesis. In benchmark evaluation on Target-Bench, NavCWM lifts a frozen video renderer from 0.277 to 0.503 in weighted overall score, achieving state-of-the-art training-free performance and surpassing the fine-tuned reference. The same scene code and proxies also transfer zero-shot to two additional frozen video renderers with comparable results. Proxy ablations trace these gains to complete untextured 3D geometry rather than sparse landmarks, single-plane motion, or colored meshes. In real-world indoor and outdoor scenes, pairing executable spatial memory with Gaussian splatting outperforms episodic memory in long-horizon planning and enables instruction-driven data generation. To our knowledge, NavCWM is the first code world model for navigation, pointing toward interpretable, verifiable, and renderer-agnostic world representations for mobile robots.",
-    "published": "2026-11-30T17:44:56Z",
-    "updated": "2026-12-01T18:37:53Z",
-    "primary_arxiv_category": "cs.RO",
-    "arxiv_categories": [
-      "cs.RO",
-      "cs.AI",
-      "cs.CV"
-    ],
-    "primary_category": "Neural Scene Representations & Rendering",
-    "secondary_categories": [
-      "Embodied / Robotics / AR Applications"
-    ],
-    "matched_keywords": [
-      "Gaussian Splatting",
-      "3D Gaussian Splatting",
-      "novel view synthesis",
-      "view synthesis",
-      "rendering",
-      "splatting",
-      "world model"
-    ],
-    "classification_score": 12,
-    "classification_reasons": [
-      "Matched abstract phrase: Gaussian Splatting",
-      "Matched abstract phrase: 3D Gaussian Splatting",
-      "Matched abstract phrase: novel view synthesis",
-      "Matched abstract phrase: view synthesis",
-      "Matched title keyword: rendering",
-      "Matched abstract keyword: rendering",
-      "Matched abstract keyword: splatting",
-      "Matched title phrase: world model",
-      "Matched abstract phrase: world model"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2611.41729",
-    "pdf_url": "https://arxiv.org/pdf/2611.41729",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2611.41697",
-    "version": "v1",
-    "title": "WB-RSI: Recursive Self-Improvement for Humanoid Whole-Body Manipulation through World-Model Planning and Active Perception",
-    "authors": [
-      "Yutian Zhang",
-      "Siyuan Ma",
-      "Runhan Huang",
-      "Hanyu Zhu",
-      "Yudong Gao",
-      "Boshi Zhang",
-      "Fenghua Zhang",
-      "Yuhang Ming",
-      "Haozhen Chi",
-      "Dibo Hou",
-      "Xiaojin Huang",
-      "Qiaojun Yu"
-    ],
-    "abstract": "Humanoid robots deployed for whole-body manipulation should improve from their own experience rather than wait for offline retraining. Achieving such recursive self-improvement (RSI) on humanoids requires accumulating and reusing verified experience across deployments, anticipating the physical consequences of whole-body actions before committing to them, and actively acquiring missing observations before contact. We present \\textbf{WB-RSI}, an agentic self-evolving framework for humanoid loco-manipulation built around an evolving agentic harness that unifies experience memory, reusable skills, world-model planning, and active perception. During execution, an agentic orchestrator schedules skill reuse, predictive planning, active observation, and failure recovery over a shared whole-body command interface; between deployment rounds, verified successes, recoveries, and failure guards consolidate into memory and skills without updating model weights. World-model planning forecasts visual outcomes to select effective actions locally and offload routine foundation-model queries, while active perception coordinates body motions to bring initially unseen targets into view and verify task geometry before acting. In simulation, WB-RSI continually improves across deployment rounds, substantially boosting task completion while cutting foundation-model calls and token costs. On a physical Unitree G1 humanoid, WB-RSI achieves 90\\% mean success across five whole-body loco-manipulation tasks, outperforming leading VLA, WAM, and agentic baselines.",
-    "published": "2026-11-30T17:32:10Z",
-    "updated": "2026-11-30T17:32:10Z",
-    "primary_arxiv_category": "cs.RO",
-    "arxiv_categories": [
-      "cs.RO"
-    ],
-    "primary_category": "Embodied / Robotics / AR Applications",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "manipulation",
-      "simulation",
-      "world model"
-    ],
-    "classification_score": 10,
-    "classification_reasons": [
-      "Matched title keyword: manipulation",
-      "Matched abstract keyword: manipulation",
-      "Matched abstract keyword: simulation",
-      "Matched title phrase: world model",
-      "Matched abstract phrase: world model"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2611.41697",
-    "pdf_url": "https://arxiv.org/pdf/2611.41697",
-    "first_seen": "2026-12-03T10:51:31-05:00",
-    "last_seen": "2026-12-03T10:51:31-05:00"
-  },
-  {
-    "arxiv_id": "2611.41502",
-    "version": "v1",
-    "title": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning",
-    "authors": [
-      "Tianyuan Dai",
-      "Kevin Lin",
-      "Yunfan Jiang",
-      "Minghuan Liu",
-      "Junhong Xu",
-      "Justin Tran",
-      "Benjamin Nguyen",
-      "Yingrui Huang",
-      "Linxi \"Jim\" Fan",
-      "Ajay Mandlekar",
-      "Yuke Zhu"
-    ],
-    "abstract": "Simulation offers a scalable source of robot training data, but constructing diverse, physically plausible assets and generating demonstrations across their different geometries remain two major bottlenecks. We introduce SimScale, an agentic synthetic data generation framework for policy generalization across diverse object geometries. Given a short description of an object category, SimScale searches diverse internet images and distills their shared structures and geometric variations into a category-level procedural generator. The generator is iteratively revised until it passes independent reviews for category coverage and geometric validity, yielding diverse, physically plausible, and simulation-ready assets. Given one human demonstration in simulation, SimScale adapts it across the diverse geometric variations, scaling it into thousands of trajectories across geometries and poses. RGB visuomotor policies trained on this data transfer zero-shot to diverse real-world objects. Across more than 5,000 real-robot trials spanning three bimanual manipulation tasks and two policy architectures, SimScale outperforms policies trained on real-world demonstrations and on simulation data from existing asset libraries, real-to-sim methods, and agentic asset generation methods, by approximately 30% on average over the strongest baseline. Scaling SimScale data steadily improves real-world policy performance to more than 96% in all three tasks without any real-world data, from 10 to 160 assets and from 1,000 to 16,000 trajectories per task, totaling over 300 hours of data automatically generated from one human demonstration per task. Additional results are at simscale-agentic.github.io.",
-    "published": "2026-11-30T16:07:31Z",
-    "updated": "2026-11-30T16:07:31Z",
-    "primary_arxiv_category": "cs.RO",
-    "arxiv_categories": [
-      "cs.RO"
-    ],
-    "primary_category": "Embodied / Robotics / AR Applications",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "manipulation",
-      "simulation"
-    ],
-    "classification_score": 4,
-    "classification_reasons": [
-      "Matched abstract keyword: manipulation",
-      "Matched title keyword: simulation",
-      "Matched abstract keyword: simulation"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2611.41502",
-    "pdf_url": "https://arxiv.org/pdf/2611.41502",
     "first_seen": "2026-12-03T10:51:31-05:00",
     "last_seen": "2026-12-03T10:51:31-05:00"
   }
