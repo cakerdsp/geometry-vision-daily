@@ -84,7 +84,7 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 <!-- DAILY_REPORT_END -->
 
 **Last updated:** 2026-12-11T01:35:17-05:00
-**Total number of papers:** 113
+**Total number of papers:** 112
 **Number of papers added in the latest update:** 31
 **Categories tracked:** cs.CV, cs.GR, cs.RO, eess.IV
 
@@ -6154,64 +6154,6 @@ Most manipulation skills are judged by where objects end up. Some are judged by 
 <summary>Abstract</summary>
 
 Instructions such as "return the object to where it was before its second move" require a robot to identify a particular past state and make it an executable target. We present ESM-VLA, a hierarchical vision-language-action framework that connects event-linked spatial memory to manipulation. Its memory associates persistent object tracks with spatial versions before and after observed interactions. A constrained query resolver selects the designated version, a subtask binding preserves its interpretation as new events arrive, and a geometric compiler converts the reference into absolute or translation-relative action conditions. We evaluate this mechanism in object-identity-assisted single-arm simulation, separating scripted execution from an exploratory learned-policy study. On event-specific restoration, the event-linked variant achieves planar endpoint compliance in 40/40 trials, compared with 16/40 for an unindexed-snapshot variant. After a perturbation creates a new matching event, retained binding achieves 10/12 compliant endpoints, compared with 0/12 for re-resolution of the same parsed query. These results support explicit historical target grounding within the tested simulation setting; reliable learned execution remains an open component.
-
-</details>
-
-#### 2026-12-05 - Room-Mapping Robot: Comparing Frontier, RL and LLM Exploration
-
-**Authors:** Yan-Ru Ju
-**Links:** [abs](https://arxiv.org/abs/2612.08579) - [pdf](https://arxiv.org/pdf/2612.08579)
-**Primary category:** Embodied / Robotics / AR Applications
-**Secondary categories:** None
-**Matched keywords:** mapping, simulation
-
-<details>
-<summary>AI 简析</summary>
-
-### Metadata
-- 标题：Room-Mapping Robot: Comparing Frontier, RL and LLM Exploration
-- 作者：Yan-Ru Ju
-- 出版日期：2026-12-05T05:11:07Z
-- 分类：Embodied / Robotics / AR Applications
-- 链接：摘要页 https://arxiv.org/abs/2612.08579 ；PDF https://arxiv.org/pdf/2612.08579 ；代码 https://github.com/SodiumJu/room-mapping-robot
-
-### 一句话总结
-作者构建了一台用 2D LiDAR 自主探索房间、建图并测量 VOC 空气质量的低成本机器人小车，并在该系统上比较了 frontier 基线、基于 PPO 在自建模拟器中训练的 RL 规划器以及 LLM agent 三种探索决策方式。
-
-### 研究问题
-如何在低成本机器人平台上实现房间自主探索与建图，并顺带采集地图各点的空气质量（VOC）数据；同时，在“下一步去哪里探索”这一决策环节上，frontier 基线、RL 规划器与 LLM agent 三种方案谁探索得更快。摘要仅给出速度维度的比较结论，其他维度的评价问题摘要未提供足够信息。
-
-### 核心思路/方法
-- 硬件与任务：低成本机器人小车，用 2D LiDAR 进行房间自主探索与建图，并在地图各处测量 VOC 空气质量。
-- 三种探索决策方案：
-  1. frontier 基线；
-  2. 强化学习规划器，使用 PPO 在作者自建的模拟器中训练；
-  3. 大语言模型（LLM）agent。
-- 对比设置：在仿真与真实房间中比较探索速度。
-
-### 主要贡献
-- 搭建了一个集自主探索、2D LiDAR 建图与 VOC 空气质量采样于一体的低成本机器人系统。
-- 在同一系统上对 frontier、RL（PPO，自建模拟器训练）与 LLM agent 三类探索策略进行对比。
-- 报告的主要结果：RL 规划器在仿真和真实房间中均比 frontier 基线探索更快，在真实房间中也比 LLM agent 更快。
-- 公开代码（GitHub 链接见摘要）。
-
-### 局限性
-- 摘要未提供足够信息说明实验规模、房间数量、重复次数与统计显著性。
-- 摘要未提供足够信息说明除“探索速度”外的评价指标（如建图完整度、地图精度、VOC 测量覆盖度与准确性、能耗、安全性）。
-- 摘要未提供足够信息说明 LLM agent 的具体设计、所用模型与提示方式，也未说明 RL 规划器的状态/动作空间与训练规模。
-- 摘要未提供足够信息说明仿真与真实环境之间的差距（sim-to-real）处理方式及失败案例分析。
-- 摘要未提供足够信息说明硬件成本、计算平台与实时性约束。
-- “RL 快于 LLM agent”的结论仅在真实房间中报告，仿真中二者的对比结果摘要未提供足够信息。
-
-### 阅读优先级
-中。理由：该工作将具身探索策略对比（frontier / RL / LLM）与空气质量采样结合在一个低成本真实机器人系统上，并公开代码，对关注机器人探索与 LLM 作为决策 agent 的读者有参考价值；但摘要仅给出探索速度这一维度的结论，缺少实验规模、评价维度与 LLM agent 设计细节，需阅读全文才能判断结论的稳健性与可复现性。
-
-</details>
-
-<details>
-<summary>Abstract</summary>
-
-I build a low-cost robot car that explores a room by itself, maps it with a 2D LiDAR, and measures the air quality (volatile organic compounds, VOC) at points across the map. On this system, I compare three ways of choosing where to explore: a frontier baseline, a reinforcement learning (RL) planner trained with Proximal Policy Optimization (PPO) in my own simulator, and a large language model (LLM) agent. The RL planner explores faster than the frontier baseline both in simulation and in a real room, and also faster than the LLM agent in the real room. Code is available at https://github.com/SodiumJu/room-mapping-robot.
 
 </details>
 
