@@ -75,7 +75,7 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 <!-- DAILY_REPORT_END -->
 
 **Last updated:** 2026-12-11T01:35:17-05:00
-**Total number of papers:** 112
+**Total number of papers:** 110
 **Number of papers added in the latest update:** 31
 **Categories tracked:** cs.CV, cs.GR, cs.RO, eess.IV
 
@@ -4289,54 +4289,6 @@ Single-particle cryo-EM reconstructs 3D macromolecular structures from noisy 2D 
 
 </details>
 
-#### 2026-12-06 - Eikonal Splines: Efficient Inverse Rendering of Time-Varying Refractive Media
-
-**Authors:** Omkar Vengurlekar, Hiroyuki Kubo, Suren Jayasuriya
-**Links:** [abs](https://arxiv.org/abs/2612.09289) - [pdf](https://arxiv.org/pdf/2612.09289)
-**Primary category:** Neural Scene Representations & Rendering
-**Secondary categories:** None
-**Matched keywords:** inverse rendering, rendering
-
-<details>
-<summary>AI 简析</summary>
-
-### Metadata
-- 标题：Eikonal Splines: Efficient Inverse Rendering of Time-Varying Refractive Media
-- 作者：Omkar Vengurlekar, Hiroyuki Kubo, Suren Jayasuriya
-- 出版日期：2026-12-06T01:15:58Z
-- 分类：Neural Scene Representations & Rendering
-- 链接：https://arxiv.org/abs/2612.09289
-
-### 一句话总结
-该论文提出 Eikonal Splines，一个可微逆渲染框架，将神经先验与高效的物理弯曲光线传输结合，用于时变折射介质的逆渲染。
-
-### 研究问题
-论文关注时变折射介质中的逆渲染问题：需要对本身未知的场反复追踪并微分弯曲光路。摘要指出，神经场虽能提供逆渲染先验，但对大量光线进行求值和微分代价高；而直接优化的三线性网格梯度会在单元格之间跳变，并且在视角较少时容易过拟合。
-
-### 核心思路/方法
-核心思路是利用时空特征平面神经网络生成平滑的三次 B 样条场。该场在前向光线追踪中可高效查询折射率及其梯度，并利用样条的可微性在反向光线追踪中进行高效伴随优化。整体框架结合了神经先验与高效、基于物理的弯曲光线传输。
-
-### 主要贡献
-- 提出 Eikonal Splines 可微逆渲染框架，结合神经先验与高效、基于物理的弯曲光线传输。
-- 利用时空特征平面神经网络生成平滑三次 B 样条场，以支持折射率及其梯度的高效查询，并利用样条可微性进行反向伴随优化。
-- 摘要称该框架在重建精度和未见视角泛化上匹配或优于基于网格和神经的基线，且训练速度快于神经基线。
-- 在模拟和真实数据上展示了方法的多功能性，包括空气和水中的背景导向纹影层析、动态梯度折射率优化，以及移动水面下水面与物体的联合重建。
-
-### 局限性
-摘要未提供足够信息。摘要未给出具体失败情形、计算复杂度上限、对特定场景假设的依赖或定量误差范围等限制性细节。
-
-### 阅读优先级
-中。理由：该论文问题明确，方法思路具有针对性，且摘要声称在精度、泛化与训练速度上有优势；但摘要未提供定量结果、实现细节与局限性信息，是否优先精读取决于读者对时变折射介质逆渲染、神经场与样条表示交叉方向的兴趣。
-
-</details>
-
-<details>
-<summary>Abstract</summary>
-
-Inverse rendering in time-varying refractive media requires repeatedly tracing and differentiating curved light paths through a field that is itself unknown. Neural fields provide useful priors for inverse rendering but are costly to evaluate and differentiate for a large number of rays, while directly optimized trilinear grids have gradients that jump between cells and overfit when views are few. We present Eikonal Splines, a differentiable inverse rendering framework combining neural priors with efficient, physically based curved-ray light transport. Our key insight is to leverage a spatiotemporal feature-plane neural network to generate a smooth cubic B-spline field, which allows efficient querying of the refractive index and its gradient in forward ray tracing while utilizing the spline's differentiability for efficient adjoint optimization in backward ray tracing. Our framework matches or improves the reconstruction accuracy and unseen-view generalization of both grid-based and neural baselines, and trains faster than the neural ones. We demonstrate its versatility on simulated and real data through background-oriented schlieren tomography in air and water, dynamic gradient-index optimization, and joint reconstruction of water surfaces and of objects under moving water.
-
-</details>
-
 ## Embodied / Robotics / AR Applications
 
 ### 2026-12
@@ -6089,62 +6041,6 @@ SoundMimic 提出一种反馈策略，同时跟踪人手演示中的手部运动
 <summary>Abstract</summary>
 
 Most manipulation skills are judged by where objects end up. Some are judged by what is heard: in ASMR-style tapping, knocking and scratching the object stays in place, and the outcome is the sound of the hand on it. A robot hand that only follows the human hand's motion gets such contacts wrong, and the object does not move, so its motion gives no correction. The recorded sound carries the missing contact information: every contact makes the object vibrate, and one inexpensive microphone records it from anywhere on the hand, including the nails and the finger joints, which tactile sensors do not cover. Contact and its sound depend on millimeters and milliseconds, which an open-loop plan cannot hold once the robot differs from its model. We propose SoundMimic, one feedback policy that tracks two references of a human demonstration it has never seen: the hand motion, and the contact sound, which tells the policy what contact to make. To predict the sound of a robot contact we learn an acoustic world model from the human demonstrations: it maps a hand-independent description of the contact and a short sound signature of the object to sound. The policy is trained offline by backpropagating motion and sound errors through learned robot dynamics, contact geometry and the acoustic world model. In simulation, on held-out test demonstrations, the policy makes 83% of the demonstrated clicks and taps where open-loop replay makes 67% and a motion-only policy 55%. Added to commands that were optimized in physics for each demonstration, the same policy keeps their contacts when the robot differs from its model: 85% against 79% with hand joints off by up to 4 degrees. In a hardware experiment involving a sequence of 48 clicks across three objects, replaying the gradient-based plan without feedback produces 40 out of 48, and SoundMimic produces all 48.
-
-</details>
-
-#### 2026-12-05 - ESM-VLA: Event-Linked Spatial Memory for Hierarchical Robot Manipulation in Simulation
-
-**Authors:** Huan Liu, Yuxiao Li, Xueer Wang
-**Links:** [abs](https://arxiv.org/abs/2612.08651) - [pdf](https://arxiv.org/pdf/2612.08651)
-**Primary category:** Embodied / Robotics / AR Applications
-**Secondary categories:** None
-**Matched keywords:** manipulation, simulation
-
-<details>
-<summary>AI 简析</summary>
-
-### Metadata
-- 标题：ESM-VLA: Event-Linked Spatial Memory for Hierarchical Robot Manipulation in Simulation
-- 作者：Huan Liu, Yuxiao Li, Xueer Wang
-- 出版日期：2026-12-05T07:27:56Z
-- 分类：Embodied / Robotics / AR Applications
-- 链接：https://arxiv.org/abs/2612.08651
-
-### 一句话总结
-提出 ESM-VLA 分层视觉-语言-动作框架，用事件关联的空间记忆把“过去某次交互前后的物体状态”转化为可执行的操作目标，并在仿真中验证事件关联索引与绑定保持对目标落地的作用。
-
-### 研究问题
-机器人需要处理类似“把物体放回它第二次移动之前的位置”这类指令：必须识别特定的历史状态，并将其作为可执行目标。摘要指出，核心问题是显式历史目标 grounding，即在事件序列中定位指定空间版本并稳定保持其解释。
-
-### 核心思路/方法
-- 框架为分层视觉-语言-动作（VLA），将 event-linked spatial memory 与操作连接。
-- 记忆将持久物体轨迹与观察到的交互前后空间版本关联。
-- 通过 constrained query resolver 选择指定版本。
-- 通过 subtask binding 在新事件到达时保持该解释。
-- 通过 geometric compiler 将引用转换为绝对或平移相对的动作条件。
-- 在 object-identity-assisted single-arm simulation 中评估，区分脚本化执行与探索性学习策略研究。
-
-### 主要贡献
-- 提出事件关联空间记忆机制，用于历史目标定位。
-- 在事件特定恢复任务中，event-linked 变体达到 40/40 平面端点合规，而未索引快照变体为 16/40。
-- 在扰动产生新的匹配事件后，retained binding 达到 10/12 合规端点，而同一解析查询重新解析为 0/12。
-- 摘要结论支持在所测试仿真设置中进行显式历史目标 grounding。
-
-### 局限性
-- 评估限于 object-identity-assisted single-arm simulation；摘要未提供更多真实机器人或复杂场景信息。
-- 可靠的学习执行仍是开放组件；探索性学习策略研究的具体细节摘要未提供足够信息。
-- 摘要未提供基线细节、统计显著性、训练配置、泛化测试范围等信息。
-- 摘要未提供几何编译器的具体形式、记忆容量与事件表示细节。
-
-### 阅读优先级
-中。理由：该工作针对“历史事件指代”这一具体机器人操作问题，给出了明确的事件关联记忆与绑定机制，并报告了有区分度的仿真结果；但摘要显示评估仍局限于特定仿真设定，可靠学习执行尚未解决，适合关注 VLA、空间记忆与指令 grounding 的读者按需精读。
-
-</details>
-
-<details>
-<summary>Abstract</summary>
-
-Instructions such as "return the object to where it was before its second move" require a robot to identify a particular past state and make it an executable target. We present ESM-VLA, a hierarchical vision-language-action framework that connects event-linked spatial memory to manipulation. Its memory associates persistent object tracks with spatial versions before and after observed interactions. A constrained query resolver selects the designated version, a subtask binding preserves its interpretation as new events arrive, and a geometric compiler converts the reference into absolute or translation-relative action conditions. We evaluate this mechanism in object-identity-assisted single-arm simulation, separating scripted execution from an exploratory learned-policy study. On event-specific restoration, the event-linked variant achieves planar endpoint compliance in 40/40 trials, compared with 16/40 for an unindexed-snapshot variant. After a perturbation creates a new matching event, retained binding achieves 10/12 compliant endpoints, compared with 0/12 for re-resolution of the same parsed query. These results support explicit historical target grounding within the tested simulation setting; reliable learned execution remains an open component.
 
 </details>
 
