@@ -20779,6 +20779,106 @@
         "path": "summaries/brief/2612.15629.md",
         "markdown": "### Metadata\n- 标题：OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering\n- 作者：Yiran Zhang, Hui Shi, Shanhe Lou, Chen Lv\n- 出版日期：2026-12-09T18:02:17Z\n- 分类：Embodied / Robotics / AR Applications\n- 链接：摘要页 https://arxiv.org/abs/2612.15629 ；PDF https://arxiv.org/pdf/2612.15629\n\n### 一句话总结\n面向自动驾驶的联合预测与规划框架，通过扩散模型生成反事实样本、对比学习训练编码器、重建误差过滤候选，并在无候选满足条件时启用应急计划以提升分布外场景下的安全性。\n\n### 研究问题\n论文关注两个核心问题：一是仅用干净数据集训练、缺乏关键或危险场景暴露的驾驶智能体存在显著安全风险，而采集均衡、多样且安全关键的数据成本过高；二是学习型模型在分布外（OOD）场景中容易产生过度自信且不可靠的预测。作者试图在不依赖昂贵平衡数据采集的前提下，提升联合预测与规划在OOD场景中的可靠性。\n\n### 核心思路/方法\n- 采用受 Stackelberg 启发的序贯优化与扩散模型生成反事实样本。\n- 编码器同时在正样本与生成的反事实样本上训练；解码器则被训练为从真实数据集重建锚点。\n- 推理阶段使用对比相似度分数与重建误差过滤联合预测-规划候选。\n- 当没有候选满足过滤标准时，启用应急计划（contingency plan）。\n- 训练使用 Argoverse 2 数据集；评估覆盖 Argoverse 2 测试集、HighD、RounD、NGSIM、NuScenes，并在 log replay、cooperative、hybrid cooperative、adversarial 环境下进行闭环评估。\n- 最优变体在汇总评估结果中取得 85.3% 的整体成功率。\n\n### 主要贡献\n- 提出一个OOD感知的联合预测与规划框架，结合反事实样本生成、对比学习编码与基于重建的候选过滤。\n- 通过正样本与生成反事实样本共同训练编码器，并利用解码器重建真实数据锚点，为推理阶段的过滤提供依据。\n- 设计了候选过滤与应急计划机制，以应对没有候选满足过滤标准的OOD情形。\n- 在多个数据集与多种闭环环境设置下进行评估，报告最优变体整体成功率为85.3%。\n\n### 局限性\n摘要明确指出的局限性是：当前应急机制可能对OOD情况作出保守响应，并导致不必要的停车。除该点外，摘要未提供足够信息说明其他局限（如计算开销、实时性、对特定数据集的泛化边界等）。\n\n### 阅读优先级\n中。理由：该论文聚焦自动驾驶中OOD安全性与联合预测-规划，问题定位清晰，且包含多数据集闭环评估与明确的成功率指标；但摘要未提供方法细节、对比基线、消融实验与计算成本等信息，是否值得深入阅读需结合全文实验严谨性与实际部署可行性进一步判断。"
       }
+    },
+    "2612.18731": {
+      "brief": {
+        "status": "success",
+        "input_hash": "acf7c6a959724b63efc3fd4f96bc75a17439364b27fee46d5307422d33d4995f",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:11Z",
+        "path": "summaries/brief/2612.18731.md",
+        "markdown": "### Metadata\n- 标题：Faithful Observation-Grounded 3D Mesh Generation via Latent Forcing\n- 作者：Jonghoon Lee, Seong Hyeon Park, Byungwoo Jeon, Doosan Baek, Jinil Kim, Jinwoo Shin\n- 出版日期：2026-12-11T15:56:23Z\n- 分类：3D Reconstruction & Multi-view Geometry\n- 链接：摘要页 https://arxiv.org/abs/2612.18731 ；PDF https://arxiv.org/pdf/2612.18731\n\n### 一句话总结\n论文提出 FORGE3D——通过几何与外观潜变量强制（latent forcing）将多视角观测直接编码进生成潜空间，以提升基于观测的 3D 网格生成在几何与像素对齐外观上的保真度，并配套发布 FORGE3DBench 基准。\n\n### 研究问题\n现有 3D 网格生成器虽能产出视觉上吸引人的资产，但从真实世界观测中忠实重建特定对象仍然困难。一个实用的网格生成框架需要同时：保持来自一个或多个视角的已观测 3D 几何与像素对齐外观，并对未见区域进行合理补全。然而观测往往只被当作粗糙的条件信号，导致生成的几何与外观偏离输入；同时现有 3D 网格基准对真实场景与困难观测条件的覆盖有限，难以评估真实场景下的重建保真度。\n\n### 核心思路/方法\n- 提出 FORGE3D 观测忠实的网格生成流程：通过几何潜变量强制与外观潜变量强制，将几何与视觉观测直接编码进生成潜空间，从观测证据出发初始化生成。\n- 将该潜变量强制应用于预训练生成器时，无需额外训练即可改善几何保真度。\n- 进一步使用对应关系感知的多视角注意力（correspondence-aware multi-view attention）进行微调，以改善外观。\n- 提出 FORGE3DBench：面向真实多视角条件下观测忠实度评估的基准，包含 20 个模拟背景、24 个相机视角下的 300 多个独特资产，覆盖不同的物体摆放、光照条件与遮挡。\n\n### 主要贡献\n- 指出现有观测条件化生成中几何与外观易偏离输入的问题，以及现有基准在真实场景与困难观测条件覆盖上的不足。\n- 提出 FORGE3D，通过几何与外观潜变量强制从观测证据初始化生成，并借助对应关系感知多视角注意力微调提升外观表现。\n- 提出 FORGE3DBench 基准，用于在真实多视角条件下评估观测忠实度。\n- 摘要称在三个基准上，FORGE3D 在几何与外观两方面均取得最先进的多视角重建性能，并改善下游 6D 位姿估计。\n\n### 局限性\n- 摘要未提供足够信息说明具体使用了哪些预训练生成器、训练数据规模与训练成本。\n- 摘要未提供足够信息说明“三个基准”的具体构成、指标定义及定量结果细节。\n- 摘要未提供足够信息说明失败案例、对极端遮挡或稀疏视角的鲁棒性边界。\n- 摘要未提供足够信息说明 FORGE3DBench 的构建流程、真实数据与模拟数据的比例及标注方式。\n- 摘要未提供足够信息说明下游 6D 位姿估计实验的设置与提升幅度。\n\n### 阅读优先级\n高。理由：该工作同时针对“观测忠实”的 3D 网格生成方法与评测基准两个方向，摘要明确给出无需额外训练的潜变量强制、多视角注意力微调，以及在三个基准上的最先进结果与下游 6D 位姿估计改善；对关注 3D 重建、多视角几何与生成式网格建模的读者具有较高参考价值。"
+      }
+    },
+    "2612.18693": {
+      "brief": {
+        "status": "success",
+        "input_hash": "992bfcf13bd0a61d602d4339e546d9dcc9dc25ad75dc650847adfece3265484b",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:16Z",
+        "path": "summaries/brief/2612.18693.md",
+        "markdown": "### Metadata\n- 标题：LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence\n- 作者：Youngbeom Yoo, Seoung Wug Oh, Seon Joo Kim\n- 出版日期：2026-12-11T15:32:14Z\n- 分类：Embodied / Robotics / AR Applications\n- 链接：[摘要](https://arxiv.org/abs/2612.18693) / [PDF](https://arxiv.org/pdf/2612.18693)\n\n### 一句话总结\nLiveSpace 是一个无需训练的框架，通过在线构建持久空间记忆并结合查询感知的“规划—检索—回答”流程，让冻结的多模态大模型（MLLM）在有限输入预算下回答连续视频流中的空间问题。\n\n### 研究问题\n可穿戴助手和具身机器人需要从连续视频流中回答空间问题，包括关于已不在视野中的物体和地点的问题。直接处理全部历史观测不现实，而均匀帧采样可能漏掉相关观测；仅检索视觉证据也可能不足以提供跨时间和视角变化进行推理所需的持久空间信息。\n\n### 核心思路/方法\n- **在线空间记忆构建**：随着视频到达，利用单目几何和物体检测增量构建持久 3D 物体实例、其空间历史、相机轨迹，以及场景观测的时间索引。\n- **查询时推理**：采用“规划—检索—回答”流程，先识别每个问题所需的证据，再检索相关时间窗口和空间记忆读数，并组装为紧凑上下文，交给冻结的 MLLM，且回答输入预算有界。\n- **无需训练**：框架本身不训练模型，直接配合冻结的 MLLM 使用。\n\n### 主要贡献\n- 提出 LiveSpace，一个无需训练的在线空间记忆构建与查询感知推理框架，面向流式空间智能。\n- 将持久 3D 物体实例、空间历史、相机轨迹与时间索引结合，用于支持跨时间和视角的空间推理。\n- 在 UCS-Bench 和 OVO-S-Bench 上，使用同一冻结 MLLM 时，相比均匀帧采样提升了准确率；并支持按输入流速率在线构建记忆和低延迟响应。\n- 分析表明，时间证据检索与持久空间记忆对空间推理具有互补收益。\n\n### 局限性\n- 摘要未提供足够信息说明方法在更复杂场景、不同硬件条件或更大规模数据上的泛化能力。\n- 摘要未提供足够信息说明在线空间记忆构建的长期漂移、存储增长或误差累积问题。\n- 摘要未提供足够信息说明与需要训练的基线方法之间的系统比较细节。\n- 摘要未提供足够信息说明失败案例或对检测/几何模块误差的敏感程度。\n\n### 阅读优先级\n**中**。理由：该论文问题定义清晰，面向具身/机器人/AR 中的流式空间推理，提出无需训练且可在线运行的框架，并在两个基准上报告了相对均匀帧采样的准确率提升与低延迟特性；但摘要仅给出高层方法与有限实验结论，未展开具体实验细节和局限分析。是否优先精读取决于读者对在线空间记忆、MLLM 推理和流式视频空间问答的关注程度。"
+      }
+    },
+    "2612.18683": {
+      "brief": {
+        "status": "success",
+        "input_hash": "9e4b8ec0a507ec0ed9bfa6aecd90ce2215f987f2b681737d416410889cf7a9d7",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:19Z",
+        "path": "summaries/brief/2612.18683.md",
+        "markdown": "### Metadata\n- 标题：Photometric Stereo Prior Boosted Sparse Multi-View Stereo\n- 作者：Jilong Zhang, Songyun Yang, Yufei Han, Zhanyu Ma, Heng Guo\n- 出版日期：2026-12-11T15:24:15Z\n- 分类：主分类为 3D Reconstruction & Multi-view Geometry；次分类为 Neural Scene Representations & Rendering\n- 链接：摘要页 https://arxiv.org/abs/2612.18683 ；PDF https://arxiv.org/pdf/2612.18683\n\n### 一句话总结\n论文提出一个两阶段框架，通过虚拟光照将稀疏多视图立体（MVS）输入转换为多视图光度立体（MVPS）兼容形式，从而利用光度立体先验提升稀疏视角下的重建细节。\n\n### 研究问题\n稀疏 MVS 因视角数量有限，重建容易产生严重伪影；MVPS 虽能借助光照变化在稀疏视角下恢复细节几何，但依赖多光照输入，限制了实际使用。论文试图在不直接依赖多光照采集的前提下，把光度立体先验引入稀疏 MVS 重建。\n\n### 核心思路/方法\n论文将 MVS 输入通过“虚拟光照”转换为 MVPS 兼容设置。具体为一个两阶段框架：第一阶段使用逆向神经渲染模块，从稀疏视角图像估计表面双向反射分布函数（BRDF）参数；第二阶段基于这些估计，通过多光照渲染模块合成不同光照条件下的图像，并送入预训练的光度立体网络推断细节丰富的法线图；这些法线随后用于细化表面材质属性和精细尺度几何。\n\n### 主要贡献\n- 提出通过虚拟光照桥接稀疏 MVS 与 MVPS 的思路，使光度立体先验可用于增强稀疏视角重建。\n- 设计两阶段框架：先估计 BRDF 参数，再合成多光照图像并借助预训练光度立体网络推断法线，用于材质与几何细化。\n- 摘要称在合成数据集上取得有竞争力的重建精度，并在多数测试物体上取得最佳 CD；真实场景定性结果表明相较基础稀疏视角逆向渲染方案能更好地保留精细细节。\n- 代码链接已在摘要中给出。\n\n### 局限性\n摘要未提供足够信息说明计算开销、对 BRDF 估计误差的敏感性、真实场景定量评估、失败案例或对输入视角数量的具体要求。实验细节（如数据集规模、对比方法完整列表、消融设置）摘要未提供足够信息。\n\n### 阅读优先级\n中。理由：论文主题聚焦稀疏 MVS 与光度立体的结合，方法路线清晰，且提供代码；但摘要仅给出合成数据集的有限定量结论和真实场景定性描述，缺少充分实验细节。是否优先阅读取决于读者对稀疏视角重建、神经渲染与光度立体先验交叉方向的兴趣。"
+      }
+    },
+    "2612.18633": {
+      "brief": {
+        "status": "success",
+        "input_hash": "d433057294cc0a1a827c96b66c3391ce106e303099390fb2b1dbff4ffa2c1f61",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:22Z",
+        "path": "summaries/brief/2612.18633.md",
+        "markdown": "### Metadata\n- 标题：Uncertainty-Guided Path Planning for Robust Underwater Localization\n- 作者：Zibin Lin, Shida Xu, Jingqi Jiang, Sen Wang\n- 出版日期：2026-12-11T15:00:23Z\n- 分类：主分类 Embodied / Robotics / AR Applications；次分类未提供\n- 链接：摘要页 https://arxiv.org/abs/2612.18633 ；PDF https://arxiv.org/pdf/2612.18633\n\n### 一句话总结\n提出一种面向水下导航的不确定性引导局部路径规划方法，在蒙特卡洛树搜索框架中以兼顾目标推进与定位不确定性的奖励，主动选择视觉信息更丰富的路径，以提升视觉定位可靠性。\n\n### 研究问题\n现有路径规划方法多优化几何可行性或行进效率，并隐含假设机器人定位可靠；但水下环境存在视觉退化、特征稀缺和浑浊等问题，可能严重损害定位。因此，水下导航的路径规划需要与定位问题耦合，而摘要指出这正是该文要处理的问题。\n\n### 核心思路/方法\n论文提出一种不确定性引导的水下导航局部路径规划方法，显式考虑定位不确定性。方法采用基于蒙特卡洛树搜索的规划框架来识别可行路径，并设计不确定性感知奖励，在目标推进与定位不确定性之间进行平衡，使规划器主动寻找“感知丰富”的路径，以维持底层视觉定位的可靠性。\n\n### 主要贡献\n- 提出一种显式考虑定位不确定性的水下导航局部路径规划方法。\n- 采用蒙特卡洛树搜索规划框架，并引入平衡目标推进与定位不确定性的不确定性感知奖励。\n- 使规划器能够主动选择“感知丰富”的路径，以保持视觉定位可靠性。\n- 摘要称在仿真和真实环境中进行了实验，结果表明相比基线规划器，该方法显著提升可靠性与导航成功率，并改善水下条件下视觉定位精度。\n\n### 局限性\n摘要未提供足够信息说明方法的计算开销、对不确定性建模精度的依赖、在极端浑浊或完全特征缺失环境中的表现、实验规模与基线细节，以及仿真到真实环境迁移的具体限制。\n\n### 阅读优先级\n中。理由：该论文聚焦水下机器人路径规划与定位耦合，问题定义清晰，方法要点明确，且摘要声称包含仿真与真实环境实验；但摘要未给出定量结果、基线细节和失败案例分析，是否值得优先精读需结合全文实验部分进一步判断。"
+      }
+    },
+    "2612.18550": {
+      "brief": {
+        "status": "success",
+        "input_hash": "0d891a24b9f0b0dfed47f4bd8e995c821ab309bea06ca2b49231258d02a4ba66",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:26Z",
+        "path": "summaries/brief/2612.18550.md",
+        "markdown": "### Metadata\n- 标题：EmbodiChain: Generative Simulation and Model Learning for Physical AI\n- 作者：Yueci Deng, Junhui Chen, Yulong Wu, Menghong Xie, Yang Ju, Tao Wang, Siyuan Chen, Chen Ma, Keqi Ye, Zihao Yang, LiZhe Chen, Jian Chen, Jietao Chen, Lihao Zheng, Yunxin Tai, Yanjun Wei, Sheng Xu, Muzi Wang, Jiadong Lin, Wenda Shi, Xudong Han, Chen Yang, Chunhui Wen, Ruiyi Zhao, Ruixiang Wang, Zhen Yang, Ruixin Wu, Fengkai Liu, Chengkun Li, Kecheng Li, Ruixin Jin, Guiliang Liu, Kui Jia\n- 出版日期：2026-12-11T14:13:04Z\n- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications\n- 链接：[摘要](https://arxiv.org/abs/2612.18550) / [PDF](https://arxiv.org/pdf/2612.18550)\n\n### 一句话总结\nEmbodiChain 是一个将“生成式仿真”与神经策略/动力学模型学习相连接的统一平台，旨在为物理 AI 构建可仿真世界并支持预测、交互与决策学习。\n\n### 研究问题\n论文关注 Physical AI 需要同时学习物理世界如何演化以及具身智能体如何行动的问题。摘要指出，扩展这些能力需要多样、具备物理基础的经验，以及支持预测、交互和决策的计算模型；如何统一仿真构建、交互经验生成与模型学习是核心问题。\n\n### 核心思路/方法\nEmbodiChain 将 Generative Simulation 与神经策略和动力学模型学习统一起来。摘要中提及的方法要点包括：\n- 统一 Real2Sim 与 Gen2Sim，构建可仿真的世界，并通过资产、场景和机器人运动的结构化变化扩展模拟交互范围。\n- DexSim 提供高性能多物理仿真和高保真、高通量多模态批量渲染，包括可微分 3D Gaussian Splatting 与可重光照 Gaussian-mesh 渲染。\n- DexUni Solver 通过组合式与耦合式隐式后端支持刚体、铰接体、可变形体和流体动力学。\n- 共享任务执行层将声明式机器人任务规范绑定到机器人与场景，组合可复用技能并评估物理结果。\n- 所得经验支持模仿学习、强化学习和监督式动力学建模；结合数值仿真与学习到的动力学，支持基于模型的预测、规划与可微分策略优化。\n\n### 主要贡献\n摘要中明确提出的贡献包括：\n- 提出 EmbodiChain 统一平台，连接生成式仿真与神经策略、动力学模型学习。\n- 统一 Real2Sim 与 Gen2Sim，用于构建仿真就绪世界并扩展模拟交互。\n- 提供 DexSim 高性能多物理仿真与多模态批量渲染能力。\n- 提供 DexUni Solver，支持多类动力学。\n- 提供共享任务执行层，支持任务规范绑定、技能组合与物理结果评估。\n- 支持模仿学习、强化学习与监督式动力学建模，并支持基于模型的预测、规划与可微分策略优化。\n- 摘要称通过基准和应用研究考察仿真性能与保真度、跨具身任务执行、经验生成以及操作与运动中的模型学习。\n\n### 局限性\n摘要未提供足够信息说明论文的具体局限性、失败案例、实验规模、对比基线细节或真实世界部署限制。仅从摘要可知，其评估涉及仿真性能与保真度、跨具身任务执行、经验生成和模型学习等方向，但摘要未给出定量结果或限制条件。\n\n### 阅读优先级\n中。理由：该论文主题覆盖生成式仿真、多物理仿真、渲染、具身任务执行与模型学习，和主分类“神经场景表示与渲染”及次分类“具身/机器人/AR 应用”均相关；但摘要未提供具体实验数据、对比结果和局限性信息，是否值得优先精读取决于读者对物理 AI 仿真平台与可微分渲染/仿真结合方向的兴趣。"
+      }
+    },
+    "2612.18392": {
+      "brief": {
+        "status": "success",
+        "input_hash": "112847fbe6daac3119e4946dfdbce29e532cd0e338c63fb25192e60eebd06d7c",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:30Z",
+        "path": "summaries/brief/2612.18392.md",
+        "markdown": "### Metadata\n- 标题：Monocular Vision-Based Flood Depth Assessment for Autonomous Aerial Search and Rescue: A Unified Segmentation and Depth Estimation Framework\n- 作者：Zarin Anjum Madhiha, Antar Mazumder, Amirul Islam, Md. Ashraful Alam\n- 出版日期：2026-12-11T11:55:28Z\n- 分类：3D Reconstruction & Multi-view Geometry\n- 链接：[摘要](https://arxiv.org/abs/2612.18392) | [PDF](https://arxiv.org/pdf/2612.18392)\n\n### 一句话总结\n论文提出一个基于单目深度估计的联合分割与三维建图框架，仅用无人机图像流恢复洪灾区域内人员与物体的相对深度，并分割洪水、人、车辆、房屋四类，输出各类相对高度统计以支持自主三维路径规划。\n\n### 研究问题\n无人机在洪灾搜救中需要在载荷与飞行时间之间权衡：LiDAR、RGB-D 等深度传感器虽能提供相对洪水位的高度信息，但重量大、耗电快、数据处理计算昂贵，难以在时间紧迫场景中实现实用的三维目标检测；轻量 2D 相机功耗低、续航长，却缺乏深度信息，系统无法区分目标相对高度以进行救援优先级排序和自主路径规划。论文旨在弥补这一缺口。\n\n### 核心思路/方法\n- 构建单目深度估计驱动的联合分割与三维建图框架，仅依赖无人机图像输入恢复受灾区域中受害者与物体的相对深度。\n- 在三维空间中对四类目标进行分割：洪水（flood）、人（human）、车辆（vehicle）、房屋（house）。\n- 计算逐类别的相对高度统计，用于支持搜救任务中的自主三维路径规划。\n- 模型选型分两种用途：\n  - 离线精确三维地图：采用 Roboflow Detection Transformer Segmentation（RF-DETR-Seg-Medium），摘要报告其 mask mAP@50-95 为 67.2%，人类类别为 51.3%。\n  - 实时机载推理：采用 YOLO11l-seg，用于自主搜救决策。\n\n### 主要贡献\n- 提出一种仅需单目图像流的联合分割与三维映射框架，规避重型深度传感器的载荷、功耗与计算瓶颈。\n- 实现洪水、人、车辆、房屋四类的三维分割，并给出逐类相对高度统计以支撑自主三维路径规划与救援优先级判断。\n- 给出面向离线高精度建图与实时机载推理的两套分割模型配置，并报告 RF-DETR-Seg-Medium 的 mask mAP@50-95 指标（总体 67.2%，人类类别 51.3%）。\n\n### 局限性\n- 摘要仅报告了 RF-DETR-Seg-Medium 的分割精度指标，未提供 YOLO11l-seg 的定量性能、实时推理速度或机载部署资源消耗数据。\n- 单目深度估计的精度、鲁棒性及其对相对高度统计与三维路径规划的影响，摘要未提供足够信息。\n- 实验数据集规模、场景多样性、真值深度获取方式与评测协议，摘要未提供足够信息。\n- 未与其他深度传感器方案或单目深度方法进行定量对比，摘要未提供足够信息。\n- 三维建图与路径规划的实际闭环验证结果，摘要未提供足够信息。\n\n### 阅读优先级\n中。理由：论文切入的问题（载荷—续航—深度信息三角矛盾）在洪灾无人机搜救中具有明确应用价值，且给出离线高精度与实时机载两种模型配置及一项可核验的分割指标；但摘要未披露单目深度估计精度、实时模型性能与三维建图/路径规划的验证细节，是否值得深入阅读取决于读者对单目深度用于搜救决策可靠性的关注程度。"
+      }
+    },
+    "2612.18375": {
+      "brief": {
+        "status": "success",
+        "input_hash": "123482d6e0491f50279aba6b14deafd8e9c79271df39f2bfe75663f99b80bc8b",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:33Z",
+        "path": "summaries/brief/2612.18375.md",
+        "markdown": "### Metadata\n- 标题：Edge-based Pose Optimization for 3D Foundation Models Revisited\n- 作者：Mattia D'Urso, Leonardo Monchieri, Francesco Di Sario, Linfei Pan, Daniel Barath, Marc Pollefeys, Friedrich Fraundorfer\n- 出版日期：2026-12-11T11:40:09Z\n- 分类：主分类 Geometry Foundation Models；次分类 3D Reconstruction & Multi-view Geometry\n- 链接：摘要页 https://arxiv.org/abs/2612.18375 ；PDF https://arxiv.org/pdf/2612.18375 ；代码 https://github.com/mattiadurso/EPO\n\n### 一句话总结\n论文提出一种基于边缘对齐、无需关键点匹配或轨迹的位姿优化方法，通过联合优化冻结 3DFM 的相机与深度，缩小多视图 3D 基础模型与经典 SfM 在相机位姿精度上的差距。\n\n### 研究问题\n多视图 3D 基础模型（3DFMs）能在数秒内重建场景，但其相机位姿精度低于依赖特征匹配和 bundle adjustment 的经典 Structure-from-Motion（SfM）。论文关注如何在不使用关键点匹配或 tracks 的情况下提升 3DFM 的位姿精度。\n\n### 核心思路/方法\n论文指出，一旦处理边缘对齐的歧义性、离散化和条件性问题，边缘对齐即可弥补上述精度差距。具体做法是：在由粗到细（coarse-to-fine）的调度下，以亚像素残差将图像边缘与冻结 3DFM 的相机和深度进行联合优化。该方法可用于离线重建、在线重建和视觉重定位。\n\n### 主要贡献\n- 提出无需关键点匹配或 tracks 的边缘对齐位姿优化方法，联合优化相机与冻结 3DFM 的深度。\n- 在 ETH3D 上，将 VGGT-$Ω$ 的 AUC@1 从 23.1 提升到 86.4；加入 featuremetric 阶段后为 87.4。\n- 在每个离线位姿基准上匹配或超过 COLMAP+LoMa，且运行时间最高低至 16 倍。\n- 不经修改应用于六个 3DFMs，使其在 ETH3D 与 DTU 平均 AUC@1 均超过 80。\n- 在线场景中，在八个数据集中的六个上取得最低轨迹误差；重定位任务中匹配或超过当前最优。\n- 代码已公开。\n\n### 局限性\n摘要未提供足够信息。摘要未说明方法在何种场景下会失败、对边缘质量或深度的敏感程度、计算开销的具体绝对值，也未给出各数据集上的完整定量细节。\n\n### 阅读优先级\n高。理由：该工作直接针对 3DFM 位姿精度不足这一关键问题，报告了显著指标提升，覆盖离线、在线与重定位任务，并跨六个 3DFM 验证，且提供开源代码；摘要信息足以判断其与 3D 重建、多视图几何及基础模型位姿优化方向高度相关。"
+      }
+    },
+    "2612.18343": {
+      "brief": {
+        "status": "success",
+        "input_hash": "1376e8c2e1560afa75606eaf2f930431af6c90c5e017fe8d2fb90f6d11c059cb",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:39Z",
+        "path": "summaries/brief/2612.18343.md",
+        "markdown": "### Metadata\n- 标题：RISC-3D: Reconstructing Interactive 3D Scenes from Real-World Captures\n- 作者：Fengyi Chen, Zhitao Wang, Ziheng Ji, Feng Qiu, Wenguo Hou, Xiaoran Wang, Ming Yang, Tong Qin\n- 出版日期：2026-12-11T11:06:38Z\n- 分类：Neural Scene Representations & Rendering\n- 链接：[摘要](https://arxiv.org/abs/2612.18343) / [PDF](https://arxiv.org/pdf/2612.18343)\n\n### 一句话总结\nRISC-3D 将真实世界采集的度量尺度多房间 3D Gaussian Splatting 重建转换为可仿真的交互式场景，并按物体的物理角色分别重建和放置。\n\n### 研究问题\n3D Gaussian Splatting 虽能实现真实空间的高保真重建，但其场景是单一静态场，没有可分离物体、碰撞几何或铰接关节，因此只能渲染、不能仿真，难以作为机器人在部署环境中训练策略的仿真环境。论文要解决的是如何把这类真实采集的 3DGS 重建转化为具备物体实例、碰撞几何与关节运动能力的交互式仿真场景。\n\n### 核心思路/方法\n核心原则是“物体的物理角色决定其如何被重建并放回场景”。具体流程包括：\n1. 由智能体式解析器分割物体实例，并为每个实例分配刚性、铰接或内置（built-in）角色；\n2. 刚性物体进行生成式补全，并按实测尺寸做各向异性缩放；\n3. 铰接物体按部件逐一以实测尺寸重建，保留关节锚点与运动范围；\n4. 内置橱柜在其所属墙面上原位重建；\n5. 通过支持感知的接触阶段解决物体间穿插与悬浮问题；\n6. 最终场景导出为 MJCF 与 USD。\n\n### 主要贡献\n- 提出 RISC-3D 框架，将度量尺度、多房间的 3DGS 重建转换为交互式仿真场景。\n- 提出按物理角色（刚性 / 铰接 / 内置）分类重建与放置的策略，并配合支持感知接触处理。\n- 在 7 个采集的多房间场景上恢复 83% 的标注物体，平均平移误差 5.29 cm，98.1% 的重建物体在仿真中于重力下稳定放置；在 10 个公开 InteriorGS 场景上取得 4.34 cm 平移误差与 98.3% 稳定性。\n- 在三个 RISC-3D 场景中微调的操控策略可零样本迁移到真实机器人，平均成功率 60%。\n\n### 局限性\n摘要未提供足够信息。摘要未说明方法在遮挡严重、透明或反光物体、复杂铰接结构、大规模场景扩展性等方面的表现，也未给出失败案例、计算成本或对采集质量的依赖程度。\n\n### 阅读优先级\n中。理由：该工作面向具身智能与机器人策略训练中的“真实场景可仿真化”问题，任务定位清晰，并给出了真实机器人零样本迁移结果；但摘要未披露方法细节、基线对比与失败模式，是否值得深入阅读需结合全文实验与相关方向匹配度判断。"
+      }
+    },
+    "2612.18122": {
+      "brief": {
+        "status": "success",
+        "input_hash": "c33049e5378ac92cc5cf65744392c9bddb54ede87b871c8b7cec2322b9963149",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:43Z",
+        "path": "summaries/brief/2612.18122.md",
+        "markdown": "### Metadata\n- 标题：Probabilistic Projection for Adaptive Camera Optimization in Gaussian Splatting\n- 作者：Kaimin Liao, Luchao Wang, Yaohua Tang, Jing Feng, Zhe Wang, Wei Lin\n- 出版日期：2026-12-11T08:06:49Z\n- 分类：Geometry Foundation Models（主）；Neural Scene Representations & Rendering（次）\n- 链接：abstract_url: https://arxiv.org/abs/2612.18122；pdf_url: https://arxiv.org/pdf/2612.18122\n\n### 一句话总结\n论文提出 ProbProj，一种面向高斯泼溅（Gaussian Splatting）自适应相机优化的概率投影框架，通过将相机位姿建模为可学习分布并传播其协方差到投影泼溅中心，实现随对齐质量自适应变化的空间变化的各向异性平滑，以改善相机位姿精化与重建质量。\n\n### 研究问题\n论文针对高斯泼溅中相机精化（camera refinement）的关键问题：当相机位姿存在较大误差时，投影的泼溅（splats）会与图像观测错位，从而削弱用于校正的光度梯度（photometric gradients），使相机位姿难以有效修正。摘要指出，相机精化对高斯泼溅至关重要，但大位姿误差会破坏投影对齐并削弱校正所需的梯度信号。\n\n### 核心思路/方法\nProbProj 的核心是将每个相机位姿表示为一个可学习的分布，并将其协方差传播到投影的泼溅中心。通过对这些投影中心覆盖范围进行边缘化（marginalizing their coverage），产生具有幅度补偿（amplitude compensation）的空间变化、各向异性平滑（spatially varying, anisotropic smoothing）。该方法联合优化位姿均值与协方差，使这种平滑能够在对齐较差时扩张、在对齐改善时收缩，且无需预设调度（without a prescribed schedule）。同一模型支持针对固定场景的精化以及相机–场景联合优化。摘要还提到该方法被集成到三个流程中，涵盖 VGGT 初始化的精化与无 COLMAP 的增量重建。\n\n### 主要贡献\n- 提出 ProbProj 概率投影框架，用于高斯泼溅中的自适应相机优化。\n- 将相机位姿建模为可学习分布，并把协方差传播至投影泼溅中心，通过边缘化产生空间变化、各向异性的平滑，并带幅度补偿。\n- 联合优化位姿均值与协方差，使平滑幅度可随对齐质量自适应扩张或收缩，无需预设调度。\n- 同一模型同时支持固定场景下的相机精化与相机–场景联合优化。\n- 摘要称集成到三个流程（含 VGGT 初始化精化与无 COLMAP 增量重建）后，相机精度与重建质量均有提升；并通过受控优化轨迹展示对齐过程中的自适应不确定性，通过组件消融与相机扰动实验考察其在跟踪与联合重建中的作用。\n\n### 局限性\n摘要未提供足够信息。摘要未给出具体实验数据集、定量指标数值、计算开销、收敛性保证或失败案例等细节；因此无法基于摘要评估其方法在极端位姿误差、实时性、内存成本或泛化性方面的具体局限。摘要提到的“三个流程”仅作概括性描述，未提供各流程的详细配置与对比结果。\n\n### 阅读优先级\n中。理由：论文主题处于高斯泼溅与相机位姿优化的交叉方向，提出的概率投影与自适应平滑机制具有明确的问题针对性，且摘要声称在多个流程中带来相机精度与重建质量提升；但摘要未提供定量结果与实验细节，难以仅凭摘要判断其相对现有方法的实际增益与适用边界。若读者关注高斯泼溅的相机精化、位姿不确定性建模或无 COLMAP 重建，可列为中高优先级进一步阅读全文；若仅需快速了解结论，摘要信息不足以支撑深入判断。"
+      }
+    },
+    "2612.18033": {
+      "brief": {
+        "status": "success",
+        "input_hash": "da51bea1d76f39dc57376357e22fde746ca2c3fee6955fbbbd05ff4fb51f2b47",
+        "prompt_version": "brief-v2-no-related-methods",
+        "updated_at": "2026-12-14T04:52:46Z",
+        "path": "summaries/brief/2612.18033.md",
+        "markdown": "### Metadata\n- 标题：3D-GIFs: 3D Gaussian Infrared Fields for Multisensory Scene Reconstruction\n- 作者：Janghyun Kim, Minseong Kweon, Ukcheol Shin, Jinsun Park\n- 出版日期：2026-12-11T06:22:47Z\n- 分类：主分类为 3D Reconstruction & Multi-view Geometry；次分类为 Neural Scene Representations & Rendering\n- 链接：[摘要](https://arxiv.org/abs/2612.18033)｜[PDF](https://arxiv.org/pdf/2612.18033)｜[项目页](https://janghyun41.github.io/3D-GIFs/)\n\n### 一句话总结\n论文提出 3D-GIFs，一个基于两种受物理启发的先验的 RGB-热红外 3D Gaussian Splatting 框架，用于联合 RGB-热红外三维重建，以改善热场一致性与几何约束。\n\n### 研究问题\n联合 RGB-热红外三维重建需要一个能够同时解释两种物理上不同成像过程的共享表示。摘要指出，现有多模态渲染方法没有联合约束空间温度交互及其与场景几何之间的耦合，导致温度场不一致、几何线索较弱。论文即针对这一问题展开。\n\n### 核心思路/方法\n论文提出 3D-GIFs，一个 RGB-热红外 3D Gaussian Splatting 框架，建立在两种受物理启发的先验之上：\n\n1. **基于体素的傅里叶热传导模块**：将热属性聚合到结构化体素场中，并施加固定的有限差分算子，使相邻区域在光栅化之前发生交互，从而模拟真实世界的热交换。\n2. **深度感知辐射先验**：受 Stefan-Boltzmann 关系与平方反比关系启发，将热外观与渲染深度耦合；该先验通过一个不确定性感知的结构损失来施加，以改善无纹理热区域中的监督。\n\n摘要未提供足够信息说明网络结构细节、训练流程、损失函数完整形式或实现参数。\n\n### 主要贡献\n- 提出 3D-GIFs，一个用于 RGB-热红外联合重建的 3D Gaussian Splatting 框架。\n- 引入基于体素的傅里叶热传导模块，在光栅化前建模相邻区域的热交互。\n- 引入深度感知辐射先验，并通过不确定性感知结构损失将热外观与渲染深度耦合，以增强无纹理热区域的监督。\n- 在 ThermalGaussian 与 ThermoScenes 基准上的实验表明，3D-GIFs 改善了热重建，同时保持高保真 RGB 渲染。\n\n摘要未提供足够信息说明具体指标数值、对比方法清单或消融实验细节。\n\n### 局限性\n摘要未提供足够信息说明该方法的局限性。摘要未提及失败案例、计算开销、对特定数据条件的依赖或泛化性限制。\n\n### 阅读优先级\n**中**\n\n理由：该论文面向 RGB-热红外联合三维重建，问题定义清晰，方法由两个明确的物理先验构成，且摘要给出了基准数据集上的结论性描述。若读者关注多模态 3D Gaussian Splatting、热红外重建或物理先验引导的神经渲染，该论文具有直接相关性。但摘要未提供定量结果、对比细节与局限性讨论，是否构成高优先级阅读需结合读者对热红外多模态重建的具体兴趣判断。"
+      }
     }
   },
   "reports": {
@@ -22074,6 +22174,13 @@
       "status": "success",
       "updated_at": "2026-12-13T05:31:43Z",
       "path": "reports/daily/2026-12-13.md",
+      "tasks": [],
+      "ai_trend_report": true
+    },
+    "2026-12-14": {
+      "status": "success",
+      "updated_at": "2026-12-14T04:52:56Z",
+      "path": "reports/daily/2026-12-14.md",
       "tasks": [],
       "ai_trend_report": true
     }

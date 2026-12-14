@@ -25265,5 +25265,126 @@
     "total_tokens": 14964,
     "estimated_cost_usd": 0.00234696,
     "estimated_cost_cny": 0.016898
+  },
+  {
+    "timestamp": "2026-12-14T04:52:11Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18731",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 583,
+    "completion_tokens": 802,
+    "total_tokens": 1385,
+    "estimated_cost_usd": 0.00030618,
+    "estimated_cost_cny": 0.002204
+  },
+  {
+    "timestamp": "2026-12-14T04:52:16Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18693",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 531,
+    "completion_tokens": 681,
+    "total_tokens": 1212,
+    "estimated_cost_usd": 0.00026502,
+    "estimated_cost_cny": 0.001908
+  },
+  {
+    "timestamp": "2026-12-14T04:52:19Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18683",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 533,
+    "completion_tokens": 593,
+    "total_tokens": 1126,
+    "estimated_cost_usd": 0.00024066,
+    "estimated_cost_cny": 0.001733
+  },
+  {
+    "timestamp": "2026-12-14T04:52:22Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18633",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 454,
+    "completion_tokens": 515,
+    "total_tokens": 969,
+    "estimated_cost_usd": 0.00020776,
+    "estimated_cost_cny": 0.001496
+  },
+  {
+    "timestamp": "2026-12-14T04:52:26Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18550",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 705,
+    "completion_tokens": 879,
+    "total_tokens": 1584,
+    "estimated_cost_usd": 0.00034482,
+    "estimated_cost_cny": 0.002483
+  },
+  {
+    "timestamp": "2026-12-14T04:52:30Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18392",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 634,
+    "completion_tokens": 819,
+    "total_tokens": 1453,
+    "estimated_cost_usd": 0.00031808,
+    "estimated_cost_cny": 0.00229
+  },
+  {
+    "timestamp": "2026-12-14T04:52:33Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18375",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 564,
+    "completion_tokens": 667,
+    "total_tokens": 1231,
+    "estimated_cost_usd": 0.00026572,
+    "estimated_cost_cny": 0.001913
+  },
+  {
+    "timestamp": "2026-12-14T04:52:39Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18343",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 631,
+    "completion_tokens": 700,
+    "total_tokens": 1331,
+    "estimated_cost_usd": 0.00028434,
+    "estimated_cost_cny": 0.002047
+  },
+  {
+    "timestamp": "2026-12-14T04:52:43Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18122",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 480,
+    "completion_tokens": 827,
+    "total_tokens": 1307,
+    "estimated_cost_usd": 0.00029876,
+    "estimated_cost_cny": 0.002151
+  },
+  {
+    "timestamp": "2026-12-14T04:52:46Z",
+    "task": "brief_summary",
+    "arxiv_id": "2612.18033",
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 524,
+    "completion_tokens": 719,
+    "total_tokens": 1243,
+    "estimated_cost_usd": 0.00027468,
+    "estimated_cost_cny": 0.001978
+  },
+  {
+    "timestamp": "2026-12-14T04:52:56Z",
+    "task": "daily_trend_report",
+    "arxiv_id": null,
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 13025,
+    "completion_tokens": 1800,
+    "total_tokens": 14825,
+    "estimated_cost_usd": 0.0023275,
+    "estimated_cost_cny": 0.016758
   }
 ]
