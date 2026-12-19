@@ -66,7 +66,7 @@ Wild-NVS 与 MP-TVGS（2612.29009）分别代表「面向野外数据的通用�
 <!-- DAILY_REPORT_END -->
 
 **Last updated:** 2026-12-18T13:06:33-05:00
-**Total number of papers:** 122
+**Total number of papers:** 120
 **Number of papers added in the latest update:** 27
 **Categories tracked:** cs.CV, cs.GR, cs.RO, eess.IV
 
@@ -5402,57 +5402,6 @@ Feed-forward 3D Gaussian reconstruction has shown remarkable success by enabling
 
 </details>
 
-#### 2026-12-12 - ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving
-
-**Authors:** Miaoxin Shen, Yunong Mao, Lei He
-**Links:** [abs](https://arxiv.org/abs/2612.20007) - [pdf](https://arxiv.org/pdf/2612.20007)
-**Primary category:** Neural Scene Representations & Rendering
-**Secondary categories:** Embodied / Robotics / AR Applications
-**Matched keywords:** view synthesis, rendering, autonomous driving
-
-<details>
-<summary>AI 简析</summary>
-
-### Metadata
-- 标题：ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving
-- 作者：Miaoxin Shen, Yunong Mao, Lei He
-- 出版日期：2026-12-12T14:38:27Z
-- 分类：主分类 Neural Scene Representations & Rendering；次分类 Embodied / Robotics / AR Applications
-- 链接：abstract_url: https://arxiv.org/abs/2612.20007 ；pdf_url: https://arxiv.org/pdf/2612.20007
-
-### 一句话总结
-ROS-EVS 面向自动驾驶的外推式视图合成，针对记录轨迹之外的渲染可靠性问题，提出通过可靠几何构建与轨迹外监督生成来改善离轨迹渲染的方法框架。
-
-### 研究问题
-摘要指出，外推式视图合成（EVS）对闭环自动驾驶训练与评估至关重要，但受几何不准确和视角相关可见性变化影响，记录轨迹之外的可靠渲染仍具挑战。现有方法尝试用 LiDAR 约束、深度先验或伪视图监督改进外推渲染，但摘要认为问题仍未根本解决：稀疏且不一致的源几何无法在视角位移下提供可靠几何支撑，而可见性变化又会进一步引入监督误差与遮挡伪影。
-
-### 核心思路/方法
-摘要给出的框架包含两方面：一是通过互补的高斯初始化（complementary Gaussian seeding）与选择性深度校准（selective depth calibration）建立可靠几何；二是利用保边界面（boundary-preserving surfaces）和目标视图可见性推理（target-view visibility reasoning）生成轨迹外监督，从而支持记录轨迹之外的稳健外推渲染。
-
-### 主要贡献
-- 提出 ROS-EVS 框架，同时处理不可靠源几何与可见性不一致监督两个问题。
-- 在几何层面，使用互补高斯初始化与选择性深度校准构建可靠几何。
-- 在监督层面，结合保边界面与目标视图可见性推理生成轨迹外监督。
-- 摘要声称在 Waymo 和 CARLA 上的定量与定性评估中取得 SOTA 外推性能，并持续优于所评估的公开可复现基线。
-
-### 局限性
-- 摘要未提供足够信息说明方法的具体实现细节、网络结构、训练设置与超参数。
-- 摘要未提供足够信息说明定量指标的数值、对比基线清单及消融实验结果。
-- 摘要未提供足够信息说明计算开销、实时性、对 LiDAR 或深度先验的依赖程度，以及失败案例或适用边界。
-- 摘要未提供足够信息说明在 Waymo 与 CARLA 上的具体数据划分、评估协议和泛化条件。
-
-### 阅读优先级
-中。理由：该论文聚焦自动驾驶闭环训练与评估所需的外推视图合成，问题定义清晰，且摘要声称在 Waymo 与 CARLA 上取得 SOTA 外推性能；但摘要未给出实验数值、实现细节与局限性信息，是否值得深入阅读需结合全文中的方法细节、基线对比和消融结果进一步判断。
-
-</details>
-
-<details>
-<summary>Abstract</summary>
-
-Extrapolative view synthesis (EVS) is essential for closed-loop autonomous driving training and evaluation, yet reliable off-trajectory rendering remains challenging due to geometric inaccuracies and viewpoint-dependent visibility changes beyond the recorded trajectory. Existing methods attempt to improve extrapolative rendering with LiDAR constraints, depth priors, or pseudo-view supervision. However, the problem remains fundamentally unresolved: sparse and inconsistent source geometry fails to provide the reliable geometric support required under viewpoint displacement, while visibility changes further induce supervision errors and occlusion artifacts. To tackle these limitations, we propose Reliable Off-Trajectory Supervision for Extrapolative View Synthesis (ROS-EVS), a framework that addresses both unreliable source geometry and visibility-inconsistent supervision. It establishes reliable geometry through complementary Gaussian seeding and selective depth calibration, then generates off-trajectory supervision with boundary-preserving surfaces and target-view visibility reasoning, enabling robust extrapolative rendering beyond the recorded trajectory. Our method achieves state-of-the-art (SOTA) extrapolation performance on Waymo and CARLA across both quantitative and qualitative evaluations, consistently outperforming the evaluated publicly reproducible baselines and achieving the best overall extrapolation performance, demonstrating the effectiveness of ROS-EVS for robust off-trajectory view synthesis.
-
-</details>
-
 ## Embodied / Robotics / AR Applications
 
 ### 2026-12
@@ -6917,63 +6866,6 @@ SAID 让遥操作者只用手势表达“想做什么”，由学习到的控制
 <summary>Abstract</summary>
 
 In-hand manipulation, such as rotating or sliding a grasped object, is central to dexterous hands but is hard to demonstrate through teleoperation for real-world data. Without force feedback, the teleoperator cannot act reactively, and their finger motions do not carry over to a robot hand with a different morphology. We ask whether the operator can instead specify only the desired manipulation intent through hand gestures while a learned controller coordinates the robot's fingers. We propose SAID (Shared Autonomy via Intent Decoding), a teleoperation system that enables rotating, translating, and holding objects of different geometries within a robot hand. An Intent Decoder reads the teleoperator's hand motion and predicts their intent as a command from a motion vocabulary, together with its speed. A General Controller drives the robot hand to execute the command while following the teleoperator's hand motion. It is trained in simulation with reinforcement learning on hundreds of procedurally generated objects and distilled into a point-cloud-based student policy. The system is plug-and-play, allowing the teleoperator to switch assistance on for in-hand manipulation and off to resume direct control. We evaluated SAID on 13 tasks that require in-hand manipulation of unseen real-world objects, with the robot hand both fixed on a table and mounted on a robot arm. The tasks ranged from flipping a cube to rotating and translating a hammer. SAID succeeded in 88 of 130 trials, compared with 6 of 130 for direct kinematic teleoperation, showing that our system can significantly improve dexterity in teleoperation.
-
-</details>
-
-#### 2026-12-12 - AnyGSLoc: Primitive-Decoupled Visual Localization from Prebuilt Gaussian Scenes
-
-**Authors:** Qiyuan Shen, Chunxiang Wang, Ming Yang
-**Links:** [abs](https://arxiv.org/abs/2612.19983) - [pdf](https://arxiv.org/pdf/2612.19983)
-**Primary category:** Embodied / Robotics / AR Applications
-**Secondary categories:** None
-**Matched keywords:** pose estimation, rendering, mapping, localization
-
-<details>
-<summary>AI 简析</summary>
-
-### Metadata
-- 标题：AnyGSLoc: Primitive-Decoupled Visual Localization from Prebuilt Gaussian Scenes
-- 作者：Qiyuan Shen, Chunxiang Wang, Ming Yang
-- 出版日期：2026-12-12T14:11:48Z
-- 分类：Embodied / Robotics / AR Applications
-- 链接：[摘要](https://arxiv.org/abs/2612.19983) / [PDF](https://arxiv.org/pdf/2612.19983)
-
-### 一句话总结
-AnyGSLoc 将预构建的高斯场景转换为独立的 3D 地标地图，通过解耦原语的重建与离线地图存储，实现无需在线渲染的单阶段视觉定位，并在精度、存储与延迟上均优于 ULF-Loc。
-
-### 研究问题
-直接从预构建高斯场景进行视觉定位存在两方面实际限制：一是查询时渲染会引入延迟；二是由高斯中心或渲染深度导出的地标位置可能偏离图像特征的真实 3D 表面点。论文旨在解决如何在原始建图图像不可用时，仍能从高斯场景中获得面向定位的、几何可靠的地标地图。
-
-### 核心思路/方法
-- **独立地标地图构建**：将预构建高斯场景转换为仅含 3D 坐标与描述子的独立地标地图，支持全局 2D-3D 匹配与 PnP-RANSAC，查询阶段无需在线渲染。
-- **原语解耦重建**：不直接继承与高斯原语耦合的位置，而是在渲染视图间对经校验的特征轨迹进行三角化，以恢复更接近 3D 表面点的地标位置。
-- **检测过滤**：利用渲染 RGB 结构、不透明度与深度在匹配前过滤不可靠检测。
-- **视角均衡融合**：通过视角均衡的融合减少视角采样偏差。
-- **面向定位的选择策略**：综合单个地标的可靠性及其在视角覆盖和 6-DoF 位姿信息上的边际增益进行筛选。
-
-### 主要贡献
-- 提出将预构建高斯场景转为独立地标地图的定位框架，消除查询时渲染开销。
-- 提出原语解耦的重建方式，缓解高斯中心/渲染深度与特征 3D 表面点不一致的问题。
-- 在 24 个公开场景与 5 个新户外场景上报告了最先进精度，并具有更低的存储与延迟。
-- 在 Cambridge Landmarks 上报告：使用 25.4 MB 地图、74.2 ms，达到 8.54 cm 中位与 19.74 cm 平均平移误差；相较 ULF-Loc，平均误差降低 86.9%、地图大小降低 75.6%、运行时间降低 95.3%。
-- 摘要称进一步实验展示了跨高斯表示与局部特征提取器的泛化性、跨设备定位以及视觉里程计漂移抑制能力。
-
-### 局限性
-- 摘要未提供足够信息说明各对比实验的具体设置、数据集划分与统计显著性。
-- 摘要未提供足够信息说明方法在极端光照、动态场景或大尺度场景下的失败案例与鲁棒性边界。
-- 摘要未提供足够信息说明地标地图构建阶段的离线计算成本与耗时。
-- 摘要未提供足够信息说明“跨高斯表示”与“跨设备”实验的具体范围与限制条件。
-- 代码与基准将在录用后发布，当前可复现性信息有限。
-
-### 阅读优先级
-**高**。理由：该工作直接针对高斯场景视觉定位中的延迟与地标几何偏差两个实际问题，报告了在精度、存储和运行时间上的显著改进，且涉及机器人/AR 应用场景；对关注高斯表示用于定位、地图压缩与实时位姿估计的研究者有较高参考价值。
-
-</details>
-
-<details>
-<summary>Abstract</summary>
-
-Visual localization directly from prebuilt Gaussian scenes has practical limitations: query-time rendering adds latency, and landmark positions derived from Gaussian centers or rendered depths can deviate from 3D surface points of image features. We present AnyGSLoc, which converts these scenes into standalone landmark maps for single-stage pose estimation even when original mapping images are unavailable. Instead of inheriting primitive-coupled positions, AnyGSLoc performs primitive-decoupled reconstruction by triangulating verified feature tracks across rendered views. Rendered RGB structure, opacity, and depth filter unreliable detections before matching, while view-balanced fusion reduces viewpoint-sampling bias. Localization-oriented selection combines individual reliability with marginal gains in view coverage and 6-DoF pose information. Storing only 3D coordinates and descriptors enables global 2D-3D matching and PnP-RANSAC without online rendering. Across 24 public and 5 new outdoor scenes, AnyGSLoc achieves state-of-the-art accuracy with lower storage and latency. On Cambridge Landmarks, it reaches 8.54 cm median and 19.74 cm mean translation error using a 25.4 MB map in 74.2 ms, cutting mean error by 86.9%, map size by 75.6%, and runtime by 95.3% over ULF-Loc. Further experiments demonstrate generalization across Gaussian representations and local feature extractors, cross-device localization, and visual odometry drift suppression. Code and benchmark will be released upon acceptance.
 
 </details>
 
