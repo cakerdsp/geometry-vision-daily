@@ -26783,5 +26783,16 @@
     "total_tokens": 15078,
     "estimated_cost_usd": 0.00236292,
     "estimated_cost_cny": 0.017013
+  },
+  {
+    "timestamp": "2026-12-19T18:09:59Z",
+    "task": "daily_trend_report",
+    "arxiv_id": null,
+    "model": "deepseek-v4-flash",
+    "prompt_tokens": 13278,
+    "completion_tokens": 1800,
+    "total_tokens": 15078,
+    "estimated_cost_usd": 0.00236292,
+    "estimated_cost_cny": 0.017013
   }
 ]
