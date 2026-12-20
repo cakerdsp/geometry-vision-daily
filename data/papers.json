@@ -30,7 +30,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.29443",
     "pdf_url": "https://arxiv.org/pdf/2612.29443",
     "first_seen": "2026-12-18T13:06:33-05:00",
-    "last_seen": "2026-12-19T12:37:36-05:00"
+    "last_seen": "2026-12-20T12:45:07-05:00"
   },
   {
     "arxiv_id": "2612.29442",
@@ -63,7 +63,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.29442",
     "pdf_url": "https://arxiv.org/pdf/2612.29442",
     "first_seen": "2026-12-18T13:06:33-05:00",
-    "last_seen": "2026-12-19T12:37:36-05:00"
+    "last_seen": "2026-12-20T12:45:07-05:00"
   },
   {
     "arxiv_id": "2612.29285",
@@ -97,7 +97,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.29285",
     "pdf_url": "https://arxiv.org/pdf/2612.29285",
     "first_seen": "2026-12-18T13:06:33-05:00",
-    "last_seen": "2026-12-19T12:37:36-05:00"
+    "last_seen": "2026-12-20T12:45:07-05:00"
   },
   {
     "arxiv_id": "2612.29249",
@@ -135,7 +135,7 @@
     "abstract_url": "https://arxiv.org/abs/2612.29249",
     "pdf_url": "https://arxiv.org/pdf/2612.29249",
     "first_seen": "2026-12-18T13:06:33-05:00",
-    "last_seen": "2026-12-19T12:37:36-05:00"
+    "last_seen": "2026-12-20T12:45:07-05:00"
   },
   {
     "arxiv_id": "2612.29123",
@@ -4472,290 +4472,6 @@
     ],
     "abstract_url": "https://arxiv.org/abs/2612.21135",
     "pdf_url": "https://arxiv.org/pdf/2612.21135",
-    "first_seen": "2026-12-15T05:47:54-05:00",
-    "last_seen": "2026-12-15T05:47:54-05:00"
-  },
-  {
-    "arxiv_id": "2612.20969",
-    "version": "v1",
-    "title": "High-Speed Human Reconstruction with Events and Frames",
-    "authors": [
-      "Samuel Francis Wallace",
-      "Roberto Pellerito",
-      "Davide Scaramuzza"
-    ],
-    "abstract": "Classical 3D reconstruction of faces and bodies is fundamentally limited by standard camera frame rates. During rapid motions, such as a quick head turn, a kick, or a blink, critical information is lost in the blind time between frames, causing severe temporal aliasing. We present Event-based Human Reconstruction (EHR), which reconstructs 3D faces and bodies at high temporal resolution by combining an RGB camera with an event camera. EHR propagates RGB keypoints using an event-based neural point tracker, fits parametric models to the tracks, and refines the meshes via a novel mesh-derived contrast-maximization objective. EHR reduces head mesh error by 14\\% compared with event-based frame synthesis and 44\\% compared with linear interpolation. On human body reconstruction, it reduces joint error by 15\\% compared with reconstruction without events and 20\\% compared with the best events-only method achieving a new state of the art. To address the scarcity of event-based evaluation data, we introduce EventHead and eNeRSemble, two novel datasets featuring synchronized event streams and RGB images. Code and dataset are available here https://github.com/uzh-rpg/EHR",
-    "published": "2026-12-13T17:00:03Z",
-    "updated": "2026-12-13T17:00:03Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV"
-    ],
-    "primary_category": "Dynamic / 4D Reconstruction",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "human reconstruction",
-      "3D reconstruction"
-    ],
-    "classification_score": 6,
-    "classification_reasons": [
-      "Matched title phrase: human reconstruction",
-      "Matched abstract phrase: human reconstruction"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.20969",
-    "pdf_url": "https://arxiv.org/pdf/2612.20969",
-    "first_seen": "2026-12-15T05:47:54-05:00",
-    "last_seen": "2026-12-15T05:47:54-05:00"
-  },
-  {
-    "arxiv_id": "2612.20893",
-    "version": "v1",
-    "title": "SynHMR: Synergistic Joint-Mesh Modeling for LiDAR-based Human Mesh Reconstruction",
-    "authors": [
-      "Rui Shi",
-      "Xiaoqi An",
-      "Lin Zhao",
-      "Di Wang",
-      "Chen Gong",
-      "Le Zhang"
-    ],
-    "abstract": "LiDAR-based Human Mesh Reconstruction (HMR) is crucial for understanding human activities in real-world environments. However, the inherent sparsity of LiDAR point clouds often causes severe loss of anatomical details, limiting reconstruction accuracy. Although recent methods have made promising progress, most still follow a decoupled pipeline that first estimates skeletal joints and then reconstructs the mesh, leading to error propagation under sparse observations. To address this issue and fully exploit both the topological guidance of the skeleton on the mesh and the spatial constraints of the surface mesh on the skeleton, we propose SynHMR, a Synergistic Joint-Mesh Modeling framework for robust LiDAR-based HMR. Specifically, we first initialize both the skeletal joints and the mesh vertices as queries equipped with positional information for co-optimization. We then design a Geometry-Aware Transformer that leverages point cloud features to apply the attention mechanism between joint and vertex queries, enabling their iterative refinement through mutual information exchange. Furthermore, we introduce a Noise-Augmented Learning strategy that injects perturbed joint queries during training. This reduces the impact of noise while encouraging bidirectional association between joints and mesh. Extensive experiments on LiDARHuman26M, SLOPER4D, and Human-M3 demonstrate that SynHMR achieves state-of-the-art performance among LiDAR-based HMR approaches. The project page is available at https://github.com/ShiRui1208/SynHMR.",
-    "published": "2026-12-13T15:45:03Z",
-    "updated": "2026-12-13T15:45:03Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV"
-    ],
-    "primary_category": "3D Reconstruction & Multi-view Geometry",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "mesh reconstruction"
-    ],
-    "classification_score": 6,
-    "classification_reasons": [
-      "Matched title phrase: mesh reconstruction",
-      "Matched abstract phrase: mesh reconstruction"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.20893",
-    "pdf_url": "https://arxiv.org/pdf/2612.20893",
-    "first_seen": "2026-12-15T05:47:54-05:00",
-    "last_seen": "2026-12-15T05:47:54-05:00"
-  },
-  {
-    "arxiv_id": "2612.20850",
-    "version": "v1",
-    "title": "Depth-Aware Visual Manipulation Relationship Reasoning with Gated Decoder-Layer Aggregation",
-    "authors": [
-      "Yucen Peng",
-      "Xibo Ke",
-      "Weibang Bai"
-    ],
-    "abstract": "Object retrieval in cluttered scenes depends on removal order, since an object that appears graspable may still support or constrain its neighbors. Inferring this order from a single observation requires accurate object localization and recovery of a sparse, directed relationship graph over many possible ordered pairs. We propose a depth-aware model for visual manipulation relationship reasoning that jointly detects objects and predicts this graph from aligned RGB-D input. Specifically, DFormerV2-S produces multi-scale RGB-D features, while Deformable DETR generates object queries that are progressively refined across six decoder layers. For each ordered query pair, our relation head constructs a directed representation from every layer and combines the resulting evidence with pair-dependent sigmoid gates. Under the unified end-to-end protocol on the ManipRelaD dataset, the model achieves 31.68% triplet F1 and 13.91% full-scene accuracy, improving upon the strongest compared baseline by 8.69 and 2.94 percentage points, respectively.",
-    "published": "2026-12-13T15:05:36Z",
-    "updated": "2026-12-13T15:05:36Z",
-    "primary_arxiv_category": "cs.RO",
-    "arxiv_categories": [
-      "cs.RO"
-    ],
-    "primary_category": "Embodied / Robotics / AR Applications",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "manipulation",
-      "localization"
-    ],
-    "classification_score": 4,
-    "classification_reasons": [
-      "Matched title keyword: manipulation",
-      "Matched abstract keyword: manipulation",
-      "Matched abstract keyword: localization"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.20850",
-    "pdf_url": "https://arxiv.org/pdf/2612.20850",
-    "first_seen": "2026-12-15T05:47:54-05:00",
-    "last_seen": "2026-12-16T01:33:01-05:00"
-  },
-  {
-    "arxiv_id": "2612.20533",
-    "version": "v1",
-    "title": "VoxWeave: Watertight Mesh Reconstruction via Differentiable Parametric Surfaces",
-    "authors": [
-      "Dongdong Bai",
-      "Tiantian Liu",
-      "Junyu Liu",
-      "Jupeng Luo",
-      "Chang Liu",
-      "Tianyu Huang"
-    ],
-    "abstract": "Reconstructing watertight meshes from multi-view images is essential for downstream tasks such as physical simulation, 3D printing, and industrial design. Despite substantial recent advances in 3D reconstruction, the reliable recovery of watertight meshes remains challenging. Most existing methods optimize learnable scene representations by minimizing differentiable losses. However, watertightness is inherently a discrete topological property that cannot be rigorously enforced by gradient-based data-driven optimization alone. To address this limitation, we present VoxWeave, a novel approach for modeling and reconstructing watertight meshes from multi-view images. VoxWeave uses a hybrid scene representation that combines the grid-aligned connectivity of occupied voxels with the local geometric expressiveness of Bézier patches. It outputs high-quality watertight meshes through a two-stage training pipeline, in which a rule-based conversion module bridges the two stages. We demonstrate that our method produces watertight meshes for all test objects, whereas no baseline method achieves. Our method also trains substantially faster and achieves reconstruction quality competitive with or superior to that of the baselines. The resulting meshes can be used directly in downstream simulation and fabrication workflows.",
-    "published": "2026-12-13T08:26:16Z",
-    "updated": "2026-12-13T08:26:16Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV",
-      "cs.GR"
-    ],
-    "primary_category": "3D Reconstruction & Multi-view Geometry",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "3D reconstruction",
-      "mesh reconstruction",
-      "scene representation",
-      "simulation"
-    ],
-    "classification_score": 6,
-    "classification_reasons": [
-      "Matched abstract phrase: 3D reconstruction",
-      "Matched title phrase: mesh reconstruction"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.20533",
-    "pdf_url": "https://arxiv.org/pdf/2612.20533",
-    "first_seen": "2026-12-15T05:47:54-05:00",
-    "last_seen": "2026-12-16T01:33:01-05:00"
-  },
-  {
-    "arxiv_id": "2612.20474",
-    "version": "v1",
-    "title": "VLAlign: Bridging Navigation and Manipulation through a Learned Alignment Model",
-    "authors": [
-      "Xinyu He",
-      "Junxi Lai",
-      "Yongxi Huang",
-      "Renming Huang",
-      "Cewu Lu",
-      "Panpan Cai"
-    ],
-    "abstract": "Manipulation policies learned through imitation learning excel at dexterous tasks. However, in a mobile manipulation system, navigation rarely guarantees suitable initialization states for downstream manipulation. We introduce VLAlign, a model for last-mile alignment that predicts policy-compatible whole-body initialization states from multi-view RGB observations and task instructions. VLAlign learns directly from manipulation demonstrations without additional policy rollouts. It integrates pretrained geometric and semantic representations through multilevel Global Fusion with bidirectional feature interactions and auxiliary geometric supervision. Experiments in simulation and real-world environments demonstrate consistent improvements over strong baselines across seen and unseen scenes, with only 1.80 s mean inference time. Beyond improving manipulation success, VLAlign further enables novel compositions of learned skills through repeated last-mile alignment and steering the behavior of frozen manipulation policies by controlling initialization states, without policy retraining.",
-    "published": "2026-12-13T06:34:48Z",
-    "updated": "2026-12-13T06:34:48Z",
-    "primary_arxiv_category": "cs.RO",
-    "arxiv_categories": [
-      "cs.RO"
-    ],
-    "primary_category": "Embodied / Robotics / AR Applications",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "manipulation",
-      "simulation"
-    ],
-    "classification_score": 4,
-    "classification_reasons": [
-      "Matched title keyword: manipulation",
-      "Matched abstract keyword: manipulation",
-      "Matched abstract keyword: simulation"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.20474",
-    "pdf_url": "https://arxiv.org/pdf/2612.20474",
-    "first_seen": "2026-12-15T05:47:54-05:00",
-    "last_seen": "2026-12-16T01:33:01-05:00"
-  },
-  {
-    "arxiv_id": "2612.20292",
-    "version": "v1",
-    "title": "Coloring Plato's Cave: Generative Single-View 3D Reconstruction from RGB and Two-Bounce LiDAR",
-    "authors": [
-      "Eli Underwood",
-      "Tzofi Klinghoffer",
-      "Leslie M. Collins",
-      "Ramesh Raskar"
-    ],
-    "abstract": "Occlusions make single-view 3D reconstruction fundamentally ambiguous: RGB-based generative models can synthesize plausible unseen content, but their novel views may lack photometric consistency and physical grounding. In contrast, LiDAR can exploit indirect light to constrain occluded geometry, yet reconstruction becomes underconstrained with sparse, noisy, or low-resolution measurements. We introduce Plato Gaussian Ray Tracing (PlatoGRT), which combines a single RGB image with co-located two-bounce LiDAR measurements to leverage their complementary strengths. We first reconstruct coarse geometry from two-bounce LiDAR measurements using 3D Gaussian ray tracing, then use this geometry to guide a video diffusion model for novel-view synthesis. LiDAR-derived geometry guides generation to be physically accurate, while visual priors synthesize plausible content where geometry is noisy or missing. A 3D cache improves photometric consistency across generated views, allowing these views to be used to refine geometry and texture the scene. The refined geometry, in turn, guides subsequent rounds of generation, progressively improving scene structure and appearance. Across synthetic and real-world scenes, PlatoGRT achieves up to 7.6 dB higher PSNR than RGB baselines and up to 47% lower depth L1 error than LiDAR baselines.",
-    "published": "2026-12-12T22:43:44Z",
-    "updated": "2026-12-12T22:43:44Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV"
-    ],
-    "primary_category": "3D Reconstruction & Multi-view Geometry",
-    "secondary_categories": [
-      "Neural Scene Representations & Rendering"
-    ],
-    "matched_keywords": [
-      "3D reconstruction",
-      "novel view synthesis",
-      "view synthesis"
-    ],
-    "classification_score": 6,
-    "classification_reasons": [
-      "Rescued from exclusion by geometry keywords: 3D reconstruction, reconstruction, geometry",
-      "Matched title phrase: 3D reconstruction",
-      "Matched abstract phrase: 3D reconstruction",
-      "Matched abstract phrase: novel view synthesis",
-      "Matched abstract phrase: view synthesis"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.20292",
-    "pdf_url": "https://arxiv.org/pdf/2612.20292",
-    "first_seen": "2026-12-15T05:47:54-05:00",
-    "last_seen": "2026-12-15T05:47:54-05:00"
-  },
-  {
-    "arxiv_id": "2612.20247",
-    "version": "v1",
-    "title": "Parallax: Monocular Depth Estimation with Decoder-Conditioned Scale-Space Detail Attention",
-    "authors": [
-      "Lovejeet Matharu"
-    ],
-    "abstract": "Monocular depth estimation aims to recover the spatial structure of a scene from a single RGB image. Changes in lighting, weather, and surface appearance can make the same geometry look very different. In this paper, I introduce Parallax, a model for monocular relative depth estimation across diverse indoor and outdoor environments. Parallax integrates intermediate features from a frozen DINOv2 transformer at four levels of a convolutional encoder. I propose scale-space detail attention (SSDA), a mechanism that uses decoder context to select among several spatial scales at each skip connection. This design allows the decoder to draw on scene context when reconstructing fine structures and object boundaries. Training combined measured depth, synthetic geometry, and teacher-generated targets for real photographs, with over nine million images across development stages. The objective combines masked absolute error, depth-gradient matching, and structural similarity. In qualitative tests during development, Parallax produced coherent depth maps for daytime and nighttime scenes, including photographs taken in rain. Predictions placed the sky behind foreground objects and distinguished the outlines of glass and reflective surfaces. These observations illustrate how scene layout and local detail can be recovered together under varied imaging conditions.",
-    "published": "2026-12-12T21:09:49Z",
-    "updated": "2026-12-12T21:09:49Z",
-    "primary_arxiv_category": "cs.CV",
-    "arxiv_categories": [
-      "cs.CV",
-      "cs.AI",
-      "cs.LG"
-    ],
-    "primary_category": "3D Reconstruction & Multi-view Geometry",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "depth estimation",
-      "monocular depth"
-    ],
-    "classification_score": 12,
-    "classification_reasons": [
-      "Matched title phrase: depth estimation",
-      "Matched abstract phrase: depth estimation",
-      "Matched title phrase: monocular depth",
-      "Matched abstract phrase: monocular depth"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.20247",
-    "pdf_url": "https://arxiv.org/pdf/2612.20247",
-    "first_seen": "2026-12-15T05:47:54-05:00",
-    "last_seen": "2026-12-15T05:47:54-05:00"
-  },
-  {
-    "arxiv_id": "2612.20185",
-    "version": "v1",
-    "title": "Intent-Driven Shared Autonomy Enables In-Hand Manipulation in Dexterous Teleoperation",
-    "authors": [
-      "Han Yang",
-      "Ziling Chen",
-      "Matteo Grimaldi",
-      "Tong Jian",
-      "Gregory R. Freeburn",
-      "Chuang Gan",
-      "Tao Yu",
-      "Saleh Nabi"
-    ],
-    "abstract": "In-hand manipulation, such as rotating or sliding a grasped object, is central to dexterous hands but is hard to demonstrate through teleoperation for real-world data. Without force feedback, the teleoperator cannot act reactively, and their finger motions do not carry over to a robot hand with a different morphology. We ask whether the operator can instead specify only the desired manipulation intent through hand gestures while a learned controller coordinates the robot's fingers. We propose SAID (Shared Autonomy via Intent Decoding), a teleoperation system that enables rotating, translating, and holding objects of different geometries within a robot hand. An Intent Decoder reads the teleoperator's hand motion and predicts their intent as a command from a motion vocabulary, together with its speed. A General Controller drives the robot hand to execute the command while following the teleoperator's hand motion. It is trained in simulation with reinforcement learning on hundreds of procedurally generated objects and distilled into a point-cloud-based student policy. The system is plug-and-play, allowing the teleoperator to switch assistance on for in-hand manipulation and off to resume direct control. We evaluated SAID on 13 tasks that require in-hand manipulation of unseen real-world objects, with the robot hand both fixed on a table and mounted on a robot arm. The tasks ranged from flipping a cube to rotating and translating a hammer. SAID succeeded in 88 of 130 trials, compared with 6 of 130 for direct kinematic teleoperation, showing that our system can significantly improve dexterity in teleoperation.",
-    "published": "2026-12-12T19:00:12Z",
-    "updated": "2026-12-12T19:00:12Z",
-    "primary_arxiv_category": "cs.RO",
-    "arxiv_categories": [
-      "cs.RO"
-    ],
-    "primary_category": "Embodied / Robotics / AR Applications",
-    "secondary_categories": [],
-    "matched_keywords": [
-      "manipulation",
-      "simulation"
-    ],
-    "classification_score": 4,
-    "classification_reasons": [
-      "Matched title keyword: manipulation",
-      "Matched abstract keyword: manipulation",
-      "Matched abstract keyword: simulation"
-    ],
-    "abstract_url": "https://arxiv.org/abs/2612.20185",
-    "pdf_url": "https://arxiv.org/pdf/2612.20185",
     "first_seen": "2026-12-15T05:47:54-05:00",
     "last_seen": "2026-12-15T05:47:54-05:00"
   }
