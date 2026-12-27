@@ -11,12 +11,12 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 
 ### 数据概况
 
-- 当前滚动窗口论文数：98
+- 当前滚动窗口论文数：93
 - 分类分布：
-  - Neural Scene Representations & Rendering: 25
   - 3D Reconstruction & Multi-view Geometry: 24
-  - Embodied / Robotics / AR Applications: 23
-  - Dynamic / 4D Reconstruction: 15
+  - Neural Scene Representations & Rendering: 23
+  - Embodied / Robotics / AR Applications: 21
+  - Dynamic / 4D Reconstruction: 14
   - Geometry Foundation Models: 11
 - 当前兴趣方向：未指定
 - 当前显式任务：未指定
@@ -25,50 +25,53 @@ A daily updated collection of papers on geometry foundation models, 3D reconstru
 
 #### 今日主要趋势
 
-1. **几何基础模型（GFM）正从“重建工具”被复用为“策略/规划与系统骨干”**，推动“一个模型多种下游角色”的范式。
-   - **GeoPlan** 直接把 VGGT-Ω 的跨帧处理与相机位姿预测能力改造成端到端规划器，用可学习未来帧提示词占位，把位姿预测转换为轨迹，省掉独立规划头。
-   - **HyViGS-SLAM** 将 GFM 作为稠密几何先验源，与经典视觉惯性估计异步配合，体现 GFM 作为“可插拔先验模块”的系统角色。
-   - **Inner PieceS**（免训练、模型无关）把 GFM/VGGT-Ω 类前馈深度当作可被外部一致性后处理改善的对象，说明 GFM 输出正被视为可组合的中间量而非终点。
+1. **几何基础模型（GFM）从"感知工具"转向"直接可用的决策/建图骨干"**
+   - GeoPlan（2612.41410）把 VGGT-$\Omega$ 直接改造成规划器，不加规划头，用可学习未来帧提示词让 GFM 预测相机位姿并转成轨迹；
+   - HyViGS-SLAM（2612.41122）把 GFM 作为稠密几何先验源，与经典视觉惯性估计异步耦合；
+   - Inner PieceS（2612.40637）以模型无关、免训练的方式对 GFM 深度输出做动态区域时间一致性修正（应用于 VGGT-$\Omega$、MegaSaM、Depth Anything 3）。
+   - 共同信号：GFM 正在被当作"可复用的几何接口"，其上叠加规划、SLAM、时序校正等下游模块，而不是重新训练专用模型。
 
-2. **3DGS 表示层从“单一图元 + 逐像素分配”走向“容量/图元类型/时间窗口的自适应分配”**，核心矛盾从保真度转向表示效率与冗余。
-   - **FORA** 反对“一像素一高斯”，在视频窗口内共享前景高斯预算，按误差预览 + 深度一致重投影证据排序分配。
-   - **AMPS** 在训练中按局部几何/外观/镜面/可见性信号在 Gaussian、Beta、Triangle 之间重分配图元，并配统一单遍光栅器与异质致密化。
-   - **Compact and Unified Feed-Forward 4DGS** 借鉴视频压缩“预测—修正”，复用前块高斯、用 KV 缓存维持时空一致，减少冗余高斯。
-   - **C³Splat** 从码率侧利用跨视角冗余，说明冗余问题同时存在于表示与压缩两端。
+2. **前馈式 3D/4D 重建的重心从"能否重建"转向"预算、压缩与一致性"**
+   - FORA（2612.41130）跨视频窗口共享前景高斯预算，按误差与重投影证据联合排序分配基元；
+   - C$^3$Splat（2612.41138）用因果跨视角熵模型压缩前馈 3DGS 中间特征，报告 PSNR BD-rate −21.26%；
+   - Compact and Unified Feed-Forward 4DGS（2612.40687）用 KV-cache 记忆与"预测—修正"式高斯复用来压缩长序列 4D 表示；
+   - AMPS（2612.40857）在训练中自适应重分配 Gaussian/Beta/Triangle 多种图元，带自适应容量预算。
+   - 共同信号：表示效率（高斯数量、码率、图元类型）已成为与前馈速度并列的一等目标。
 
-3. **前馈重建向“时序/长序列一致性 + 因果可外推”推进，并暴露“可视化保真≠运动正确”的评估缺口**。
-   - **Compact and Unified Feed-Forward 4DGS** 面向长多视角序列、无位姿、自回归分块 + KV 缓存。
-   - **Inner PieceS** 针对前馈深度在动态区的时间抖动，用分段刚体运动平均做免训练聚合。
-   - **Motion from Doppler** 揭示动态高斯泼溅可到 29.9 dB PSNR 但车速仅 1–17% 真值，并提出因果外推评测（3s 历史→1.9s 未来）与雷达多普勒校正。这是对“指标掩盖错误”的方法论级提醒。
+3. **3DGS 从"渲染表示"扩展为"可编辑、可语义化、可压缩、可用于数据生成的基础设施"**
+   - Group-Splat（2612.41358）用量化码本 + 射线一致性约束解决 2D 伪标签跨视角冲突下的 3D 实例分割；
+   - Semantic-ATDOM（2612.40864）把在线 SfM、增量 3DGS 与开放词汇分割结合，做灾害响应场景的近实时语义正射图；
+   - SplatWorlds（2612.40948）以 3DGS 世界模型解耦静态环境与机器人交互，构建 1,116 个操作环境的数据引擎；
+   - C$^3$Splat 则把 3DGS 中间特征当作可压缩码流。
+   - 共同信号：3DGS 的"下游用途"（分割、语义地图、数据合成、传输）比表示本身更受关注。
 
-4. **2D 伪标签/基础模型监督到 3D 表示的“跨视角不一致”成为公共瓶颈，解法集中在量化、融合与噪声鲁棒目标**。
-   - **Group-Splat** 用可学习码本 + 最近原型量化 + 正交约束 + 射线一致性 + 噪声鲁棒目标，直接对“同物体不同 ID、α 混合退化”下手。
-   - **Semantic-ATDOM** 面对同类问题，用可靠性加权映射 + 多视角融合增量更新高斯语义状态，并加正射输出过滤。
-   - 两者共同点：不再假设伪标签正确，而是把“冲突”显式建模进优化目标。
+4. **动态/4D 重建开始正面处理"运动是否正确"与"跨帧监督噪声"**
+   - Motion from Doppler（2612.40339）指出动态 GS 在留出帧 PSNR 高达 29.9 dB 时车辆速度仅为真值 1–17%，提出因果外推评估与雷达多普勒速度约束（MoDo）；
+   - SIFT-4D（2612.40950）用强化学习选择性迁移真实视频伪标签，应对噪声、冗余与监督分布不均；
+   - Inner PieceS 用分段刚体运动平均稳定动态区域深度；
+   - Compact 4DGS 强调长序列时空一致性。
+   - 共同信号：评价协议（因果外推、时间一致性度量）本身就是贡献的一部分，说明该领域此前指标存在盲区。
 
-5. **机器人/具身方向出现“几何关系建模 + 生成式数据引擎 + 智能体合成”三元组合，直指 VLA 的空间泛化与数据瓶颈**。
-   - **GRAM** 指出视觉目标条件化引发捷径学习，即使补几何信息仍被捷径主导，因此显式解耦实体几何并建关系、解码为动作提议，并配 RoboCasa-Geom 受控基准。
-   - **SplatWorlds** 把静态视觉环境与动态交互解耦，用 3DGS 世界模型 + 一次性交互种子 + 离线环境重组扩充环境多样性（报告 π0.5 平均成功率 82.7% vs 最佳 RoboSplat 72.4%）。
-   - **Manicraft** 用 LLM 智能体把“智能体编码造资产”扩展到“造手–物交互回合”，在无逐物体演示、无人工 affordance 标注下生成可仿真数据（Manicraft-20K）。
-   - 与 **DIWM** 呼应：都在做“可控、多样、可反事实”的仿真/世界模型，服务闭环测试或策略训练。
-
----
+5. **机器人/具身方向：从"视觉目标条件化"转向"几何关系显式建模"与"环境多样性合成"**
+   - GRAM（2612.40603）指出 VLA 的视觉目标捷径即便加入几何信息仍占主导，改为解耦实体几何并构建关系表示再解码为动作提议，配套 RoboCasa-Geom 基准；
+   - Manicraft（2612.41040）用 LLM 智能体把"资产合成"扩展到"手—物体交互"回合合成，构建 Manicraft-20K；
+   - SplatWorlds 以 3DGS 场景重组扩充操作环境多样性，报告 π0.5 成功率 82.7% vs 最佳基线 72.4%；
+   - DIWM（2612.40652）用配对递归架构同时演化事实/反事实交通世界并建模驾驶风格异质性。
+   - 共同信号：数据侧（合成引擎、多样性）与表示侧（几何关系）同时被推进，指向"几何先验 + 生成式数据"的组合路线。
 
 #### 技术路线观察
 
-- **几何基础模型方向：从“预测器”到“可复用骨架 + 可微调模块”**
-  - 复用方式分化：**GeoPlan** 复用其内部跨帧/位姿机制当规划头替代品（架构兼容还带来特权自蒸馏、可在无位姿野外视频预训练）；**HyViGS-SLAM** 把它当异步稠密先验源，与经典 VIO 做速度/精度分工；**AdaFF-SLAM** 则走相反路线，用稀疏 SLAM 位姿与地标作为几何监督，通过 LoRA 在线适配前馈模型以弥合域差距。三者构成“直接改造 / 异步拼装 / 在线微调”三条路线的对照。
-  - **Inner PieceS** 代表第四类：不改模型，只改后处理，用分段刚体运动平均 + 2D 轨迹约束聚合邻帧深度，且提出按深度归一化的轨迹 3D 位移一致性度量。这种“免训练一致性算子”对模型无关、部署友好，值得关注其能否推广到 4DGS 场景。
+**几何基础模型方向**：路线分化明显。一条是"复用即规划"（GeoPlan），依赖 GFM 原生相机位姿预测能力，以提示词占位未来帧，配合特权自蒸馏与无位姿野外视频预训练；另一条是"GFM 作为异步几何先验源"（HyViGS-SLAM），让经典视觉惯性估计承担实时定位、GFM 承担稠密先验，用批级建图与密度控制解耦提效；第三条是"事后校正"（Inner PieceS），不改模型本身，用分段刚体运动平均聚合多帧深度。三者对 GFM 的信任程度不同：GeoPlan 把 GFM 当规划主干，HyViGS 把它当先验供给者，IPS 把它当有噪声的观测源。这一差异本身值得关注——GFM 输出的可靠边界尚未被系统刻画。
 
-- **3D/4D 重建方向：分辨率/视角/任务解耦与预算分配成为主旋律**
-  - **PanoDPG** 的观察很有代表性：几何受益于高分辨率，位姿精度在中等分辨率达到峰值，故用低分辨率等距柱状图做全局相机推理、高分辨率立方体贴图做细节几何，两分支用 register tokens 通信。这是“任务特化 + 分辨率解耦”的典型。
-  - **FORA** 与 **AMPS** 同属“容量分配”思路，但维度不同：FORA 在**时间窗口**内按证据重分配前景高斯预算（误差预览 + 深度一致重投影 + 联合排序 + 边际效用递减），AMPS 在**空间局部**按几何/外观/镜面/可见性/边缘信号在异质图元间重分配。二者可组合的空间很直接。
-  - **C³Splat** 把熵模型条件化于已解码视角 + 解码端可用几何，用预测深度与相机几何对齐参考特征、按空间可靠性自适应聚合，再与单视角层级先验结合。摘要报告 8 视角 DL3DV 上 PSNR BD-rate -21.26%，且码率节省与几何视角重叠强相关、随输入视角数增加而增加——说明“几何引导的跨视角冗余挖掘”是有回报的方向。
-  - **Motion from Doppler** 暴露的“PSNR 高但速度错”问题，本质是单目沿视线运动不可观 + 留出帧夹在训练帧之间。其解法是把雷达多普勒与 LiDAR 轨迹融合做实例速度初始化与门控，并用因果外推替代插值式评测。这对整个动态/4D 社区的评测协议都有张力。
+**3D/4D 重建与神经场景表示方向**：前馈范式的竞争焦点已从架构转向"容量如何分配"。FORA 的问题是逐像素绑定导致表示与表面出现频次耦合；AMPS 的问题是全场景统一图元类型造成表示代价浪费；Compact 4DGS 的问题是长序列高斯冗余；C$^3$Splat 的问题是逐视角独立熵编码浪费跨视角冗余。四者其实是同一问题的四种切面：**在有限预算下把表示能力放到信息量最高的位置**。同时，PanoDPG（2612.40650）给出另一条思路——按任务解耦分辨率（位姿用低分辨率等距柱状图、几何用高分辨率立方体贴图），用 register tokens 通信，本质也是计算预算分配。
 
-- **神经场景表示方向：语义/实例落地与表示异构化并行**
-  - **Group-Splat** 与 **Semantic-ATDOM** 都在解决 2D 基础模型标签到 3D 的“提升”问题，但侧重不同：前者是离线场景分割，靠量化到码本 + 射线一致性 + 噪声鲁棒目标让高斯“承诺”到单一分组；后者是无人机在线场景，靠层次化增量优化 + 可靠性加权映射 + 多视角融合增量更新语义状态，并需剔除尺度过大/视向支持不足的高斯以保正射鲁棒。共同教训是：**伪标签一致性不能假设，必须显式建模**。
-  - **AMPS** 的“统一单遍光栅器渲染异质图元 + 异质致密化”是工程上不平凡的点，若成立，会降低多图元方案的部署
+**压缩与传输**：C$^3$Splat 把跨视角几何依赖引入熵模型，并明确指出码率节省与视角重叠强相关、随视角数增加而增加。这暗示压缩收益并非普适，而是场景几何结构的函数。
+
+**机器人/AR 应用方向**：GRAM 与 SplatWorlds 形成互补——前者解决"策略如何正确使用几何"，后者解决"训练环境从哪来"。GRAM 的关键论断（即便提供几何信息，视觉目标捷径仍主导）值得单独验证，因为它挑战了"加几何输入即可提升空间泛化"的常见假设。Manicraft 与 SplatWorlds 都指向"用生成式管线替代人工采集"，但前者走 LLM 智能体程序合成、后者走 3DGS 场景重组 + 交互种子复用，成本结构不同（SplatWorlds 报告单卡 H20 每样本 3.2 秒、相较 2D 世界模型 2,076.8 倍边际加速）。
+
+**跨方向交叉点**：动态重建的质量评估（Motion from Doppler 的因果外推协议）与伪标签治理（SIFT-4D 的 RL 选择迁移）共同指向一个问题——自监督/伪标签管线可能产出"视觉上合理但物理上错误"的结果，且常规留出帧指标无法发现。这对所有依赖伪标签提升 3D/4D 表示的工作都是警示。
+
+**分布在这些论文之外但与主题相关的条目**：DeCoRF-Net（2612.40617）用整图深度趋势与重叠块一致性校准小目标深度，属"深度一致性增强 + 跨模态融合"的检测侧应用；GeoLayerLast（2612.40445）在特征空间恢复透明物体层后几何，用轴向几何注意力与非平衡最优传输检索折射证据；
 
 ### interests.md 指令分析
 
@@ -2816,61 +2819,6 @@ Metric scale is what monocular SLAM lacks, and the usual remedy requires a secon
 <summary>Abstract</summary>
 
 Global structure-from-motion relies on accurate camera calibration and orientation priors, yet these are often unavailable or unreliable for legacy imagery, wide-angle sequences, and multi-camera captures. This is especially damaging for global pipelines: they average many pairwise motions at once, so a shared calibration bias can affect every edge incident to the same camera group. In these collections single-image predictions need not be consistent across overlapping views. We address this gap with a structure-free front-end that enforces consistency among calibration, gravity, and relative pose before an SfM mapper builds tracks or triangulates points. The key ambiguity is that focal length and radial distortion can explain similar image-radius changes. Separating projective radial shape from Euclidean focal scale improves conditioning, while gravity reduces metric relative rotation to yaw and provides an uncertainty-weighted prior rather than a hard constraint. Scene scale, rig extrinsics, and absolute camera positions remain downstream reconstruction tasks. Across six datasets covering perspective, fisheye, and multi-camera imagery, it reduces GeoCalib's gravity inconsistency by 46-77%, attains the lowest full-model calibration error on five datasets, and improves incremental, global, and gravity-aligned SfM.
-
-</details>
-
-#### 2026-12-20 - ZIPP: Fast and Pixel-Precise Refinement of 3D Reconstructions
-
-**Authors:** Tianhan Xu, Tatsuya Harada
-**Links:** [abs](https://arxiv.org/abs/2612.33552) - [pdf](https://arxiv.org/pdf/2612.33552)
-**Primary category:** 3D Reconstruction & Multi-view Geometry
-**Secondary categories:** None
-**Matched keywords:** structure from motion, bundle adjustment
-
-<details>
-<summary>AI 简析</summary>
-
-### Metadata
-- 标题：ZIPP: Fast and Pixel-Precise Refinement of 3D Reconstructions
-- 作者：Tianhan Xu, Tatsuya Harada
-- 出版日期：2026-12-20T18:34:23Z
-- 分类：3D Reconstruction & Multi-view Geometry
-- 链接：[摘要](https://arxiv.org/abs/2612.33552) / [PDF](https://arxiv.org/pdf/2612.33552)
-
-### 一句话总结
-ZIPP 利用前馈重构预测的 3D 点已接近真实对应位置这一观察，将对应估计简化为局部对齐：用一个独立处理单张图像的小 CNN 做由粗到精的像素级对齐，为自标定 Bundle Adjustment 提供精确对应，从而在较短时间内显著提升重构的相机位姿精度。
-
-### 研究问题
-前馈模型能一次前向从上百张图像重构 3D 场景，但几何精度往往不足。近期方法借鉴经典 SfM 中的 Bundle Adjustment，联合优化相机参数与 3D 点；但建立所需对应关系通常需要在大范围图像区域搜索或进行昂贵的多视图推理，其耗时可能超过初始重构本身。核心问题在于：如何在避免全局搜索的情况下，快速且精确地得到用于 Bundle Adjustment 的对应关系？
-
-### 核心思路/方法
-- 关键观察：初始重构虽不完美，但已告知应到哪里寻找对应点；将预测的 3D 点投影到其他视图时，通常落在真实对应的数个像素以内。
-- 基于此，ZIPP 将对应估计归约为局部对齐：对每张图像独立应用一个小型 CNN，即可完成精确对齐。
-- 在粗到精的流程中，复用每张图像的特征金字塔，对所有重叠图像对细化采样点的投影位置，进而生成精确对应，供自标定 Bundle Adjustment 使用。
-- 该方法不复用多视图推理，也不进行大区域搜索；对应估计在可比分辨率下比密集双视图匹配快 300 倍以上，且精度几乎相同。
-
-### 主要贡献
-- 提出 ZIPP：一种快速、像素级精确的 3D 重构细化方法，通过把对应估计简化为局部对齐来实现。
-- 在 ETH3D 上，将 1° 的 pose AUC 从 23.3 提升至 87.1。
-- 在对应估计速度与密集双视图匹配精度相当的前提下，对应估计速度快 300 倍以上；细化耗时在各类场景中一致地短于初始重构。
-- 泛化性：单张 GPU 上仅训练 74 分钟；同一网络在评估的 8 个前馈模型中均提升相机精度；未经重训练即可改进 COLMAP 重构，甚至适用于 195° 鱼眼视场相机。
-- 场景与尺度覆盖广：从少量图像中的单个物体到数千视图的大型室内外环境。
-
-### 局限性
-- 摘要未提供足够信息说明失败案例、精度上界或与更精确（但更慢）的细化方法的精度差距细节。
-- 摘要未提供足够信息说明 300 倍以上的加速对应的具体分辨率、硬件条件及测量方式。
-- 摘要未提供足够信息说明训练数据、网络结构规模、内存开销，以及该方法对初始重构误差幅度的依赖程度（即该观察在何种误差范围内成立）。
-- 摘要未提供足够信息说明其与 Bundle Adjustment 结合时的收敛性、鲁棒性保证及极端视场或退化场景下的表现。
-
-### 阅读优先级
-**高**。该工作针对前馈 3D 重构精度不足与对应估计耗时过长这一瓶颈，提出“初始重构已提供搜索范围”的简洁视角，并在摘要中给出明确的数量级收益（AUC 23.3→87.1、对应估计快 300 倍以上、训练仅 74 分钟、改进 8 个前馈模型与 COLMAP），问题定义清晰、方法动机直接、泛化证据覆盖面广；适合关注 3D 重构后处理、Bundle Adjustment 加速与多视图几何的读者优先阅读。
-
-</details>
-
-<details>
-<summary>Abstract</summary>
-
-Feed-forward models reconstruct 3D scenes from hundreds of images in a single pass, but the resulting geometry often lacks precision. To improve accuracy, recent methods adopt bundle adjustment from classical structure from motion, jointly refining camera parameters and 3D points. However, establishing the required correspondences typically involves searching over large image regions or performing expensive multi-view reasoning. This step can take longer than the initial reconstruction. Our key observation is that the initial reconstruction, while imperfect, already tells us where to look for correspondences. When projected into other views, the predicted 3D points often fall within a few pixels of their true correspondences. Building on this observation, we introduce ZIPP, which refines 3D reconstructions by reducing correspondence estimation to local alignment. We show that a small CNN applied independently to each image suffices for accurate alignment. ZIPP reuses each image's feature pyramid across all overlapping image pairs to refine the projected locations of sampled points from coarse to fine, yielding precise correspondences for self-calibrating bundle adjustment. On ETH3D, ZIPP raises pose AUC at 1° from 23.3 to 87.1, achieving nearly identical accuracy to dense two-view matching while estimating correspondences over 300x faster at comparable resolutions. The gains span a wide range of scenes and scales, from individual objects captured in a handful of images to large indoor and outdoor environments reconstructed from thousands of views, and refinement consistently takes less time than the initial reconstruction. Trained in just 74 minutes on a single GPU, the same network improves camera accuracy across all eight feed-forward models we evaluate. Without retraining, ZIPP also improves COLMAP reconstructions, even for cameras with a 195° fisheye field of view.
 
 </details>
 
