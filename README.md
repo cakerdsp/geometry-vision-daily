@@ -71,9 +71,9 @@ City-Mesh3R-v2 明确以“simulation-ready”为目标，将网格规则性与�
 
 <!-- DAILY_REPORT_END -->
 
-**Last updated:** 2026-12-31T15:31:37-05:00
-**Total number of papers:** 72
-**Number of papers added in the latest update:** 47
+**Last updated:** 2027-01-01T15:51:57-05:00
+**Total number of papers:** 82
+**Number of papers added in the latest update:** 10
 **Categories tracked:** cs.CV, cs.GR, cs.RO, eess.IV
 
 Paper metadata is collected from the public arXiv API and stored as structured JSON. PDF files are not mirrored or redistributed; full-text analysis only downloads PDFs temporarily during the workflow run and deletes them afterward.
@@ -125,6 +125,21 @@ Use the Actions tab on GitHub and run the workflow_dispatch trigger manually.
 ## Geometry Foundation Models
 
 ### 2026-12
+
+#### 2026-12-31 - Where to Focus Matters: Cubic Unfolding Interaction for Efficient Semi-Dense Feature Matching
+
+**Authors:** Leyang Wang, Kezhi Wang, Hao Zhao, Zonghai Chen, Qinglei Wang, Xingxing Zuo, Jikai Wang
+**Links:** [abs](https://arxiv.org/abs/2612.50547) - [pdf](https://arxiv.org/pdf/2612.50547)
+**Primary category:** Geometry Foundation Models
+**Secondary categories:** 3D Reconstruction & Multi-view Geometry
+**Matched keywords:** VGGT, 3D reconstruction, camera pose estimation, pose estimation, feature matching, localization
+
+<details>
+<summary>Abstract</summary>
+
+Image feature matching establishes reliable correspondences across views and underpins camera pose estimation, 3D reconstruction, and visual localization. Recent detector-free methods improve accuracy through attention-based interaction, but such designs suffer from substantial computational redundancy. Mamba offers a linear-complexity alternative, yet existing scanning strategies are mainly designed for single-image representation learning and lack explicit modeling of cross-image dependencies required for feature matching. To overcome these limitations, we propose CUPID, a novel detector-free Mamba matching framework that enhances cross-image interaction under a linear-complexity feature interaction paradigm. Specifically, Cubic Unfolding Scan constructs reference-centered cross-image scan paths to capture diverse pairwise dependencies, while the Prior-guided Interaction Mamba Module steers state propagation toward informative matching regions. We further introduce a training-only privileged context adaptation module that leverages frozen VGGT-$Ω$ to enhance pairwise interaction learning without additional inference cost. Extensive experiments on multiple benchmarks demonstrate that CUPID achieves superior performance among semi-dense methods, improving the pose estimation AUC@$5^\circ/10^\circ/20^\circ$ on MegaDepth to 65.2/78.2/87.1, while maintaining a favorable accuracy-efficiency trade-off.
+
+</details>
 
 #### 2026-12-30 - Physical-Prior-Guided Camera-Sonar Fusion for Underwater Metric Depth Estimation
 
@@ -990,6 +1005,51 @@ Feed-forward 4D reconstruction models infer scene geometry and motion from video
 ## 3D Reconstruction & Multi-view Geometry
 
 ### 2026-12
+
+#### 2026-12-31 - STGSD: Street Gaussians with DIFIX for High-Quality Novel View Synthesis
+
+**Authors:** Wenhao Chen, Shenxin Wu, Feipeng Zhang, Zequan Bao, Yongxin Ge
+**Links:** [abs](https://arxiv.org/abs/2612.50024) - [pdf](https://arxiv.org/pdf/2612.50024)
+**Primary category:** 3D Reconstruction & Multi-view Geometry
+**Secondary categories:** Neural Scene Representations & Rendering, Embodied / Robotics / AR Applications
+**Matched keywords:** 3D reconstruction, scene reconstruction, novel view synthesis, view synthesis, rendering, autonomous driving, driving scene, simulation
+
+<details>
+<summary>Abstract</summary>
+
+Photorealistic reconstruction of dynamic urban scenes is important for autonomous driving simulation and novel-view synthesis. Although Street Gaussians provides an efficient compositional representation of static backgrounds and moving vehicles, its performance is still limited by the narrow camera trajectories and insufficient viewpoint coverage of driving datasets. Consequently, renderings from novel viewpoints often contain blurry textures, floating artifacts, and incomplete structures. To address this problem, we propose Street Gaussians with DIFIX (STGSD), a DIFIX-enhanced Street Gaussian framework for high-quality dynamic street-scene reconstruction. During training, STGSD leverages DIFIX in two complementary ways: enhancing renderings from observed views to improve overall image quality, and generating high-quality pseudo novel-view targets around the captured trajectory to improve the reconstruction fidelity of static scene regions. The former improves the clarity of captured-view supervision, while the latter provides high-quality auxiliary supervision for under-constrained viewpoints. Together, these two forms of supervision enable STGSD to produce fewer artifacts, sharper renderings, and higher-quality 3D reconstruction. The resulting Gaussian representation directly supports novel-view rendering without additional diffusion-based post-processing at inference time. Experiments on the Waymo Open Dataset and KITTI demonstrate that STGSD improves novel-view rendering quality and reduces reconstruction artifacts while retaining an efficient compositional representation for autonomous-driving scene reconstruction.
+
+</details>
+
+#### 2026-12-31 - ConsCa: Context-Aware Scale Estimation for Long-Horizon Monocular 3D Reconstruction
+
+**Authors:** Xiaohan Lu, Haocheng Tang, Jiaqi Zhang, Chuanmin Jia, Siwei Ma
+**Links:** [abs](https://arxiv.org/abs/2612.49943) - [pdf](https://arxiv.org/pdf/2612.49943)
+**Primary category:** 3D Reconstruction & Multi-view Geometry
+**Secondary categories:** None
+**Matched keywords:** metric depth, 3D reconstruction, bundle adjustment, dense reconstruction, point cloud reconstruction
+
+<details>
+<summary>Abstract</summary>
+
+Scale drift remains a central challenge in long-horizon monocular 3D reconstruction, progressively distorting camera trajectories and scene geometry. Repeated global bundle adjustment (BA) can be costly for optimization-based systems, while streaming feed-forward methods may struggle to maintain a consistent scale reference from compressed or selectively retained historical information. To address these limitations, we introduce ConsCa, which uses context-aware scale estimation to provide a persistent scale reference for local motion optimization. Specifically, a recursive estimator reconciles predictions from a multi-view 3D foundation model (3DFM) across overlapping windows. It fuses same-view depth ratios from overlapping windows with sparse metric-depth observations tied to a common scale reference. In this recursive fusion, the estimator adapts its temporal scale prior to window overlap. It estimates each window's scale while accounting for uncertainty in both historical estimates and current observations, balancing local agreement with persistent scale anchoring. ConsCa then uses these window scale estimates to derive translation-magnitude constraints from camera centers predicted by the 3DFM. Together with relative rotations refined using RGB correspondences, these constraints guide joint optimization of poses and depths in local BA without global trajectory optimization. The optimized poses and consolidated, scale-aligned depths then support dense point-cloud reconstruction. Experiments demonstrate that ConsCa achieves the lowest average ATE RMSE on KITTI, VBR, and Kimera-Multi, which include trajectories longer than 1 km, with a 30.9\% reduction relative to the second-best method on VBR. It also achieves the highest F1 scores across the four dense-reconstruction benchmarks in the main comparison.
+
+</details>
+
+#### 2026-12-30 - Monotone Camera Response Calibration for HDR 3D Reconstruction
+
+**Authors:** Kaixuan Zhang, Minxian Li, Mingwu Ren, Xiatian Zhu
+**Links:** [abs](https://arxiv.org/abs/2612.49401) - [pdf](https://arxiv.org/pdf/2612.49401)
+**Primary category:** 3D Reconstruction & Multi-view Geometry
+**Secondary categories:** None
+**Matched keywords:** 3D reconstruction, radiance, mapping
+
+<details>
+<summary>Abstract</summary>
+
+In high dynamic range (HDR) 3D reconstruction, the camera response function (CRF) plays a central role in mapping exposure-scaled scene radiance to low dynamic range (LDR) pixel intensities. However, an inaccurate CRF can compensate for errors in the estimated HDR radiance, yielding high-quality LDR novel views despite physically inaccurate radiance recovery. Despite this ambiguity, little attention has been paid to how CRF modeling affects HDR radiance recovery. Existing methods typically parameterize CRFs using neural networks (\textit{e.g.}, MLPs) without explicitly enforcing monotonicity. Some even apply the CRF before radiance compositing, violating the physical image formation process. We therefore propose \textbf{CalCRF}, which guarantees monotonicity by modeling each channel's log-slope with a spline and jointly calibrates white balance and exposure and apply it to each pixel after compositing. To our knowledge, this paper is the first systematic study of how CRF parameterization and placement affect HDR radiance recovery across various scene representations. Our controlled $3\times4$ study evaluates three CRFs (including CalCRF) on four backbones, both before and after compositing where CalCRF achieves the best HDR recovery on every backbone. Source code will be publicly released.
+
+</details>
 
 #### 2026-12-30 - City-Mesh3R-v2: Efficient and High-Quality City-Scale 3D Mesh Reconstruction
 
@@ -2293,6 +2353,81 @@ Zero-shot 6D object pose estimation is commonly split across separate systems ta
 
 ### 2026-12
 
+#### 2026-12-31 - CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting
+
+**Authors:** Cosmin Bararu
+**Links:** [abs](https://arxiv.org/abs/2612.51075) - [pdf](https://arxiv.org/pdf/2612.51075)
+**Primary category:** Neural Scene Representations & Rendering
+**Secondary categories:** None
+**Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, splatting, robotics
+
+<details>
+<summary>Abstract</summary>
+
+CATCH (Conservative Analytic Tile Coverage Hierarchy) is a training-free method for deciding which image tiles a 3D Gaussian can reach through nonlinear and rolling-shutter cameras. It replaces 3DGUT's 7-point Unscented Transform (UT) so wide-angle fisheye, telephoto, and moving sensors used in autonomous vehicles, drones, and robotics do not lose visible geometry. A 7-point UT can miss the edges of large, peripheral, or moving Gaussians while running extra nonlinear projections on typical splats. Once a tile is discarded early, exact 3D-ray shading cannot recover what was dropped. CATCH reuses the camera derivative already computed for antialiasing on small splats, bounds difficult projections geometrically, and prunes empty tiles using the rays the camera actually samples. Across twelve static 4K SciArt views, CATCH matches its own unpruned reference pixel for pixel in both a research and a production renderer. In the research renderer, it sorts fewer splat-tile pairs than UT (93.67M vs. 94.18M), whose image differs at 25.7M pixels. Under 4K rolling shutter, CATCH matches the swept reference across all 99.53M pixels, while UT omits 2,139,459 splat-tile pairs with a valid hit. These misses come from sampling seven points, not from a slow implementation: speeding UT up left its static images unchanged. CATCH can be both more correct and faster than a highly optimized UT: in the research renderer, against the fastest UT variant we built, it had lower median and p95 frame times in all eight static 4K tests on L40S and A10G GPUs, with 3-12% faster culling and tile emission. We also machine-check 89 algebraic and discrete statements in Lean 4 and test the continuous and floating-point steps separately.
+
+</details>
+
+#### 2026-12-31 - PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting
+
+**Authors:** Cosmin Bararu
+**Links:** [abs](https://arxiv.org/abs/2612.51054) - [pdf](https://arxiv.org/pdf/2612.51054)
+**Primary category:** Neural Scene Representations & Rendering
+**Secondary categories:** None
+**Matched keywords:** Gaussian Splatting, 3D Gaussian Splatting, rendering, splatting, robotics, simulation
+
+<details>
+<summary>Abstract</summary>
+
+PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting. Its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones. Sensor simulation for driving, aerial autonomy, and robotics renders city-scale scenes through wide-angle and telephoto cameras at the same time. Many level-of-detail methods retrain each scene, store separate levels, or apply one scene-wide cutoff. PrefixSplat orders the original splats once per spatial block. Every camera reads from the start of a block and stops where it needs, so the longest request contains all shorter ones. In four-camera tests, PrefixSplat lowered mean perceptual error relative to block-matched PRoGS in all nine combinations of three scenes and three lens groups at equal per-block counts. Sharing one range needed 25.7--29.8% fewer distinct original records than separate per-level copies. Across eight public scenes (57.2M splats), replacing eight fitted coarse splats with sixteen originals raised near-view error by 53--156%; a four-byte lower-convex-hull summary per block guides when upgrading pays off. In offline tests at an equal tile limit, its color-and-coverage rule had lower mean error than screen density, discrete levels, and offline error curves in all 35 eligible conditions. Against screen density, the average reduction was 25.9% on standard scenes and 12.8% on cities. On one NVIDIA L40S at native resolution, one lightweight visibility pass lowered foreground error in all six multi-camera rigs against screen-density selection at matched GPU time (10.1% on average). Eleven synchronized native 4K cameras (91.2M pixels per step) ran at a median 51--52 FPS from one shared scene.
+
+</details>
+
+#### 2026-12-31 - Improving Neural Rendering in Distractor-Corrupted Scenes via Uncertainty-Guided Diffusion
+
+**Authors:** Zhan Li, Wenjie Mu, Jingxiao Han, Tong Wu, Ziniu Liu, Chuanzhou Su, Xuanyi Shen, Fan Lu, Junqiao Zhao, Tiantian Feng, Chen Ye, Guang Chen
+**Links:** [abs](https://arxiv.org/abs/2612.49648) - [pdf](https://arxiv.org/pdf/2612.49648)
+**Primary category:** Neural Scene Representations & Rendering
+**Secondary categories:** None
+**Matched keywords:** neural rendering, rendering, mapping
+
+<details>
+<summary>Abstract</summary>
+
+Diffusion-based generative restoration can further improve rendering quality, but typically requires clean, distractor-free supervision, which is unavailable in distractor-corrupted scenes; directly applying frozen generative priors avoids this requirement but limits adaptation to scene-specific degradations. We propose UG-Diff, an uncertainty-guided diffusion restoration framework that learns static structure restoration directly from observations containing transient distractors, without requiring clean supervision or additional annotations. Our key insight is to use uncertainty as a conditioning signal to modulate the diffusion input, enabling the model to jointly learn static structure restoration and transient distractor fitting within a unified framework to match the training targets, thereby preventing distractors in the supervision from contaminating the generative prior. Specifically, we design an Uncertainty Mixing Strategy that adaptively modulates the diffusion input with uncertainty characterizing distractors, allowing the model to learn an uncertainty-conditioned mapping directly from distractor-corrupted supervision: in low-uncertainty regions, it draws more on the original rendering to restore static structures; as uncertainty increases, the perturbation progressively intensifies, shifting reliance toward generative priors to fit distractors; at inference, setting the uncertainty to zero reduces the learned behavior to static structure restoration. We further introduce Multi-view Condition Injection, which aggregates complementary cues from multiple reference views to compensate for insufficient single-view information, effectively supporting both static structure restoration and distractor fitting. Experiments on diverse distractor-corrupted datasets demonstrate that UG-Diff consistently outperforms existing baselines.
+
+</details>
+
+#### 2026-12-31 - Online-Instant2DGS: Persistent, Oriented, and Transactional 2D Gaussian Splatting for High-Speed Online Surface Mapping
+
+**Authors:** Junlin Dai
+**Links:** [abs](https://arxiv.org/abs/2612.49609) - [pdf](https://arxiv.org/pdf/2612.49609)
+**Primary category:** Neural Scene Representations & Rendering
+**Secondary categories:** 3D Reconstruction & Multi-view Geometry, Embodied / Robotics / AR Applications
+**Matched keywords:** SLAM, surface reconstruction, Gaussian Splatting, splatting, mapping
+
+<details>
+<summary>Abstract</summary>
+
+A surface mapper can learn a new room and damage the one it just left in the same update. We present Online-Instant2DGS, a GPU engine for online surface reconstruction from posed RGB-D streams. On eight Replica scenes, Standard matches the 15 incremental steps of the 2DGS-SLAM mapper and runs 23.59$\times$ faster (18.14 ms/frame). Fast adapts the budget to 3-9 steps and reaches 41.83$\times$ (10.23 ms/frame). Both improve final depth accuracy, although immediate depth error rises by about 2 mm. We orient each disk toward its first observer and enforce one-sided visibility throughout mapping. Across six ScanNet and two Replica scenes, this reduces mean early-view drift by 55% under Standard and 74% under Fast. At readout, a second depth moment flags rays with widely separated contributions, improving mesh F1 by 0.63-2.18 percentage points on three ScanNet scenes. For lasting scene changes, applications can preview edits before committing them and invalidate stale observations so replay does not undo the edit.
+
+</details>
+
+#### 2026-12-30 - ScoutNVS: Learning Where to Look for Long-Context Real-Time View Synthesis
+
+**Authors:** Youngrae Kim, Srinivas Kaza, Stephen Lombardi, Tiancheng Sun, Kathryn Heal, C. -C. Jay Kuo, Peter Anthony Beerel, Xuan Luo
+**Links:** [abs](https://arxiv.org/abs/2612.49472) - [pdf](https://arxiv.org/pdf/2612.49472)
+**Primary category:** Neural Scene Representations & Rendering
+**Secondary categories:** None
+**Matched keywords:** novel view synthesis, view synthesis, rendering, AR, VR
+
+<details>
+<summary>Abstract</summary>
+
+Online novel view synthesis (NVS) renders a scene from a synthetic viewpoint using only the frames observed so far. When a camera operates continuously (e.g., AR/VR headsets or mobile robots) this context can grow long. Each new frame may reveal surfaces that were previously occluded. Most methods often struggle to efficiently incorporate this new information. They either sacrifice detail by packing new observations into a fixed-size world state, or sacrifice runtime performance by growing the state. Each target view only needs a tiny portion of the context to render properly. We present ScoutNVS, a near-real-time streaming novel-view synthesis model, to exploit this property. A low-resolution streaming "scout" processes every frame, and its attention pattern is used to select the regions of stored frames from which a high-resolution model renders the target view. With a fixed number of selected regions, the cost of high-resolution rendering does not grow with the context length. Experiments show that ScoutNVS keeps improving as the context grows and recovers content observed hundreds of frames ago, while rendering in near real time (25-30 FPS, $512^2$). These results suggest that long context helps view synthesis, if the model knows where to look.
+
+</details>
+
 #### 2026-12-30 - Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks
 
 **Authors:** Jhojan Asdrubal Orozco Mompotes, Andres Felipe Muñoz Prado, Daniela Andrea Diaz Medina, Carlos Hernan Tobar Arteaga
@@ -3396,6 +3531,21 @@ Generalizable neural rendering aims to synthesize photorealistic global illumina
 ## Embodied / Robotics / AR Applications
 
 ### 2026-12
+
+#### 2026-12-31 - OccluAfford: Structure-Aware Affordance Learning for Deformable Object Manipulation under Self-Occlusion
+
+**Authors:** Wanjun Jia, Kang Li, Chunting Wang, Fan Yang, Zijie Mai, Wenrui Chen, Hui Zhang, Kailun Yang, Zhiyong Li
+**Links:** [abs](https://arxiv.org/abs/2612.50029) - [pdf](https://arxiv.org/pdf/2612.50029)
+**Primary category:** Embodied / Robotics / AR Applications
+**Secondary categories:** None
+**Matched keywords:** manipulation, localization
+
+<details>
+<summary>Abstract</summary>
+
+Deformable objects exhibit high degrees of freedom, complex deformations, and frequent self-occlusion during multi-stage manipulation. For relatively large cloth objects, self-occlusion obscures potential grasp regions and their spatial relationships, challenging single-view affordance perception and evaluation. To address these challenges, we propose OccluAfford, a structure-aware affordance learning framework for two-stage grasp point localization and optimization under self-occlusion. First, we integrate randomized deformation generation, programmatic demonstrations, and task outcome feedback to automatically construct a multiview manipulation dataset without manual pointwise annotations. Second, we construct a global structural response field using sparse task-relevant 3D keypoints and their spatial relationships, and distill complementary cross-view structural information into single-view representations to enhance grasp affordance perception under self-occlusion. Furthermore, an action-conditioned candidate grasp optimization strategy leverages task outcomes and demonstration-guided geometric preferences to improve grasp point selection under complex deformations. Experiments on tablecloths and garments demonstrate that, under more severe self-occlusion during second grasping, OccluAfford reduces localization error by an average of 11.5% and improves localization success rates by 8.71 percentage points on average compared with the baseline. Real-world experiments on a Unitree G1-D robot further demonstrate the feasibility of our method. The project page is available at https://occluafford.github.io.
+
+</details>
 
 #### 2026-12-30 - AVeG: Agentic Generation of Verifiable and Task-Aware Simulation Environments for Embodied AI
 
